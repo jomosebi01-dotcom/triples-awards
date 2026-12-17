@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tripleS COSMO Gravity Awards (2026 Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          },
+          colors: {
+            obsidian: '#07070c',
+            panel: '#101224',
+            panelHover: '#171a33',
+            cyanAcc: '#00f5d4',
+            violetAcc: '#9d4edd',
+            goldAcc: '#ffd166',
+            roseAcc: '#f43f5e'
+          },
+          boxShadow: {
+            cyan: '0 0 24px rgba(0, 245, 212, 0.28)',
+            violet: '0 0 24px rgba(157, 78, 221, 0.28)',
+            gold: '0 0 32px rgba(255, 209, 102, 0.4)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #07070c;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(157, 78, 221, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(0, 245, 212, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(244, 63, 94, 0.1), transparent 44%);
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(16, 18, 36, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .holo-ring { position: relative; }
+    .holo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, #00f5d4, #9d4edd, #ffd166);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* 3D HOLOGRAPHIC COSMO OBJEKT CARD ENGINE (55:85 PHOTOCARD RATIO) */
+    .objekt-scene { perspective: 1200px; user-select: none; }
+    .objekt-tilt-wrap { transform-style: preserve-3d; transition: transform 0.16s ease-out; will-change: transform; }
+    .objekt-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .objekt-flipper.is-flipped { transform: rotateY(180deg); }
+    .objekt-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.85), 0 0 28px var(--objekt-glow, rgba(0, 245, 212, 0.35));
+    }
+    .objekt-back { transform: rotateY(180deg); }
+    .objekt-holo-foil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--mx, 50%) var(--my, 35%),
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(0, 245, 212, 0.25) 24%,
+          rgba(157, 78, 221, 0.24) 48%,
+          rgba(255, 209, 102, 0.18) 70%,
+          transparent 88%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 18%,
+          rgba(255, 255, 255, 0.24) 38%,
+          rgba(0, 245, 212, 0.26) 45%,
+          rgba(157, 78, 221, 0.26) 52%,
+          transparent 70%
+        );
+      mix-blend-mode: overlay;
+      opacity: 0.92;
+    }
+    .objekt-spine-text { writing-mode: vertical-rl; text-orientation: mixed; }
+    .objekt-fan-card { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s; }
+    .objekt-fan-card:hover { transform: translateY(-10px) scale(1.06) rotate(0deg) !important; z-index: 20; }
+
+    @keyframes objektEntrance {
+      0% { opacity: 0; transform: translateY(26px) scale(0.86) rotateZ(-4deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotateZ(1deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateZ(0deg); }
+    }
+    .animate-objekt-in { animation: objektEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .live-dot { animation: pulseDot 1.35s ease-in-out infinite; }
+
+    @keyframes revealPop {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal { animation: revealPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+
+    @keyframes coinSpin {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(900deg) scale(1.2); }
+      100% { transform: rotateY(1800deg) scale(1); }
+    }
+    .coin-spinning { animation: coinSpin 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(7, 7, 12, 0.65); }
+    ::-webkit-scrollbar-thumb { background: rgba(157, 78, 221, 0.48); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 245, 212, 0.75); }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyanAcc selection:text-obsidian">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button onclick="confirmReturnHome()" class="flex items-center gap-2.5 text-left group cursor-pointer">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyanAcc via-violetAcc to-goldAcc flex items-center justify-center font-display font-black text-obsidian text-lg shadow-cyan group-hover:scale-105 transition">
+          S
+        </div>
+        <div>
+          <h1 class="font-display font-black text-base sm:text-xl tracking-tight text-white">
+            tripleS <span class="text-cyanAcc">COSMO</span> Gravity Awards
+          </h1>
+          <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <span id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-white/5 text-gray-300 border border-white/15">
+              Ready
+            </span>
+            <span id="header-room-tag" class="hidden text-[11px] font-mono font-bold text-goldAcc bg-goldAcc/10 border border-goldAcc/30 px-2 py-0.5 rounded-full"></span>
+          </div>
+        </div>
+      </button>
+      <div id="header-actions" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app-root" class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-28"></main>
+
+  <!-- MOBILE STICKY BOTTOM BAR (JUDGE ONLY) -->
+  <div id="judge-bottom-bar" class="hidden fixed bottom-0 inset-x-0 z-40 glass-card border-t border-white/15 px-3 py-2.5"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="fixed bottom-20 right-4 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toast-text" class="px-4 py-2.5 rounded-2xl bg-panel border border-cyanAcc/50 text-white text-xs sm:text-sm font-bold shadow-cyan"></div>
+  </div>
+
+  <!-- GRAVITY COIN FLIP MODAL -->
+  <div id="coin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card holo-ring rounded-3xl max-w-md w-full p-6 text-center space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldAcc">COSMO Gravity Tie-Breaker</span>
+        <button onclick="closeCoinModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="coin-disc" class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-goldAcc via-cyanAcc to-violetAcc flex items-center justify-center font-display font-black text-2xl text-obsidian shadow-gold">
+        COMO
+      </div>
+      <div>
+        <h3 id="coin-result-title" class="font-display text-2xl font-black text-white">Deadlock Breaker</h3>
+        <p class="text-xs text-gray-300 mt-1">Assign Option A (Heads) vs Option B (Tails) and flip!</p>
+      </div>
+      <button onclick="spinGravityCoin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-goldAcc to-cyanAcc text-obsidian font-display font-black text-sm uppercase tracking-wider shadow-gold hover:scale-[1.02] transition cursor-pointer">
+        🪙 Flip Gravity Coin
+      </button>
+    </div>
+  </div>
+
+  <!-- CUSTOM OBJEKT PHOTO GALLERY MODAL -->
+  <div id="objekt-gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-card holo-ring rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyanAcc">COSMO Photocard Customizer</span>
+          <h3 class="font-display text-xl sm:text-2xl font-black text-white">📸 Custom Objekt Photos (S1–S24)</h3>
+          <p class="text-xs text-gray-300">Auto-compressed (max 360px JPEG) so localStorage never overflows. Shows inside the 3D Holographic Objekt when a member wins!</p>
+        </div>
+        <button onclick="closeObjektGalleryModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="objekt-gallery-grid" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- BACKUP / SETTINGS MODAL -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card holo-ring rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-black text-white">⚙️ Backup &amp; Session</h3>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-gray-300">Everything saves automatically to localStorage. Export a JSON snapshot for permanent backup or import one to restore.</p>
+      <div class="space-y-2.5">
+        <button onclick="exportRoomJson()" class="w-full py-3 rounded-2xl bg-cyanAcc/15 hover:bg-cyanAcc/25 border border-cyanAcc/40 text-cyanAcc font-display font-black text-xs uppercase tracking-wider cursor-pointer">
+          ⬇ Export Session Backup (.json)
+        </button>
+        <label class="block w-full py-3 rounded-2xl bg-violetAcc/15 hover:bg-violetAcc/25 border border-violetAcc/40 text-violetAcc font-display font-black text-xs uppercase tracking-wider text-center cursor-pointer">
+          ⬆ Import Session Backup (.json)
+          <input type="file" accept=".json" onchange="importRoomJson(event)" class="hidden" />
+        </label>
+        <button onclick="openPasteBallotModal(); closeBackupModal();" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-display font-black text-xs uppercase tracking-wider cursor-pointer">
+          📥 Paste Judge Ballot Code (WAV26:...)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPY / PASTE BALLOT CODE MODAL -->
+  <div id="ballot-code-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card holo-ring rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="ballot-modal-title" class="font-display text-xl font-black text-white">Ballot Code Backup</h3>
+        <button onclick="closeBallotCodeModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <p id="ballot-modal-desc" class="text-xs text-gray-300"></p>
+      <textarea id="ballot-modal-textarea" rows="5" placeholder="WAV26:..."
+        class="w-full p-3.5 rounded-2xl bg-obsidian border border-white/20 text-xs font-mono text-cyanAcc focus:border-cyanAcc focus:outline-none"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeBallotCodeModal()" class="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold text-gray-300 cursor-pointer">Cancel</button>
+        <button id="ballot-modal-action-btn" class="px-5 py-2.5 rounded-xl bg-cyanAcc text-obsidian font-display font-black text-xs uppercase tracking-wider cursor-pointer">Action</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***************************************************************************
+     * 1. VERIFIED S1–S24 ROSTER DATA
+     ***************************************************************************/
+    const MEMBERS = [
+      { s: 1, id: 'S1', name: 'SeoYeon', hangul: '윤서연', color: '#22AEFF', emoji: '🐹', msnz: 'neptune' },
+      { s: 2, id: 'S2', name: 'HyeRin', hangul: '정혜린', color: '#9200FF', emoji: '🐱', msnz: 'sun' },
+      { s: 3, id: 'S3', name: 'JiWoo', hangul: '이지우', color: '#FFF800', emoji: '🐻', msnz: 'zenith' },
+      { s: 4, id: 'S4', name: 'ChaeYeon', hangul: '김채연', color: '#98F21D', emoji: '🍑', msnz: 'sun' },
+      { s: 5, id: 'S5', name: 'YooYeon', hangul: '김유연', color: '#EC118F', emoji: '🐰', msnz: 'sun' },
+      { s: 6, id: 'S6', name: 'SooMin', hangul: '김수민', color: '#F5A3B7', emoji: '🐿️', msnz: 'zenith' },
+      { s: 7, id: 'S7', name: 'NaKyoung', hangul: '김나경', color: '#5F9EA0', emoji: '🐈‍⬛', msnz: 'neptune' },
+      { s: 8, id: 'S8', name: 'YuBin', hangul: '공유빈', color: '#FFE4E1', emoji: '🐯', msnz: 'zenith' },
+      { s: 9, id: 'S9', name: 'Kaede', hangul: '카에데', color: '#FFC93C', emoji: '🍁', msnz: 'moon' },
+      { s: 10, id: 'S10', name: 'DaHyun', hangul: '서다현', color: '#E6A8D7', emoji: '🍒', msnz: 'neptune' },
+      { s: 11, id: 'S11', name: 'Kotone', hangul: '코토네', color: '#FFD700', emoji: '🦭', msnz: 'neptune' },
+      { s: 12, id: 'S12', name: 'YeonJi', hangul: '곽연지', color: '#4169E1', emoji: '🦆', msnz: 'zenith' },
+      { s: 13, id: 'S13', name: 'Nien', hangul: '니엔', color: '#FF9F40', emoji: '🐶', msnz: 'neptune' },
+      { s: 14, id: 'S14', name: 'SoHyun', hangul: '박소현', color: '#1034A6', emoji: '🐺', msnz: 'moon' },
+      { s: 15, id: 'S15', name: 'Xinyu', hangul: '신위', color: '#C80815', emoji: '🦊', msnz: 'sun' },
+      { s: 16, id: 'S16', name: 'Mayu', hangul: '마유', color: '#FFA089', emoji: '🐇', msnz: 'sun' },
+      { s: 17, id: 'S17', name: 'Lynn', hangul: '린', color: '#A45EE5', emoji: '🦈', msnz: 'moon' },
+      { s: 18, id: 'S18', name: 'JooBin', hangul: '주빈', color: '#6DD5FA', emoji: '🐣', msnz: 'zenith' },
+      { s: 19, id: 'S19', name: 'HaYeon', hangul: '정하연', color: '#48D1CC', emoji: '🦔', msnz: 'zenith' },
+      { s: 20, id: 'S20', name: 'ShiOn', hangul: '박시온', color: '#FF69B4', emoji: '🍞', msnz: 'moon' },
+      { s: 21, id: 'S21', name: 'ChaeWon', hangul: '김채원', color: '#B19CD9', emoji: '🍓', msnz: 'sun' },
+      { s: 22, id: 'S22', name: 'Sullin', hangul: '설린', color: '#50C878', emoji: '☃️', msnz: 'moon' },
+      { s: 23, id: 'S23', name: 'SeoAh', hangul: '서아', color: '#ADD8E6', emoji: '☀️', msnz: 'neptune' },
+      { s: 24, id: 'S24', name: 'JiYeon', hangul: '지연', color: '#FF7F50', emoji: '🦢', msnz: 'moon' }
+    ].map(m => ({ ...m, label: `${m.id} ${m.name} (${m.msnz})` }));
+
+    /***************************************************************************
+     * 2. 2026 PRESETS & ALL 25 CHRONOLOGICAL CATEGORIES
+     ***************************************************************************/
+    const MSNZ_UNITS = ['moon', 'sun', 'neptune', 'zenith'];
+    const MSNZ_SONGS = [
+      'Cameo Love (moon)',
+      'Bubble Gum Girl (sun)',
+      'Fly Up (neptune)',
+      'Q&A (zenith)',
+      'Christmas Alone (OT24)',
+      'Magic Shine New Zone (Intro)'
+    ];
+    const PRESET_2026_SONGS = [
+      'Baby Flower',
+      "Sad Girls Schemin'",
+      'Sleek',
+      'Type of Girl',
+      'I Like That',
+      'Me Myself Mode',
+      'Peer',
+      'Andless',
+      'I Want You To Know',
+      'Dream Dress',
+      'DNA (Dream N Access)',
+      'Welcome to Heaven',
+      'See You',
+      'World Wild Women'
+    ];
+    const PRESET_ALLTIME_SONGS = [
+      'Generation',
+      'Rising',
+      "Girls' Capitalism",
+      'Invincible',
+      'Girls Never Die',
+      'Hit the Floor',
+      'Are You Alive',
+      'Baby Flower',
+      'Andless',
+      'Fly Up',
+      'Cameo Love',
+      'Bubble Gum Girl',
+      'Q&A'
+    ];
+    const OBJEKT_EDITIONS = ['Atom02', 'Binary02', 'Cream02', 'Divine02', 'Special', 'DCO / Motion'];
+    const TREND_PRESET_TAGS = [
+      'Dance Challenge',
+      'TikTok Sound',
+      'Viral Meme',
+      'One Breath Challenge',
+      'Toploader Decor',
+      'Baby Flower Challenge',
+      'Andless Challenge',
+      'Cameo Love Trend'
+    ];
+    const VARIETY_PRESETS = [
+      'Badge War S4',
+      'Badge War S3',
+      'Badge War S2',
+      'Badge War S1',
+      'SecretBase',
+      'tripleS BEHIND',
+      'SIGNAL WEEKLY'
+    ];
+
+    const CATEGORIES = [
+      { id: 'cat_1', num: 1, act: 'Pre-Show', actTitle: 'Pre-Show: The Red Carpet & Personal Showcases', title: 'Attractiveness (Visual Ranking S1–S24)', subtitle: 'Full 1-to-24 Pointed Ladder (#1 = 24 pts down to #24 = 1 pt) — merged group standings + side-by-side personal lists at Reveal.', mode: 'rank_24', preset: 'members' },
+      { id: 'cat_2', num: 2, act: 'Pre-Show', actTitle: 'Pre-Show: The Red Carpet & Personal Showcases', title: 'Most GF Material', subtitle: 'Weighted Top 3 Ballot (5/3/1 pts + optional 2x Como Boost).', mode: 'weighted', helper: 'members' },
+      { id: 'cat_3', num: 3, act: 'Pre-Show', actTitle: 'Pre-Show: The Red Carpet & Personal Showcases', title: 'General Fondness (Bias Board S1–S24)', subtitle: 'Full 1-to-24 Pointed Ladder (#1 = 24 pts down to #24 = 1 pt) — combined leaderboard + side-by-side personal lists.', mode: 'rank_24', preset: 'members' },
+
+      { id: 'cat_4', num: 4, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Objekt of the Year', subtitle: 'Weighted Top 3 Ballot — pick member + edition (Atom02, Binary02, Cream02, Divine02, Special, DCO / Motion).', mode: 'weighted', helper: 'objekt' },
+      { id: 'cat_5', num: 5, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Reels / TikTok', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_6', num: 6, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Trend of the Year', subtitle: 'Weighted Top 3 Ballot — use the Trend Quick-Builder & optionally tag S1–S24 member(s) so their 3D Objekt card reveals!', mode: 'weighted', helper: 'trend', isNew: true },
+      { id: 'cat_7', num: 7, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best SIGNAL (Daily Vlog)', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_8', num: 8, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best SIGNAL Live (YouTube)', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_9', num: 9, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best COSMO Live', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_10', num: 10, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Variety Series', subtitle: 'Collaborative Draft + 1.0–10.0 consensus rating across all judges.', mode: 'consensus', preset: 'variety' },
+      { id: 'cat_11', num: 11, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best One-Off Content / Behind-the-Scenes', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+
+      { id: 'cat_12', num: 12, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Duo', subtitle: 'Weighted Top 3 Ballot — 2-Member Quick Builder.', mode: 'weighted', helper: 'duo' },
+      { id: 'cat_13', num: 13, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Trio', subtitle: 'Weighted Top 3 Ballot — 3-Member Quick Builder.', mode: 'weighted', helper: 'trio' },
+      { id: 'cat_14', num: 14, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Squad (4+ Members / HAUS)', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_15', num: 15, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Most Chaotic / Comedy Combo', subtitle: 'Weighted Top 3 Ballot — 2-Member Quick Builder or custom text.', mode: 'weighted', helper: 'duo' },
+
+      { id: 'cat_16', num: 16, act: 'Act III', actTitle: 'Act III: The Discography & Chronological Music Timeline', title: 'msnz Dimension Ranking', subtitle: 'Ordered Pointed Ranking (#1 = 4 pts down to #4 = 1 pt).', mode: 'rank_ordered', preset: 'msnz_units' },
+      { id: 'cat_17', num: 17, act: 'Act III', actTitle: 'Act III: The Discography & Chronological Music Timeline', title: 'msnz Song Ranking (Beyond Beauty)', subtitle: 'Ordered Pointed Ranking (N pts down to 1 pt).', mode: 'rank_ordered', preset: 'msnz_songs' },
+      { id: 'cat_18', num: 18, act: 'Act III', actTitle: 'Act III: The Discography & Chronological Music Timeline', title: '2026 Comebacks & Singles Ranking', subtitle: 'Ordered Pointed Ranking (N pts down to 1 pt).', mode: 'rank_ordered', preset: 'songs_2026' },
+      { id: 'cat_19', num: 19, act: 'Act III', actTitle: 'Act III: The Discography & Chronological Music Timeline', title: 'All-Time Discography Ranking', subtitle: 'Ordered Pointed Ranking (N pts down to 1 pt) + custom track input.', mode: 'rank_ordered', preset: 'songs_alltime' },
+      { id: 'cat_20', num: 20, act: 'Act III', actTitle: 'Act III: The Discography & Chronological Music Timeline', title: 'Song of the Year (SOTY)', subtitle: '4- or 8-contender 1v1 knockout bracket + import from Act III.', mode: 'bracket', preset: 'songs_2026' },
+
+      { id: 'cat_21', num: 21, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Cover (Vocal / Dance / Seed Stage)', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_22', num: 22, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Live Performance', subtitle: 'Weighted Top 3 Ballot.', mode: 'weighted', helper: 'members' },
+
+      { id: 'cat_23', num: 23, act: 'Act V', actTitle: 'Act V: The Daesangs (Grand Prizes)', title: 'Underrated Member of the Year', subtitle: 'Weighted Top 3 Ballot + 2x Como Boost.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_24', num: 24, act: 'Act V', actTitle: 'Act V: The Daesangs (Grand Prizes)', title: 'Most Improved Member', subtitle: 'Weighted Top 3 Ballot + 2x Como Boost.', mode: 'weighted', helper: 'members' },
+      { id: 'cat_25', num: 25, act: 'Act V', actTitle: 'Act V: The Daesangs (Grand Prizes)', title: 'Best Performing Member (MVP / Artist of the Year)', subtitle: 'Weighted Top 3 Ballot + 2x Como Boost.', mode: 'weighted', helper: 'members' }
+    ];
+
+    const JUDGE_ACCENTS = ['#00f5d4', '#9d4edd', '#f43f5e', '#ffd166'];
+
+    function getPresetPool(preset) {
+      if (preset === 'members') return MEMBERS.map(m => m.label);
+      if (preset === 'variety') return [...VARIETY_PRESETS];
+      if (preset === 'msnz_units') return [...MSNZ_UNITS];
+      if (preset === 'msnz_songs') return [...MSNZ_SONGS];
+      if (preset === 'songs_2026') return [...PRESET_2026_SONGS];
+      if (preset === 'songs_alltime') return [...PRESET_ALLTIME_SONGS];
+      return [];
+    }
+
+    /***************************************************************************
+     * 3. 3D HOLOGRAPHIC COSMO OBJEKT CARD ENGINE
+     ***************************************************************************/
+    const CUSTOM_OBJEKT_STORAGE_KEY = 'triples_cosmo_custom_objekts_2026';
+
+    function loadCustomObjektPhotos() {
+      try { const raw = localStorage.getItem(CUSTOM_OBJEKT_STORAGE_KEY); return raw ? JSON.parse(raw) : {}; }
+      catch (e) { return {}; }
+    }
+    function saveCustomObjektPhotos(map) {
+      try { localStorage.setItem(CUSTOM_OBJEKT_STORAGE_KEY, JSON.stringify(map)); }
+      catch (e) { showToast('Storage quota reached — try a smaller photo!'); }
+    }
+    let customObjektPhotos = loadCustomObjektPhotos();
+
+    function getContrastTextColor(hex) {
+      const clean = (hex || '#00f5d4').replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 0;
+      const g = parseInt(clean.substring(2, 4), 16) || 245;
+      const b = parseInt(clean.substring(4, 6), 16) || 212;
+      return ((r * 299 + g * 587 + b * 114) / 1000) >= 152 ? '#090b16' : '#ffffff';
+    }
+
+    function detectWinningMembers(winnerText) {
+      if (!winnerText) return [];
+      const text = String(winnerText);
+      const found = [], seenS = new Set();
+      const sRegex = /\bS(2[0-4]|1[0-9]|[1-9])\b/gi;
+      let match;
+      while ((match = sRegex.exec(text)) !== null) {
+        const sNum = parseInt(match[1], 10);
+        const m = MEMBERS.find(x => x.s === sNum);
+        if (m && !seenS.has(m.s)) { seenS.add(m.s); found.push(m); }
+      }
+      MEMBERS.forEach(m => {
+        if (seenS.has(m.s)) return;
+        if (new RegExp(`\\b${m.name}\\b`, 'i').test(text) || text.includes(m.hangul)) {
+          seenS.add(m.s); found.push(m);
+        }
+      });
+      return found;
+    }
+
+    function detectObjektEdition(winnerText) {
+      const text = String(winnerText || '');
+      for (const ed of OBJEKT_EDITIONS) {
+        if (new RegExp(ed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(text)) return ed;
+      }
+      return 'Gravity02';
+    }
+
+    function handleObjektPointerMove(ev, el) {
+      const rect = el.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) / rect.width;
+      const y = (ev.clientY - rect.top) / rect.height;
+      const tiltWrap = el.querySelector('.objekt-tilt-wrap');
+      if (tiltWrap) tiltWrap.style.transform = `rotateX(${((0.5 - y) * 24).toFixed(2)}deg) rotateY(${((x - 0.5) * 24).toFixed(2)}deg)`;
+      el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    }
+    function handleObjektPointerLeave(el) {
+      const tiltWrap = el.querySelector('.objekt-tilt-wrap');
+      if (tiltWrap) tiltWrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      el.style.setProperty('--mx', '50%'); el.style.setProperty('--my', '35%');
+    }
+    function toggleObjektCardFlip(cardDomId) {
+      const f = document.getElementById(cardDomId);
+      if (f) f.classList.toggle('is-flipped');
+    }
+
+    function buildSingleObjektCardHtml(member, options = {}) {
+      const {
+        awardTitle = 'COSMO Winner', winnerEntryText = member.label, scoreText = '',
+        breakdown = [], edition = 'Gravity02', size = 'lg',
+        cardDomId = `obj_${member.s}_${Math.random().toString(36).slice(2, 7)}`
+      } = options;
+      const frameColor = member.color;
+      const frameTextColor = getContrastTextColor(frameColor);
+      const customImg = customObjektPhotos[member.s];
+      const serialCode = `${edition.replace(/\s+/g, '').toUpperCase()} • #10${member.s}Z`;
+      const sizeClasses = size === 'sm' ? 'w-28 h-[172px]' : size === 'md' ? 'w-44 h-[272px]' : 'w-56 sm:w-64 h-[345px] sm:h-[395px]';
+      const unitIcon = member.msnz === 'moon' ? '☾' : member.msnz === 'sun' ? '☀' : member.msnz === 'neptune' ? '♆' : '✦';
+
+      return `
+        <div class="flex flex-col items-center gap-2 animate-objekt-in">
+          <div class="objekt-scene ${sizeClasses} cursor-pointer" style="--objekt-glow:${frameColor}66;"
+            onpointermove="handleObjektPointerMove(event, this)" onpointerleave="handleObjektPointerLeave(this)" onclick="toggleObjektCardFlip('${cardDomId}')">
+            <div class="objekt-tilt-wrap w-full h-full">
+              <div id="${cardDomId}" class="objekt-flipper">
+                <div class="objekt-face flex p-2 sm:p-2.5" style="background:${frameColor}; color:${frameTextColor};">
+                  <div class="relative flex-1 h-full rounded-xl overflow-hidden bg-obsidian border border-black/20 flex flex-col justify-between">
+                    ${customImg
+                      ? `<img src="${customImg}" alt="${escapeHtml(member.name)}" class="absolute inset-0 w-full h-full object-cover" />`
+                      : `<div class="absolute inset-0" style="background:radial-gradient(circle at 50% 28%, ${frameColor}55 0%, rgba(12,14,30,0.92) 68%), linear-gradient(160deg, #0b0d1f 0%, #161936 55%, ${frameColor}33 100%);"></div>
+                         <svg viewBox="0 0 200 280" class="absolute inset-0 w-full h-full opacity-95" preserveAspectRatio="xMidYMid slice">
+                           <circle cx="100" cy="108" r="68" fill="none" stroke="${frameColor}" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 4" />
+                           <path d="M76 52 L85 38 L100 48 L115 38 L124 52 Z" fill="#ffd166" opacity="0.92" />
+                           <circle cx="100" cy="96" r="27" fill="${frameColor}" fill-opacity="0.92" />
+                           <path d="M52 215 C52 162, 148 162, 148 215 Z" fill="${frameColor}" fill-opacity="0.85" />
+                           <text x="100" y="106" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="24" fill="${frameTextColor}">${member.id}</text>
+                         </svg>`}
+                    <div class="relative z-10 p-2 flex items-center justify-between gap-1 bg-gradient-to-b from-black/65 via-black/25 to-transparent">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-black/65 text-white border border-white/20">${unitIcon} ${escapeHtml(member.msnz)}</span>
+                      <span class="px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold bg-black/65 text-goldAcc border border-goldAcc/40">${member.emoji}</span>
+                    </div>
+                    <div class="relative z-10 p-2.5 bg-gradient-to-t from-black/85 via-black/55 to-transparent text-left">
+                      <div class="text-[10px] font-bold text-gray-300">${escapeHtml(member.hangul)}</div>
+                      <div class="font-display font-black text-base sm:text-xl text-white leading-tight">${escapeHtml(member.name)}</div>
+                      ${size !== 'sm' ? `<div class="mt-1 inline-block px-2 py-0.5 rounded bg-white/15 text-[9px] font-extrabold uppercase text-cyanAcc truncate max-w-full">🏆 ${escapeHtml(awardTitle)}</div>` : ''}
+                    </div>
+                  </div>
+                  <div class="w-6 sm:w-7 pl-1.5 flex flex-col items-center justify-between py-1 shrink-0">
+                    <span class="font-display font-black text-[10px]">S</span>
+                    <div class="objekt-spine-text font-display font-black text-[10px] sm:text-xs tracking-widest uppercase whitespace-nowrap">${escapeHtml(member.name)} • ${member.id}</div>
+                    <div class="flex flex-col items-center gap-1">
+                      <span class="objekt-spine-text font-mono font-bold text-[8px] opacity-85">${escapeHtml(serialCode)}</span>
+                      <div class="w-3.5 h-3.5 rounded-[2px] border border-current p-[1.5px] grid grid-cols-2 gap-[1px] opacity-85"><span class="bg-current"></span><span></span><span></span><span class="bg-current"></span></div>
+                    </div>
+                  </div>
+                  <div class="objekt-holo-foil"></div>
+                </div>
+                <div class="objekt-face objekt-back p-2.5 bg-obsidian border-2" style="border-color:${frameColor};">
+                  <div class="rounded-xl p-3 h-full flex flex-col justify-between bg-gradient-to-b from-panel to-obsidian text-left">
+                    <div class="space-y-1 border-b border-white/10 pb-2">
+                      <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded-md font-display font-black text-xs" style="background:${frameColor}; color:${frameTextColor};">${member.id} • ${member.msnz.toUpperCase()}</span>
+                        <span class="font-mono text-[10px] text-gray-400">2026</span>
+                      </div>
+                      <div class="font-display font-black text-lg text-white">${escapeHtml(member.name)} <span class="text-xs text-gray-400">${escapeHtml(member.hangul)}</span></div>
+                    </div>
+                    <div class="space-y-1 my-auto">
+                      <div class="text-[10px] font-extrabold uppercase text-goldAcc">Award Won</div>
+                      <div class="font-display font-bold text-xs text-white leading-snug">${escapeHtml(awardTitle)}</div>
+                      <div class="text-[11px] text-cyanAcc font-bold truncate">${escapeHtml(winnerEntryText)}</div>
+                      ${scoreText ? `<div class="inline-block px-2 py-0.5 rounded bg-cyanAcc/15 border border-cyanAcc/40 font-display font-black text-xs text-cyanAcc">${escapeHtml(scoreText)}</div>` : ''}
+                    </div>
+                    <div class="border-t border-white/10 pt-2">
+                      <div class="text-[9px] font-extrabold uppercase text-gray-400 mb-1">Judge Breakdown</div>
+                      <div class="flex flex-wrap gap-1 max-h-20 overflow-y-auto">
+                        ${breakdown.length ? breakdown.map(b => `<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-gray-200">${escapeHtml(b)}</span>`).join('') : '<span class="text-[10px] text-gray-500">Gravity Winner</span>'}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="objekt-holo-foil"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${size !== 'sm' ? `<button onclick="toggleObjektCardFlip('${cardDomId}')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-cyanAcc cursor-pointer">🔄 Flip Objekt Card</button>` : ''}
+        </div>
+      `;
+    }
+
+    function buildSpecialTrophyObjektHtml(winnerTitle, awardTitle, scoreText = '', breakdown = [], size = 'lg') {
+      const cardDomId = `trophy_${Math.random().toString(36).slice(2, 7)}`;
+      const sizeClasses = size === 'sm' ? 'w-28 h-[172px]' : 'w-56 sm:w-64 h-[345px] sm:h-[395px]';
+      return `
+        <div class="flex flex-col items-center gap-2 animate-objekt-in">
+          <div class="objekt-scene ${sizeClasses} cursor-pointer" style="--objekt-glow:rgba(255,209,102,0.5);"
+            onpointermove="handleObjektPointerMove(event, this)" onpointerleave="handleObjektPointerLeave(this)" onclick="toggleObjektCardFlip('${cardDomId}')">
+            <div class="objekt-tilt-wrap w-full h-full">
+              <div id="${cardDomId}" class="objekt-flipper">
+                <div class="objekt-face flex p-2.5 bg-gradient-to-br from-goldAcc via-cyanAcc to-violetAcc text-obsidian">
+                  <div class="relative flex-1 h-full rounded-xl bg-obsidian p-3 flex flex-col justify-between text-center">
+                    <div class="flex justify-between"><span class="px-1.5 py-0.5 rounded bg-goldAcc/20 text-[9px] font-black text-goldAcc">SPECIAL</span><span class="font-mono text-[9px] text-cyanAcc">#2026Z</span></div>
+                    <div class="my-auto space-y-2">
+                      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-goldAcc to-violetAcc flex items-center justify-center text-2xl shadow-gold">🏆</div>
+                      <div class="text-[9px] font-extrabold uppercase text-cyanAcc">${escapeHtml(awardTitle)}</div>
+                      <div class="font-display font-black text-base sm:text-lg text-white leading-tight break-words">${escapeHtml(winnerTitle)}</div>
+                      ${scoreText ? `<div class="text-xs font-black text-goldAcc">${escapeHtml(scoreText)}</div>` : ''}
+                    </div>
+                    <div class="text-[8px] font-mono text-gray-400 border-t border-white/10 pt-1.5">tripleS COSMO ARCHIVE</div>
+                  </div>
+                  <div class="w-5 pl-1 flex flex-col items-center justify-between py-1 shrink-0"><span class="font-display font-black text-[9px]">S</span><span class="objekt-spine-text font-display font-black text-[9px] uppercase">TROPHY</span><span class="font-mono text-[8px]">26</span></div>
+                  <div class="objekt-holo-foil"></div>
+                </div>
+                <div class="objekt-face objekt-back p-2.5 bg-obsidian border-2 border-goldAcc">
+                  <div class="rounded-xl p-3 h-full flex flex-col justify-between bg-panel text-left">
+                    <div><span class="text-[10px] font-black uppercase text-goldAcc">Official Result</span><h4 class="font-display font-black text-base text-white mt-1">${escapeHtml(winnerTitle)}</h4><p class="text-xs text-cyanAcc">${escapeHtml(awardTitle)}</p></div>
+                    <div class="flex flex-wrap gap-1 max-h-28 overflow-y-auto">${breakdown.map(b => `<span class="px-1.5 py-0.5 rounded bg-obsidian text-[9px] text-gray-200">${escapeHtml(b)}</span>`).join('')}</div>
+                  </div>
+                  <div class="objekt-holo-foil"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${size !== 'sm' ? `<button onclick="toggleObjektCardFlip('${cardDomId}')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-goldAcc cursor-pointer">🔄 Flip Special Objekt</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderWinnerObjektShowcase(winnerItem, cat, size = 'lg') {
+      if (!winnerItem) return '';
+      const members = detectWinningMembers(winnerItem.name);
+      const edition = detectObjektEdition(winnerItem.name);
+      const scoreText = `${winnerItem.score} ${winnerItem.suffix}`;
+      if (members.length === 0) return buildSpecialTrophyObjektHtml(winnerItem.name, cat.title, scoreText, winnerItem.breakdown || [], size);
+      if (members.length === 1) return buildSingleObjektCardHtml(members[0], { awardTitle: cat.title, winnerEntryText: winnerItem.name, scoreText, breakdown: winnerItem.breakdown || [], edition, size });
+      const cardSize = size === 'sm' ? 'sm' : 'md';
+      return `<div class="flex flex-wrap items-center justify-center gap-3">${members.slice(0, 4).map((m, idx) => `<div class="objekt-fan-card" style="transform:rotate(${(idx - (members.length - 1) / 2) * 3.5}deg);">${buildSingleObjektCardHtml(m, { awardTitle: cat.title, winnerEntryText: winnerItem.name, scoreText, breakdown: winnerItem.breakdown || [], edition, size: cardSize })}</div>`).join('')}</div>`;
+    }
+
+    function openObjektGalleryModal() { renderObjektGalleryGrid(); document.getElementById('objekt-gallery-modal').classList.replace('hidden', 'flex'); }
+    function closeObjektGalleryModal() { document.getElementById('objekt-gallery-modal').classList.replace('flex', 'hidden'); }
+
+    function renderObjektGalleryGrid() {
+      const grid = document.getElementById('objekt-gallery-grid');
+      if (!grid) return;
+      grid.innerHTML = MEMBERS.map(m => {
+        const hasPhoto = Boolean(customObjektPhotos[m.s]);
+        return `
+          <div class="rounded-2xl bg-obsidian border border-white/10 p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-display font-bold text-xs text-white truncate"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style="background:${m.color}"></span>${m.id} ${escapeHtml(m.name)}</span>
+              <span class="text-[9px] font-bold text-gray-400 uppercase">${m.msnz}</span>
+            </div>
+            <div class="h-28 rounded-xl overflow-hidden bg-panel border border-white/10 flex items-center justify-center">
+              ${hasPhoto ? `<img src="${customObjektPhotos[m.s]}" class="w-full h-full object-cover" />` : `<div class="text-center"><div class="font-display font-black text-xl" style="color:${m.color}">${m.id}</div><div class="text-[10px] text-gray-400">${m.emoji} Holo</div></div>`}
+            </div>
+            <div class="flex gap-1.5">
+              <label class="flex-1 py-1.5 rounded-xl bg-cyanAcc/15 border border-cyanAcc/40 text-cyanAcc text-[11px] font-bold text-center cursor-pointer">
+                📷 Upload <input type="file" accept="image/*" onchange="handleUploadMemberObjektPhoto(${m.s}, event)" class="hidden" />
+              </label>
+              ${hasPhoto ? `<button onclick="removeMemberObjektPhoto(${m.s})" class="px-2 py-1.5 rounded-xl bg-roseAcc/15 text-roseAcc text-[11px] font-bold cursor-pointer">✕</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleUploadMemberObjektPhoto(sNum, ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 360 / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          customObjektPhotos[sNum] = canvas.toDataURL('image/jpeg', 0.72);
+          saveCustomObjektPhotos(customObjektPhotos);
+          renderObjektGalleryGrid(); renderApp();
+          showToast(`Saved compressed Objekt for S${sNum}!`);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function removeMemberObjektPhoto(sNum) {
+      delete customObjektPhotos[sNum]; saveCustomObjektPhotos(customObjektPhotos);
+      renderObjektGalleryGrid(); renderApp(); showToast(`Reset S${sNum} Objekt.`);
+    }
+
+    /***************************************************************************
+     * 4. HARDENED MULTI-LAYER LIVE SYNC ENGINE (PEERJS 1.5.5 + HEARTBEAT + OUTBOX)
+     ***************************************************************************/
+    const PEER_CONFIG = {
+      debug: 0,
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:global.stun.twilio.com:3478' }
+        ]
+      }
+    };
+
+    let roomState = null;
+    let client = {
+      role: null,
+      roomCode: null,
+      seatIndex: 0,
+      setupJudgeCount: 3,
+      joinLookupState: null,
+      activeCatId: 'cat_1',
+      dragRankIndex: null,
+      comboBuilder: [],
+      objektMember: MEMBERS[0].label,
+      objektEdition: OBJEKT_EDITIONS[3],
+      trendDraftName: '',
+      trendDraftMembers: [],
+      hostView: 'lobby',
+      liveDisplayMode: 'tracker',
+      liveInspectCatId: 'cat_6',
+      revealCatId: 'cat_1',
+      revealStep: 0,
+      revealCompareMode: 'merged',
+      p2pStatus: 'idle', // 'idle' | 'connecting' | 'live' | 'reconnecting' | 'fallback'
+      peer: null,
+      hostConnections: {}, // peerId -> conn
+      judgeConn: null,
+      bc: null,
+      heartbeatTimer: null,
+      reconnectTimer: null,
+      reconnectAttempt: 0,
+      dirtyOutbox: false,
+      lastAckRev: 0,
+      debounceTimer: null,
+      wakeLock: null
+    };
+
+    function sanitizeCode(code) { return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+    function escapeHtml(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    function escapeAttr(str) { return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner'), text = document.getElementById('toast-text');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(banner._t);
+      banner._t = setTimeout(() => banner.classList.add('opacity-0', 'translate-y-3'), 2600);
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'WAV';
+      for (let i = 0; i < 3; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function getLocalStorageKey(code) { return `triples_cosmo_awards_2026_${sanitizeCode(code)}`; }
+
+    function saveRoomToLocal(state) {
+      if (!state?.roomCode) return;
+      try {
+        state.updatedAt = Date.now();
+        localStorage.setItem(getLocalStorageKey(state.roomCode), JSON.stringify(state));
+        localStorage.setItem('triples_cosmo_last_room', state.roomCode);
+      } catch (e) {}
+    }
+
+    function loadRoomFromLocal(code) {
+      try { const raw = localStorage.getItem(getLocalStorageKey(code)); return raw ? JSON.parse(raw) : null; }
+      catch (e) { return null; }
+    }
+
+    function getJudgeConnectionBadge(j) {
+      const age = Date.now() - (j.lastSeen || 0);
+      if (j.connected && age < 11000) return { dot: 'bg-emerald-400 live-dot', label: 'Live', textCls: 'text-emerald-300' };
+      if (j.connected && age < 26000) return { dot: 'bg-amber-400', label: 'Reconnecting', textCls: 'text-amber-300' };
+      return { dot: 'bg-gray-500', label: 'Offline', textCls: 'text-gray-400' };
+    }
+
+    function updateSyncPill() {
+      const pill = document.getElementById('sync-status-pill');
+      const roomTag = document.getElementById('header-room-tag');
+      if (roomTag) {
+        if (client.roomCode) { roomTag.textContent = `ROOM: ${client.roomCode}`; roomTag.classList.remove('hidden'); }
+        else roomTag.classList.add('hidden');
+      }
+      if (!pill) return;
+      if (!client.roomCode) {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/5 text-gray-300 border border-white/15';
+        pill.textContent = 'Ready'; return;
+      }
+      if (client.role === 'host' && roomState) {
+        const judges = roomState.judges.slice(0, roomState.judgeCount);
+        const liveCount = judges.filter(j => getJudgeConnectionBadge(j).label === 'Live').length;
+        if (client.p2pStatus === 'live') {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+          pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> Live P2P Ready • ${liveCount}/${judges.length} Judges Connected`;
+        } else if (client.p2pStatus === 'connecting') {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40';
+          pill.textContent = '🟡 Starting P2P Host...';
+        } else {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-500/40';
+          pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-orange-400"></span> Offline / Ballot-Code Mode`;
+        }
+        return;
+      }
+      if (client.p2pStatus === 'live') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> Live Synced${client.dirtyOutbox ? ' • Sending...' : ''}`;
+      } else if (client.p2pStatus === 'reconnecting' || client.p2pStatus === 'connecting') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40';
+        pill.textContent = `🟡 Reconnecting...${client.dirtyOutbox ? ' (Outbox Saved)' : ''}`;
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-500/40';
+        pill.textContent = '🟠 Offline / Ballot-Code Mode';
+      }
+    }
+
+    function teardownNetworking() {
+      clearInterval(client.heartbeatTimer); client.heartbeatTimer = null;
+      clearTimeout(client.reconnectTimer); client.reconnectTimer = null;
+      if (client.bc) { try { client.bc.close(); } catch (e) {} client.bc = null; }
+      if (client.judgeConn) { try { client.judgeConn.close(); } catch (e) {} client.judgeConn = null; }
+      Object.values(client.hostConnections).forEach(c => { try { c.close(); } catch (e) {} });
+      client.hostConnections = {};
+      if (client.peer) { try { client.peer.destroy(); } catch (e) {} client.peer = null; }
+      client.p2pStatus = 'idle'; updateSyncPill();
+    }
+
+    function initBroadcastChannel(code) {
+      if (typeof BroadcastChannel === 'undefined') return;
+      try {
+        client.bc = new BroadcastChannel(`triples_awards_2026_${sanitizeCode(code)}`);
+        client.bc.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg) return;
+          if (client.role === 'host' && msg.type === 'JUDGE_PATCH') applyJudgePatchOnHost(msg);
+          else if (client.role === 'host' && msg.type === 'PING' && typeof msg.seatIndex === 'number') {
+            markJudgeHeartbeat(msg.seatIndex);
+            client.bc.postMessage({ type: 'PONG', seatIndex: msg.seatIndex, ts: Date.now() });
+          } else if (client.role === 'judge' && msg.type === 'STATE_SYNC' && msg.state) {
+            mergeIncomingHostStateForJudge(msg.state);
+          } else if (msg.type === 'DISCOVERY_PING' && client.role === 'host' && roomState) {
+            client.bc.postMessage({ type: 'DISCOVERY_PONG', state: roomState });
+          }
+        };
+      } catch (e) {}
+    }
+
+    function markJudgeHeartbeat(seatIndex) {
+      if (!roomState?.judges?.[seatIndex]) return;
+      roomState.judges[seatIndex].connected = true;
+      roomState.judges[seatIndex].lastSeen = Date.now();
+      saveRoomToLocal(roomState);
+    }
+
+    function initHostNetworking(code) {
+      teardownNetworking();
+      const clean = sanitizeCode(code);
+      initBroadcastChannel(clean);
+      client.p2pStatus = 'connecting'; updateSyncPill();
+
+      // Host periodic refresh of judge live dots
+      client.heartbeatTimer = setInterval(() => {
+        updateSyncPill();
+        if (client.role === 'host' && client.hostView === 'lobby') renderJudgeStatusGridOnly();
+      }, 4000);
+
+      if (typeof Peer === 'undefined') { client.p2pStatus = 'fallback'; updateSyncPill(); return; }
+      try {
+        const peer = new Peer(`triples-awards-2026-${clean}`, PEER_CONFIG);
+        client.peer = peer;
+        peer.on('open', () => { client.p2pStatus = 'live'; updateSyncPill(); });
+        peer.on('connection', (conn) => {
+          client.hostConnections[conn.peer] = conn;
+          conn.on('open', () => { if (roomState) try { conn.send({ type: 'STATE_SYNC', state: roomState }); } catch (e) {} });
+          conn.on('data', (data) => {
+            if (!data) return;
+            if (data.type === 'JUDGE_PATCH') applyJudgePatchOnHost(data);
+            else if (data.type === 'PING' && typeof data.seatIndex === 'number') {
+              markJudgeHeartbeat(data.seatIndex);
+              try { conn.send({ type: 'PONG', ts: Date.now() }); } catch (e) {}
+            }
+          });
+          conn.on('close', () => { delete client.hostConnections[conn.peer]; updateSyncPill(); });
+        });
+        peer.on('error', () => { client.p2pStatus = 'fallback'; updateSyncPill(); });
+      } catch (e) { client.p2pStatus = 'fallback'; updateSyncPill(); }
+    }
+
+    function scheduleJudgeReconnect() {
+      if (client.role !== 'judge' || !client.roomCode) return;
+      clearTimeout(client.reconnectTimer);
+      const delay = Math.min(12000, 1000 * Math.pow(1.6, client.reconnectAttempt));
+      client.reconnectAttempt = Math.min(client.reconnectAttempt + 1, 6);
+      client.p2pStatus = 'reconnecting'; updateSyncPill();
+      client.reconnectTimer = setTimeout(() => {
+        if (client.role === 'judge' && client.roomCode) {
+          initJudgeNetworking(client.roomCode, (st) => mergeIncomingHostStateForJudge(st));
+        }
+      }, delay);
+    }
+
+    function initJudgeNetworking(code, onStateResolved) {
+      teardownNetworking();
+      const clean = sanitizeCode(code);
+      initBroadcastChannel(clean);
+      client.p2pStatus = 'connecting'; updateSyncPill();
+
+      const localFound = loadRoomFromLocal(clean);
+      if (localFound && onStateResolved) onStateResolved(localFound);
+
+      if (client.bc) {
+        try {
+          client.bc.postMessage({ type: 'DISCOVERY_PING' });
+          const orig = client.bc.onmessage;
+          client.bc.onmessage = (ev) => {
+            if (ev.data?.type === 'DISCOVERY_PONG' && ev.data.state && onStateResolved) onStateResolved(ev.data.state);
+            if (orig) orig(ev);
+          };
+        } catch (e) {}
+      }
+
+      // 4-second Judge PING heartbeat
+      client.heartbeatTimer = setInterval(() => {
+        if (client.role !== 'judge' || !roomState) return;
+        const ping = { type: 'PING', seatIndex: client.seatIndex, ts: Date.now() };
+        if (client.bc) try { client.bc.postMessage(ping); } catch (e) {}
+        if (client.judgeConn?.open) try { client.judgeConn.send(ping); } catch (e) {}
+        if (client.dirtyOutbox) flushJudgeOutboxNow();
+      }, 4000);
+
+      if (typeof Peer === 'undefined') { client.p2pStatus = 'fallback'; updateSyncPill(); return; }
+      try {
+        const peer = new Peer(undefined, PEER_CONFIG);
+        client.peer = peer;
+        peer.on('open', () => {
+          const conn = peer.connect(`triples-awards-2026-${clean}`, { reliable: true });
+          client.judgeConn = conn;
+          conn.on('open', () => {
+            client.p2pStatus = 'live'; client.reconnectAttempt = 0; updateSyncPill();
+            if (client.role === 'judge' && roomState) flushJudgeOutboxNow();
+          });
+          conn.on('data', (data) => {
+            if (!data) return;
+            if (data.type === 'STATE_SYNC' && data.state && onStateResolved) onStateResolved(data.state);
+            else if (data.type === 'ACK' && data.seatIndex === client.seatIndex) {
+              if ((data.rev || 0) >= client.lastAckRev) {
+                client.lastAckRev = data.rev || 0;
+                client.dirtyOutbox = false;
+                updateSyncPill();
+              }
+            }
+          });
+          conn.on('close', () => scheduleJudgeReconnect());
+          conn.on('error', () => scheduleJudgeReconnect());
+        });
+        peer.on('error', () => scheduleJudgeReconnect());
+      } catch (e) { client.p2pStatus = 'fallback'; updateSyncPill(); }
+    }
+
+    function manualResyncNow() {
+      if (client.role === 'judge' && client.roomCode) {
+        client.reconnectAttempt = 0;
+        flushJudgeOutboxNow();
+        initJudgeNetworking(client.roomCode, (st) => mergeIncomingHostStateForJudge(st));
+        showToast('Re-syncing with Main Screen...');
+      } else if (client.role === 'host' && client.roomCode) {
+        initHostNetworking(client.roomCode);
+        broadcastStateFromHost();
+        showToast('Host P2P refreshed & state broadcast!');
+      }
+    }
+
+    function broadcastStateFromHost() {
+      if (!roomState || client.role !== 'host') return;
+      saveRoomToLocal(roomState);
+      const payload = { type: 'STATE_SYNC', state: roomState };
+      if (client.bc) try { client.bc.postMessage(payload); } catch (e) {}
+      Object.values(client.hostConnections).forEach(c => { if (c?.open) try { c.send(payload); } catch (e) {} });
+    }
+
+    function flushJudgeOutboxNow(activityItem = null) {
+      if (!roomState || client.role !== 'judge') return;
+      const idx = client.seatIndex;
+      const ballot = roomState.ballots[idx] || createEmptyBallot(idx);
+      const msg = {
+        type: 'JUDGE_PATCH',
+        seatIndex: idx,
+        rev: ballot.rev || 1,
+        judgeMeta: { ...roomState.judges[idx], connected: true, lastSeen: Date.now() },
+        ballot,
+        sharedDrafts: roomState.sharedDrafts,
+        activityItem
+      };
+      saveRoomToLocal(roomState);
+      if (client.bc) try { client.bc.postMessage(msg); } catch (e) {}
+      if (client.judgeConn?.open) {
+        try { client.judgeConn.send(msg); client.dirtyOutbox = false; }
+        catch (e) { client.dirtyOutbox = true; }
+      } else {
+        client.dirtyOutbox = true;
+      }
+      updateSyncPill();
+    }
+
+    function pushJudgeUpdateToHost(activityText, debounced = false) {
+      if (!roomState || client.role !== 'judge') return;
+      const idx = client.seatIndex;
+      if (!roomState.ballots[idx]) roomState.ballots[idx] = createEmptyBallot(idx);
+      roomState.ballots[idx].rev = (roomState.ballots[idx].rev || 0) + 1;
+      roomState.ballots[idx].updatedAt = Date.now();
+      client.dirtyOutbox = true;
+
+      const activityItem = activityText ? {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        judgeName: roomState.judges[idx]?.name || `Judge ${idx + 1}`,
+        color: roomState.judges[idx]?.color || '#00f5d4',
+        text: activityText
+      } : null;
+
+      if (activityItem) {
+        if (!Array.isArray(roomState.activityFeed)) roomState.activityFeed = [];
+        roomState.activityFeed.unshift(activityItem);
+        roomState.activityFeed = roomState.activityFeed.slice(0, 50);
+      }
+      saveRoomToLocal(roomState);
+
+      if (debounced) {
+        clearTimeout(client.debounceTimer);
+        client.debounceTimer = setTimeout(() => flushJudgeOutboxNow(activityItem), 150);
+      } else {
+        flushJudgeOutboxNow(activityItem);
+      }
+    }
+
+    // Conflict-free per-judge merge keyed by seatIndex + monotonic rev
+    function applyJudgePatchOnHost(msg) {
+      if (!roomState || client.role !== 'host') return;
+      const idx = msg.seatIndex;
+      if (typeof idx !== 'number' || !roomState.judges[idx]) return;
+
+      const existingBallot = roomState.ballots[idx] || createEmptyBallot(idx);
+      const incomingRev = msg.rev || msg.ballot?.rev || 0;
+      const existingRev = existingBallot.rev || 0;
+
+      if (msg.judgeMeta) {
+        roomState.judges[idx] = {
+          ...roomState.judges[idx],
+          name: msg.judgeMeta.name || roomState.judges[idx].name,
+          color: msg.judgeMeta.color || roomState.judges[idx].color,
+          activeCatId: msg.judgeMeta.activeCatId || roomState.judges[idx].activeCatId,
+          connected: true,
+          lastSeen: Date.now()
+        };
+      }
+
+      if (msg.ballot && incomingRev >= existingRev) {
+        roomState.ballots[idx] = {
+          ...existingBallot,
+          ...msg.ballot,
+          rev: incomingRev,
+          categories: { ...(existingBallot.categories || {}), ...(msg.ballot.categories || {}) }
+        };
+      }
+
+      if (msg.sharedDrafts) {
+        Object.keys(msg.sharedDrafts).forEach(catId => {
+          roomState.sharedDrafts[catId] = [...new Set([...(roomState.sharedDrafts[catId] || []), ...(msg.sharedDrafts[catId] || [])])];
+        });
+      }
+
+      if (msg.activityItem) {
+        if (!Array.isArray(roomState.activityFeed)) roomState.activityFeed = [];
+        if (!roomState.activityFeed.some(e => e.id === msg.activityItem.id)) {
+          roomState.activityFeed.unshift(msg.activityItem);
+          roomState.activityFeed = roomState.activityFeed.slice(0, 50);
+        }
+      }
+
+      // Send ACK back to judge connections
+      Object.values(client.hostConnections).forEach(c => {
+        if (c?.open) try { c.send({ type: 'ACK', seatIndex: idx, rev: incomingRev }); } catch (e) {}
+      });
+
+      broadcastStateFromHost();
+      renderApp();
+    }
+
+    function mergeIncomingHostStateForJudge(incoming) {
+      if (!incoming) return;
+      if (!roomState) {
+        roomState = incoming;
+      } else {
+        const mySeat = client.seatIndex;
+        const myLocalBallot = roomState.ballots?.[mySeat];
+        const myLocalMeta = roomState.judges?.[mySeat];
+        roomState = incoming;
+        if (myLocalBallot && (myLocalBallot.rev || 0) >= (incoming.ballots?.[mySeat]?.rev || 0)) {
+          roomState.ballots[mySeat] = myLocalBallot;
+        }
+        if (myLocalMeta) roomState.judges[mySeat] = { ...roomState.judges[mySeat], ...myLocalMeta, connected: true };
+      }
+      if (client.role === 'judge') renderApp();
+    }
+
+    // Screen Wake Lock Toggle (Host Main Screen)
+    async function toggleWakeLock() {
+      if (!('wakeLock' in navigator)) { showToast('Wake Lock not supported on this browser.'); return; }
+      try {
+        if (client.wakeLock) {
+          await client.wakeLock.release(); client.wakeLock = null;
+          showToast('Screen Wake Lock turned off.');
+        } else {
+          client.wakeLock = await navigator.wakeLock.request('screen');
+          client.wakeLock.addEventListener('release', () => { client.wakeLock = null; renderHeaderActions(); });
+          showToast('☀️ Screen will stay awake!');
+        }
+        renderHeaderActions();
+      } catch (e) { showToast('Could not enable Wake Lock.'); }
+    }
+
+    // Auto-reconnect on mobile tab resume & network recovery
+    window.addEventListener('online', () => { if (client.role) manualResyncNow(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && client.role === 'judge' && client.dirtyOutbox) {
+        flushJudgeOutboxNow();
+      }
+    });
+    window.addEventListener('beforeunload', (e) => {
+      if (client.role && roomState) { e.preventDefault(); e.returnValue = ''; }
+    });
+    window.addEventListener('storage', (ev) => {
+      if (!client.roomCode || !ev.newValue) return;
+      if (ev.key === getLocalStorageKey(client.roomCode)) {
+        try {
+          const parsed = JSON.parse(ev.newValue);
+          if (client.role === 'host') { roomState = parsed; renderApp(); }
+          else if (client.role === 'judge') mergeIncomingHostStateForJudge(parsed);
+        } catch (e) {}
+      }
+    });
+
+    /***************************************************************************
+     * 5. ROOM STATE FACTORY & LOBBY
+     ***************************************************************************/
+    function createEmptyBallot(seatIndex) { return { seatIndex, locked: false, rev: 0, updatedAt: Date.now(), categories: {} }; }
+
+    function buildBracketStructure(size, contenders) {
+      const list = Array.from({ length: size }, (_, i) => contenders[i] || `Contender #${i + 1}`);
+      const rounds = [], r1 = [];
+      for (let i = 0; i < size; i += 2) r1.push({ a: list[i], b: list[i + 1], winner: null });
+      rounds.push(r1);
+      let prev = r1.length;
+      while (prev > 1) {
+        const next = [];
+        for (let i = 0; i < prev; i += 2) next.push({ a: null, b: null, winner: null });
+        rounds.push(next); prev = next.length;
+      }
+      return { size, rounds };
+    }
+
+    function createNewRoomState(code, judgeCount) {
+      const clean = sanitizeCode(code);
+      const judges = Array.from({ length: judgeCount }, (_, idx) => ({
+        seatIndex: idx, name: `Judge ${idx + 1}`, color: JUDGE_ACCENTS[idx],
+        activeCatId: 'cat_1', connected: false, lastSeen: 0
+      }));
+      const ballots = {};
+      for (let i = 0; i < judgeCount; i++) ballots[i] = createEmptyBallot(i);
+      return {
+        roomCode: clean, judgeCount, judges, ballots,
+        activityFeed: [{
+          id: 'init_1',
+          ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          judgeName: 'COSMO System', color: '#00f5d4',
+          text: `Room ${clean} created (${judgeCount} Judges • 25 Categories • Live Sync Ready).`
+        }],
+        sharedDrafts: { cat_10: [...VARIETY_PRESETS] },
+        bracket: buildBracketStructure(4, PRESET_2026_SONGS.slice(0, 4)),
+        updatedAt: Date.now()
+      };
+    }
+
+    function setSetupJudgeCount(n) { client.setupJudgeCount = n; renderWelcomeScreen(); }
+
+    function handleCreateRoomHost() {
+      const code = generateRoomCode();
+      roomState = createNewRoomState(code, client.setupJudgeCount || 3);
+      client.role = 'host'; client.roomCode = code; client.hostView = 'lobby';
+      client.liveDisplayMode = 'tracker'; client.liveInspectCatId = 'cat_6';
+      saveRoomToLocal(roomState); initHostNetworking(code);
+      showToast(`Room ${code} launched!`); renderApp();
+    }
+
+    function handleRejoinLastRoom() {
+      const last = localStorage.getItem('triples_cosmo_last_room');
+      const saved = last ? loadRoomFromLocal(last) : null;
+      if (!saved) { showToast('No saved room found.'); return; }
+      roomState = saved; client.role = 'host'; client.roomCode = saved.roomCode; client.hostView = 'lobby';
+      initHostNetworking(saved.roomCode);
+      showToast(`Recovered Room ${saved.roomCode}!`); renderApp();
+    }
+
+    function handleLookupRoomToJoin(prefillCode) {
+      const code = sanitizeCode(prefillCode || document.getElementById('join-room-code-input')?.value);
+      if (code.length < 4) { showToast('Enter a valid Room Code (e.g., WAV26X)'); return; }
+      client.joinLookupState = {
+        roomCode: code, judgeCount: 4,
+        judges: Array.from({ length: 4 }, (_, i) => ({ seatIndex: i, name: `Judge ${i + 1}`, color: JUDGE_ACCENTS[i], connected: false })),
+        liveDetected: false
+      };
+      renderWelcomeScreen();
+      initJudgeNetworking(code, (foundState) => {
+        roomState = foundState;
+        client.joinLookupState = { roomCode: code, judgeCount: foundState.judgeCount, judges: foundState.judges, liveDetected: true };
+        if (!client.role) renderWelcomeScreen();
+      });
+    }
+
+    function handleClaimSeatAndJoin() {
+      const lookup = client.joinLookupState;
+      if (!lookup) return;
+      const code = lookup.roomCode;
+      const seatIdx = parseInt(document.getElementById('join-seat-select')?.value || '0', 10);
+      const nameInput = (document.getElementById('join-judge-name')?.value || '').trim();
+      const colorInput = document.getElementById('join-judge-color')?.value || '#00f5d4';
+
+      if (!roomState || roomState.roomCode !== code) roomState = createNewRoomState(code, Math.max(4, seatIdx + 1));
+      roomState.judges[seatIdx] = {
+        seatIndex: seatIdx,
+        name: nameInput || roomState.judges[seatIdx]?.name || `Judge ${seatIdx + 1}`,
+        color: colorInput, activeCatId: 'cat_1', connected: true, lastSeen: Date.now()
+      };
+      client.role = 'judge'; client.roomCode = code; client.seatIndex = seatIdx; client.activeCatId = 'cat_1';
+      pushJudgeUpdateToHost(`joined Seat #${seatIdx + 1} (${roomState.judges[seatIdx].name})`);
+      showToast(`Joined Room ${code}!`); renderApp();
+    }
+
+    function switchRoleToJudge(seatIdx) {
+      if (!roomState) return;
+      client.role = 'judge'; client.seatIndex = seatIdx; client.activeCatId = 'cat_1';
+      roomState.judges[seatIdx].connected = true; roomState.judges[seatIdx].lastSeen = Date.now();
+      saveRoomToLocal(roomState); renderApp();
+    }
+    function switchRoleToHost() { if (!roomState) return; client.role = 'host'; client.hostView = 'lobby'; initHostNetworking(roomState.roomCode); renderApp(); }
+    function confirmReturnHome() {
+      if (!client.role) return;
+      teardownNetworking(); client.role = null; client.roomCode = null; client.joinLookupState = null; roomState = null; renderApp();
+    }
+
+    /***************************************************************************
+     * 6. SCORING & COMPLETION
+     ***************************************************************************/
+    function getJudgeCatData(seatIdx, catId) { return roomState?.ballots?.[seatIdx]?.categories?.[catId] || {}; }
+    function isJudgeCatComplete(seatIdx, cat) {
+      const e = getJudgeCatData(seatIdx, cat.id);
+      if (cat.mode === 'rank_24') return (e.ranked || []).length >= 24;
+      if (cat.mode === 'rank_ordered') return (e.ranked || []).length >= Math.min(getPresetPool(cat.preset).length + (e.customPool || []).length, cat.preset === 'msnz_units' ? 4 : 5);
+      if (cat.mode === 'weighted') return Boolean(e.first);
+      if (cat.mode === 'consensus') return Object.keys(e.scores || {}).length >= 1;
+      if (cat.mode === 'bracket') return Object.keys(e.bracketVotes || {}).length >= 1;
+      return false;
+    }
+    function getJudgeCompletedCount(seatIdx) { return CATEGORIES.reduce((a, c) => a + (isJudgeCatComplete(seatIdx, c) ? 1 : 0), 0); }
+    function getActBoostUsedCatId(seatIdx, actName) {
+      for (const c of CATEGORIES) if (c.act === actName && c.mode === 'weighted' && getJudgeCatData(seatIdx, c.id).boost) return c.id;
+      return null;
+    }
+
+    function computeCategoryStandings(cat) {
+      const judges = roomState.judges.slice(0, roomState.judgeCount);
+      const totals = {};
+      const addScore = (name, pts, breakdown) => {
+        const key = (name || '').trim(); if (!key) return;
+        if (!totals[key]) totals[key] = { name: key, score: 0, suffix: 'PTS', breakdown: [] };
+        totals[key].score += pts;
+        if (breakdown) totals[key].breakdown.push(breakdown);
+      };
+      if (cat.mode === 'rank_24') {
+        judges.forEach(j => (getJudgeCatData(j.seatIndex, cat.id).ranked || []).forEach((m, idx) => {
+          if (idx < 24) addScore(m, 24 - idx, `${j.name}: #${idx + 1} (${24 - idx} pts)`);
+        }));
+      } else if (cat.mode === 'rank_ordered') {
+        judges.forEach(j => {
+          const e = getJudgeCatData(j.seatIndex, cat.id), ranked = e.ranked || [];
+          const poolSize = Math.max(ranked.length, getPresetPool(cat.preset).length + (e.customPool || []).length);
+          ranked.forEach((item, idx) => { const pts = Math.max(1, poolSize - idx); addScore(item, pts, `${j.name}: #${idx + 1} (${pts} pts)`); });
+        });
+      } else if (cat.mode === 'weighted') {
+        judges.forEach(j => {
+          const e = getJudgeCatData(j.seatIndex, cat.id), mult = e.boost ? 2 : 1, tag = mult === 2 ? ' ⚡2x' : '';
+          if (e.first) addScore(e.first, 5 * mult, `${j.name}: #1 (${5 * mult} pts${tag})`);
+          if (e.second) addScore(e.second, 3 * mult, `${j.name}: #2 (${3 * mult} pts${tag})`);
+          if (e.third) addScore(e.third, 1 * mult, `${j.name}: #3 (${1 * mult} pts${tag})`);
+        });
+      } else if (cat.mode === 'consensus') {
+        (roomState.sharedDrafts?.[cat.id] || []).forEach(nom => {
+          let sum = 0, cnt = 0; const bd = [];
+          judges.forEach(j => {
+            const v = parseFloat(getJudgeCatData(j.seatIndex, cat.id).scores?.[nom]);
+            if (!isNaN(v)) { sum += v; cnt++; bd.push(`${j.name}: ${v.toFixed(1)}`); }
+          });
+          if (cnt > 0) totals[nom] = { name: nom, score: parseFloat((sum / cnt).toFixed(2)), suffix: '/ 10 AVG', breakdown: bd };
+        });
+      }
+      return Object.values(totals).sort((a, b) => b.score - a.score);
+    }
+
+    /***************************************************************************
+     * 7. WELCOME / LOBBY SCREEN
+     ***************************************************************************/
+    function renderWelcomeScreen() {
+      const root = document.getElementById('app-root');
+      const lookup = client.joinLookupState;
+      const lastRoomCode = localStorage.getItem('triples_cosmo_last_room');
+      const hasSavedRoom = Boolean(lastRoomCode && loadRoomFromLocal(lastRoomCode));
+
+      root.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-8 py-4">
+          <div class="text-center space-y-3">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyanAcc/15 border border-cyanAcc/40 text-cyanAcc text-xs font-extrabold uppercase tracking-widest">
+              Locked-In Multi-Layer Live Sync • 25 Categories • 3D COSMO Objekts
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl font-black text-white tracking-tight">
+              2026 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanAcc via-violetAcc to-goldAcc">COSMO Gravity</span> Awards
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300 max-w-2xl mx-auto">
+              Auto-reconnecting WebRTC P2P + 4s Heartbeat + Offline Outbox + BroadcastChannel. Host on a TV or Discord while 2–4 friends vote live from their phones!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card holo-ring rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-cyanAcc/15 border border-cyanAcc/40 flex items-center justify-center text-2xl">📺</div>
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyanAcc">TV / Laptop / Discord Screen-Share</span>
+                  <h3 class="font-display text-2xl font-black text-white mt-1">Host Main Screen</h3>
+                  <p class="text-xs text-gray-300 mt-1">0ms instant room creation, Wake Lock support, live activity feed, and Ceremony Reveal Stage.</p>
+                </div>
+                <div class="space-y-2 pt-1">
+                  <label class="block text-xs font-extrabold uppercase text-gray-400">Number of Judges</label>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    ${[2, 3, 4].map(n => `
+                      <button onclick="setSetupJudgeCount(${n})" class="py-3 rounded-2xl font-display font-black text-base border cursor-pointer ${
+                        client.setupJudgeCount === n ? 'bg-cyanAcc text-obsidian border-cyanAcc shadow-cyan' : 'bg-obsidian text-gray-300 border-white/15'
+                      }">${n} Judges</button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-2.5">
+                <button onclick="handleCreateRoomHost()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyanAcc via-violetAcc to-goldAcc text-obsidian font-display font-black text-sm uppercase tracking-wider shadow-cyan cursor-pointer">
+                  🚀 Create Room &amp; Launch Main Screen
+                </button>
+                ${hasSavedRoom ? `
+                  <button onclick="handleRejoinLastRoom()" class="w-full py-2.5 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 cursor-pointer">
+                    ↩ Rejoin Last Saved Room (${escapeHtml(lastRoomCode)})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 border border-violetAcc/30">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-violetAcc/15 border border-violetAcc/40 flex items-center justify-center text-2xl">📱</div>
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-widest text-violetAcc">Mobile / Personal Device Ballot</span>
+                  <h3 class="font-display text-2xl font-black text-white mt-1">Join as Judge</h3>
+                  <p class="text-xs text-gray-300 mt-1">Enter the Room Code (or open an invite link with <span class="font-mono text-cyanAcc">?room=CODE</span>) to auto-fill and connect.</p>
+                </div>
+                <div class="space-y-3 pt-1">
+                  <div class="flex gap-2">
+                    <input type="text" id="join-room-code-input" maxlength="8" value="${escapeHtml(lookup?.roomCode || '')}" placeholder="e.g. WAV26X"
+                      onkeydown="if(event.key==='Enter') handleLookupRoomToJoin()"
+                      class="flex-1 px-4 py-3 rounded-2xl bg-obsidian border border-white/20 font-mono text-base font-black uppercase tracking-widest text-cyanAcc focus:border-cyanAcc focus:outline-none" />
+                    <button onclick="handleLookupRoomToJoin()" class="px-5 py-3 rounded-2xl bg-violetAcc text-white font-display font-black text-xs uppercase cursor-pointer">Find</button>
+                  </div>
+                  ${lookup ? `
+                    <div class="p-4 rounded-2xl bg-obsidian/90 border border-cyanAcc/40 space-y-3 animate-reveal">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-cyanAcc">Room ${escapeHtml(lookup.roomCode)} Ready</span>
+                        <span class="text-[11px] font-bold ${lookup.liveDetected ? 'text-emerald-400' : 'text-amber-300'}">${lookup.liveDetected ? '🟢 Host Connected' : '○ Searching Host...'}</span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <select id="join-seat-select" class="px-3 py-2.5 rounded-xl bg-panel border border-white/15 text-xs font-bold text-white">
+                          ${lookup.judges.slice(0, lookup.judgeCount).map(j => `<option value="${j.seatIndex}">Seat #${j.seatIndex + 1} (${escapeHtml(j.name)})</option>`).join('')}
+                        </select>
+                        <input type="text" id="join-judge-name" placeholder="Your Name (e.g. Alex)" class="px-3 py-2.5 rounded-xl bg-panel border border-white/15 text-xs font-bold text-white" />
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <input type="color" id="join-judge-color" value="#00f5d4" class="w-9 h-8 rounded bg-transparent border-0 cursor-pointer" />
+                        <span class="text-[11px] text-gray-400">Your COSMO accent color</span>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+              ${lookup ? `
+                <button onclick="handleClaimSeatAndJoin()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-violetAcc to-cyanAcc text-obsidian font-display font-black text-sm uppercase tracking-wider shadow-violet cursor-pointer">
+                  ✅ Claim Seat &amp; Open Ballot
+                </button>
+              ` : `
+                <div class="py-3 px-4 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-gray-400">
+                  Tip: Open the Host Main Screen and tap "🔗 Copy Invite Link" to send a 1-tap auto-fill link to your group chat.
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /***************************************************************************
+     * 8. MAIN SCREEN (HOST)
+     ***************************************************************************/
+    function setHostLiveDisplayMode(m) { client.liveDisplayMode = m; renderMainScreenHost(); }
+    function setHostLiveInspectCat(id) { client.liveInspectCatId = id; renderMainScreenHost(); }
+    function openRevealAtCategory(id) { client.hostView = 'reveal'; client.revealCatId = id; client.revealStep = 0; client.revealCompareMode = 'merged'; renderMainScreenHost(); }
+    function startCeremonyReveal() { openRevealAtCategory('cat_1'); }
+    function exitCeremonyReveal() { client.hostView = 'lobby'; renderMainScreenHost(); }
+    function selectRevealCategory(id) { client.revealCatId = id; client.revealStep = 0; client.revealCompareMode = 'merged'; renderMainScreenHost(); }
+
+    function renderJudgeStatusGridOnly() {
+      const grid = document.getElementById('host-judge-cards-grid');
+      if (!grid || !roomState) return;
+      const judges = roomState.judges.slice(0, roomState.judgeCount);
+      grid.innerHTML = judges.map(j => {
+        const ballot = roomState.ballots[j.seatIndex] || createEmptyBallot(j.seatIndex);
+        const done = getJudgeCompletedCount(j.seatIndex), pct = Math.round((done / CATEGORIES.length) * 100);
+        const badge = getJudgeConnectionBadge(j);
+        const activeCat = CATEGORIES.find(c => c.id === j.activeCatId);
+        return `
+          <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 border ${ballot.locked ? 'border-emerald-400/60' : 'border-white/10'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-display font-black text-base text-obsidian" style="background:${j.color}">#${j.seatIndex + 1}</div>
+                <div>
+                  <h3 class="font-display font-black text-lg text-white">${escapeHtml(j.name)}</h3>
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold ${badge.textCls}">
+                    <span class="w-2 h-2 rounded-full ${badge.dot}"></span>${badge.label}
+                  </span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${ballot.locked ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/15 text-amber-300 border border-amber-400/30'}">
+                ${ballot.locked ? 'LOCKED ✅' : 'VOTING...'}
+              </span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-obsidian/70 border border-white/5 text-[11px] text-gray-300 truncate">
+              On: <span class="text-cyanAcc font-semibold">${activeCat ? `#${activeCat.num} ${escapeHtml(activeCat.title)}` : 'Lobby'}</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold"><span class="text-gray-400">Progress</span><span class="text-white">${done}/25 (${pct}%)</span></div>
+              <div class="w-full h-2 bg-obsidian rounded-full overflow-hidden"><div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${j.color}"></div></div>
+            </div>
+            <button onclick="switchRoleToJudge(${j.seatIndex})" class="text-xs font-bold text-gray-400 hover:text-cyanAcc cursor-pointer">Open Seat #${j.seatIndex + 1} Ballot →</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMainScreenHost() {
+      const root = document.getElementById('app-root');
+      if (client.hostView === 'reveal') { renderCeremonyRevealStage(root); return; }
+      const judges = roomState.judges.slice(0, roomState.judgeCount);
+      const lockedCount = judges.filter(j => roomState.ballots[j.seatIndex]?.locked).length;
+      const feed = roomState.activityFeed || [];
+      const inspectCat = CATEGORIES.find(c => c.id === client.liveInspectCatId) || CATEGORIES[0];
+      const liveStandings = computeCategoryStandings(inspectCat);
+
+      root.innerHTML = `
+        <div class="space-y-6">
+          <div class="glass-card holo-ring rounded-3xl p-5 sm:p-6 flex flex-col xl:flex-row items-center justify-between gap-5">
+            <div class="space-y-2.5 text-center xl:text-left">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold uppercase tracking-widest">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> LIVE BROADCAST COMMAND
+              </span>
+              <h2 class="font-display text-2xl sm:text-4xl font-black text-white">Ceremony Main Screen</h2>
+              <div class="flex flex-wrap items-center justify-center xl:justify-start gap-2 pt-1">
+                <button onclick="setHostLiveDisplayMode('tracker')" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase border cursor-pointer ${client.liveDisplayMode === 'tracker' ? 'bg-cyanAcc text-obsidian border-cyanAcc shadow-cyan' : 'bg-obsidian text-gray-300 border-white/15'}">🔒 Spoiler-Free Live Tracker</button>
+                <button onclick="setHostLiveDisplayMode('standings')" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase border cursor-pointer ${client.liveDisplayMode === 'standings' ? 'bg-gradient-to-r from-violetAcc to-roseAcc text-white border-violetAcc shadow-violet' : 'bg-obsidian text-gray-300 border-white/15'}">📊 Live Standings Mode</button>
+                <button onclick="startCeremonyReveal()" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase bg-gradient-to-r from-goldAcc to-cyanAcc text-obsidian cursor-pointer">🏆 Reveal Stage (${lockedCount}/${judges.length} Locked)</button>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto">
+              <div onclick="copyInviteLink()" class="px-6 py-3.5 rounded-2xl bg-obsidian border-2 border-cyanAcc/70 shadow-cyan text-center w-full sm:w-auto cursor-pointer hover:scale-[1.02] transition">
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-gray-400">Room Code</div>
+                <div class="font-display text-4xl font-black tracking-widest text-cyanAcc">${escapeHtml(roomState.roomCode)}</div>
+              </div>
+              <div class="flex flex-col gap-2 w-full sm:w-auto">
+                <button onclick="copyInviteLink()" class="px-4 py-2 rounded-xl bg-cyanAcc/20 hover:bg-cyanAcc/30 border border-cyanAcc/40 text-cyanAcc text-xs font-bold cursor-pointer">🔗 Copy Invite Link</button>
+                <button onclick="fillDemoVotes()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white cursor-pointer">✨ Load Sample Votes</button>
+                <button onclick="manualResyncNow()" class="px-4 py-2 rounded-xl bg-violetAcc/20 hover:bg-violetAcc/30 border border-violetAcc/40 text-violetAcc text-xs font-bold cursor-pointer">🔄 Re-sync Host P2P</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="host-judge-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${judges.length} gap-4"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 glass-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyanAcc live-dot"></span><h3 class="font-display text-lg font-black text-white">Live Activity Feed</h3></div>
+                <span class="text-[11px] font-bold text-gray-400">${feed.length}</span>
+              </div>
+              <div class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                ${feed.map(ev => `
+                  <div class="px-3 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-xs flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:${ev.color || '#00f5d4'}"></span>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex justify-between gap-2"><span class="font-extrabold text-white truncate">${escapeHtml(ev.judgeName)}</span><span class="text-[10px] font-mono text-gray-500">${escapeHtml(ev.ts)}</span></div>
+                      <p class="text-gray-300 break-words">${escapeHtml(ev.text)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 glass-card rounded-3xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase text-cyanAcc">${client.liveDisplayMode === 'standings' ? '📊 Live Standings' : '🔒 25-Category Completion Heatmap'}</span>
+                  <h3 class="font-display text-xl font-black text-white">#${inspectCat.num} ${escapeHtml(inspectCat.title)}</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select onchange="setHostLiveInspectCat(this.value)" class="px-3 py-2 rounded-xl bg-obsidian border border-white/20 text-xs font-bold text-white cursor-pointer">
+                    ${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === inspectCat.id ? 'selected' : ''}>#${c.num} ${escapeHtml(c.title)}</option>`).join('')}
+                  </select>
+                  <button onclick="openRevealAtCategory('${inspectCat.id}')" class="px-3.5 py-2 rounded-xl bg-cyanAcc/20 border border-cyanAcc/40 text-cyanAcc text-xs font-extrabold cursor-pointer">Reveal 🏆</button>
+                </div>
+              </div>
+              ${client.liveDisplayMode === 'standings'
+                ? renderHostLiveStandingsPanel(inspectCat, liveStandings)
+                : `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+                    ${CATEGORIES.map(c => {
+                      const rc = judges.filter(j => isJudgeCatComplete(j.seatIndex, c)).length;
+                      const allDone = rc === judges.length;
+                      return `<button onclick="setHostLiveInspectCat('${c.id}')" class="p-2.5 rounded-xl text-left border cursor-pointer ${c.id === inspectCat.id ? 'bg-cyanAcc/20 border-cyanAcc text-white' : allDone ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200' : 'bg-obsidian/70 border-white/10 text-gray-300'}"><div class="flex justify-between text-[10px] font-black"><span class="text-cyanAcc">#${c.num}</span><span>${rc}/${judges.length}</span></div><div class="text-[11px] font-bold truncate mt-0.5">${escapeHtml(c.title)}</div></button>`;
+                    }).join('')}
+                  </div>`}
+            </div>
+          </div>
+
+          ${renderHostSotyBracketBoard()}
+        </div>
+      `;
+      renderJudgeStatusGridOnly();
+    }
+
+    function renderHostLiveStandingsPanel(inspectCat, standings) {
+      if (inspectCat.mode === 'bracket') return `<p class="text-xs text-gray-300">Live bracket votes appear below in the #20 SOTY Bracket Command Center.</p>`;
+      if (!standings.length) return `<div class="py-10 text-center text-xs text-gray-400">No scores yet for #${inspectCat.num}.</div>`;
+      const top = Math.max(1, standings[0].score);
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+          <div class="md:col-span-4 flex flex-col items-center p-3 rounded-2xl bg-obsidian/70 border border-goldAcc/35">
+            <span class="text-[10px] font-extrabold uppercase text-goldAcc mb-2">Current #1 Objekt</span>
+            ${renderWinnerObjektShowcase(standings[0], inspectCat, 'sm')}
+          </div>
+          <div class="md:col-span-8 space-y-2 max-h-[340px] overflow-y-auto pr-1">
+            ${standings.map((item, idx) => `
+              <div class="rounded-2xl bg-obsidian/85 border ${idx === 0 ? 'border-goldAcc/60' : 'border-white/10'} p-3 space-y-1">
+                <div class="flex justify-between text-sm font-bold"><span class="truncate"><span class="${idx === 0 ? 'text-goldAcc' : 'text-cyanAcc'} mr-1.5">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}</span>${escapeHtml(item.name)}</span><span class="text-cyanAcc shrink-0">${item.score} ${item.suffix}</span></div>
+                <div class="w-full h-2 bg-panel rounded-full overflow-hidden"><div class="h-full rounded-full transition-all duration-300 ${idx === 0 ? 'bg-gradient-to-r from-goldAcc to-cyanAcc' : 'bg-cyanAcc/70'}" style="width:${Math.max(6, Math.round((item.score / top) * 100))}%"></div></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHostSotyBracketBoard() {
+      const bracket = roomState.bracket || buildBracketStructure(4, PRESET_2026_SONGS.slice(0, 4));
+      const judges = roomState.judges.slice(0, roomState.judgeCount);
+      return `
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div><span class="text-[11px] font-extrabold uppercase text-goldAcc">#20 Song of the Year • 1v1 Bracket</span><h3 class="font-display text-xl font-black text-white">Knockout Bracket</h3></div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="importTopAct3IntoBracket(4)" class="px-3 py-2 rounded-xl bg-cyanAcc/15 border border-cyanAcc/40 text-cyanAcc text-xs font-bold cursor-pointer">Import Top 4 Act III</button>
+              <button onclick="importTopAct3IntoBracket(8)" class="px-3 py-2 rounded-xl bg-violetAcc/15 border border-violetAcc/40 text-violetAcc text-xs font-bold cursor-pointer">Import Top 8 Act III</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-${bracket.rounds.length} gap-4">
+            ${bracket.rounds.map((round, rIdx) => `
+              <div class="space-y-3">
+                <div class="text-xs font-extrabold uppercase text-gray-400">${rIdx === bracket.rounds.length - 1 ? 'Grand Final' : `Round ${rIdx + 1}`}</div>
+                ${round.map((m, mIdx) => {
+                  const key = `r${rIdx}_m${mIdx}`; let va = 0, vb = 0;
+                  judges.forEach(j => { const v = getJudgeCatData(j.seatIndex, 'cat_20').bracketVotes?.[key]; if (v === 'a') va++; if (v === 'b') vb++; });
+                  return `<div class="rounded-2xl bg-obsidian border border-white/15 p-3 space-y-2">
+                    <button onclick="advanceHostBracketWinner(${rIdx},${mIdx},'a')" class="w-full px-3 py-2 rounded-xl border text-left text-xs font-bold flex justify-between cursor-pointer ${m.winner && m.winner === m.a ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-panel border-white/10 text-white'}"><span class="truncate">${escapeHtml(m.a || 'TBD')}</span><span class="text-cyanAcc">${va}</span></button>
+                    <button onclick="advanceHostBracketWinner(${rIdx},${mIdx},'b')" class="w-full px-3 py-2 rounded-xl border text-left text-xs font-bold flex justify-between cursor-pointer ${m.winner && m.winner === m.b ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-panel border-white/10 text-white'}"><span class="truncate">${escapeHtml(m.b || 'TBD')}</span><span class="text-cyanAcc">${vb}</span></button>
+                  </div>`;
+                }).join('')}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function importTopAct3IntoBracket(size) {
+      const c17 = computeCategoryStandings(CATEGORIES.find(c => c.id === 'cat_17'));
+      const c18 = computeCategoryStandings(CATEGORIES.find(c => c.id === 'cat_18'));
+      const c19 = computeCategoryStandings(CATEGORIES.find(c => c.id === 'cat_19'));
+      const list = [...new Set([...c18.map(x => x.name), ...c17.map(x => x.name), ...c19.map(x => x.name), ...PRESET_2026_SONGS])].slice(0, size);
+      roomState.bracket = buildBracketStructure(size, list);
+      broadcastStateFromHost(); showToast(`Imported Top ${size} Act III tracks!`); renderMainScreenHost();
+    }
+    function advanceHostBracketWinner(rIdx, mIdx, side) {
+      const m = roomState.bracket?.rounds?.[rIdx]?.[mIdx]; if (!m) return;
+      const w = side === 'a' ? m.a : m.b; if (!w) return;
+      m.winner = w;
+      const next = roomState.bracket.rounds[rIdx + 1];
+      if (next) { const ni = Math.floor(mIdx / 2); if (mIdx % 2 === 0) next[ni].a = w; else next[ni].b = w; next[ni].winner = null; }
+      broadcastStateFromHost(); renderMainScreenHost();
+    }
+
+    /***************************************************************************
+     * 9. CEREMONY REVEAL STAGE
+     ***************************************************************************/
+    function advanceRevealStep() {
+      const cat = CATEGORIES.find(c => c.id === client.revealCatId) || CATEGORIES[0];
+      if (cat.mode === 'bracket') {
+        const max = roomState.bracket?.rounds?.length || 2;
+        if (client.revealStep < max) { client.revealStep++; if (client.revealStep === max) triggerConfettiBurst(); renderMainScreenHost(); }
+        return;
+      }
+      if (client.revealStep < 4) { client.revealStep++; if (client.revealStep === 4) triggerConfettiBurst(); renderMainScreenHost(); }
+    }
+    function resetRevealStep() { client.revealStep = 0; renderMainScreenHost(); }
+
+    function renderCeremonyRevealStage(root) {
+      const catIdx = CATEGORIES.findIndex(c => c.id === client.revealCatId), cat = CATEGORIES[catIdx] || CATEGORIES[0];
+      const prevCat = catIdx > 0 ? CATEGORIES[catIdx - 1] : null, nextCat = catIdx < CATEGORIES.length - 1 ? CATEGORIES[catIdx + 1] : null;
+      const step = client.revealStep, judges = roomState.judges.slice(0, roomState.judgeCount);
+      const standings = cat.mode === 'bracket' ? [] : computeCategoryStandings(cat);
+      const [first, second, third] = standings;
+
+      let ctaText = 'Reveal Nominees 👀';
+      if (cat.mode === 'bracket') ctaText = step < (roomState.bracket?.rounds?.length || 2) ? `Reveal Round ${step + 1} 🏆` : 'Champion Crowned ✓';
+      else if (step === 1) ctaText = third ? 'Reveal 3rd Place 🥉' : second ? 'Reveal 2nd Place 🥈' : 'Reveal #1 Winner & Objekt 🏆';
+      else if (step === 2) ctaText = second ? 'Reveal 2nd Place 🥈' : 'Reveal #1 Winner & Objekt 🏆';
+      else if (step === 3) ctaText = 'Reveal #1 Winner & Objekt 🏆';
+      else if (step >= 4) ctaText = '🏆 Winner & Objekt Revealed';
+
+      root.innerHTML = `
+        <div class="space-y-5 animate-reveal">
+          <div class="glass-card holo-ring rounded-3xl p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="exitCeremonyReveal()" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold text-white cursor-pointer">← Live Lobby</button>
+              <div>
+                <span class="text-[11px] font-extrabold uppercase text-cyanAcc">${escapeHtml(cat.actTitle)} • #${cat.num}/25</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-black text-white">${escapeHtml(cat.title)}</h2>
+              </div>
+            </div>
+            <select onchange="selectRevealCategory(this.value)" class="px-3 py-2 rounded-xl bg-obsidian border border-white/20 text-xs font-bold text-white cursor-pointer">
+              ${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === cat.id ? 'selected' : ''}>#${c.num} ${escapeHtml(c.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="glass-card rounded-3xl p-6 sm:p-9 min-h-[450px] flex flex-col justify-between">
+            <div class="my-auto">${cat.mode === 'bracket' ? renderRevealBracketView(cat, step) : renderRevealPodiumView(cat, judges, standings, first, second, third, step)}</div>
+            <div class="border-t border-white/10 pt-5 mt-8 flex flex-wrap items-center justify-between gap-3">
+              <div>${prevCat ? `<button onclick="selectRevealCategory('${prevCat.id}')" class="px-4 py-2.5 rounded-xl bg-white/5 text-xs font-bold text-gray-300 cursor-pointer">← #${prevCat.num}</button>` : ''}</div>
+              <div class="flex gap-2.5">
+                <button onclick="resetRevealStep()" class="px-4 py-3 rounded-xl bg-white/5 text-xs font-bold text-gray-300 cursor-pointer">↺ Reset</button>
+                <button onclick="advanceRevealStep()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyanAcc via-violetAcc to-goldAcc text-obsidian font-display font-black text-sm uppercase shadow-cyan cursor-pointer">${ctaText}</button>
+              </div>
+              <div>${nextCat ? `<button onclick="selectRevealCategory('${nextCat.id}')" class="px-4 py-2.5 rounded-xl bg-cyanAcc/15 border border-cyanAcc/40 text-xs font-bold text-cyanAcc cursor-pointer">#${nextCat.num} →</button>` : ''}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRevealBracketView(cat, step) {
+      const rounds = roomState.bracket?.rounds || [], champ = rounds[rounds.length - 1]?.[0]?.winner;
+      if (step === 0) return `<div class="text-center py-12 space-y-3"><div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-goldAcc to-violetAcc flex items-center justify-center text-3xl animate-float">🏆</div><h3 class="font-display text-2xl font-black text-white">SOTY Knockout Bracket</h3></div>`;
+      return `<div class="space-y-6">${step >= rounds.length && champ ? `<div class="flex justify-center">${buildSpecialTrophyObjektHtml(champ, cat.title, 'SOTY CHAMPION', ['Bracket Winner'], 'lg')}</div>` : ''}<div class="grid grid-cols-1 md:grid-cols-${rounds.length} gap-4">${rounds.map((r, ri) => `<div class="space-y-2"><div class="text-xs font-black uppercase text-cyanAcc">Round ${ri + 1}</div>${r.map(m => `<div class="p-3 rounded-2xl bg-obsidian border border-white/15 space-y-1.5"><div class="px-3 py-1.5 rounded-lg text-xs ${step > ri && m.winner === m.a ? 'bg-goldAcc/20 border border-goldAcc text-goldAcc font-black' : 'bg-panel text-gray-200'}">${escapeHtml(m.a || 'TBD')}</div><div class="px-3 py-1.5 rounded-lg text-xs ${step > ri && m.winner === m.b ? 'bg-goldAcc/20 border border-goldAcc text-goldAcc font-black' : 'bg-panel text-gray-200'}">${escapeHtml(m.b || 'TBD')}</div></div>`).join('')}</div>`).join('')}</div></div>`;
+    }
+
+    function renderRevealPodiumView(cat, judges, standings, first, second, third, step) {
+      if (!standings.length) return `<div class="text-center py-12 text-gray-400">No entries yet.</div>`;
+      if (step === 0) return `<div class="text-center py-12 space-y-3"><div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-cyanAcc via-violetAcc to-goldAcc flex items-center justify-center text-obsidian font-display font-black text-3xl animate-float">S</div><h3 class="font-display text-2xl font-black text-white">${standings.length} Contenders Tallied</h3></div>`;
+      if (step === 1) return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[340px] overflow-y-auto">${standings.map((s, i) => `<div class="px-4 py-3 rounded-2xl bg-obsidian border border-white/15 flex justify-between text-sm font-bold text-white"><span class="truncate"><span class="text-cyanAcc mr-1">#${i + 1}</span>${escapeHtml(s.name)}</span><span class="text-xs text-gray-300">${s.score} ${s.suffix}</span></div>`).join('')}</div>`;
+
+      const pCard = (item, badge, cls) => `<div class="rounded-3xl bg-obsidian border-2 ${cls} p-5 text-center space-y-1.5 animate-reveal"><span class="inline-block px-3 py-0.5 rounded-full bg-panel text-xs font-black text-white">${badge}</span><h4 class="font-display text-xl font-black text-white break-words">${escapeHtml(item.name)}</h4><div class="font-display text-lg font-black text-cyanAcc">${item.score} ${item.suffix}</div></div>`;
+      const hid = (l) => `<div class="rounded-3xl bg-obsidian/60 border border-dashed border-white/15 p-6 text-center opacity-50"><div class="text-xs font-black text-gray-500">${l}</div><div class="font-display text-2xl font-black text-gray-600">???</div></div>`;
+      return `
+        <div class="space-y-6">
+          ${cat.mode === 'rank_24' && step >= 4 ? `
+            <div class="flex justify-center gap-2">
+              <button onclick="client.revealCompareMode='merged'; renderMainScreenHost();" class="px-4 py-2 rounded-xl text-xs font-black border cursor-pointer ${client.revealCompareMode === 'merged' ? 'bg-cyanAcc text-obsidian border-cyanAcc' : 'bg-obsidian text-gray-300 border-white/15'}">Merged Top 24</button>
+              <button onclick="client.revealCompareMode='side_by_side'; renderMainScreenHost();" class="px-4 py-2 rounded-xl text-xs font-black border cursor-pointer ${client.revealCompareMode === 'side_by_side' ? 'bg-violetAcc text-white border-violetAcc' : 'bg-obsidian text-gray-300 border-white/15'}">Side-by-Side Lists</button>
+            </div>
+          ` : ''}
+          ${step >= 4 && first ? `
+            <div class="rounded-3xl bg-gradient-to-b from-goldAcc/15 via-violetAcc/10 to-obsidian/90 border-2 border-goldAcc shadow-gold p-6 flex flex-col lg:flex-row items-center justify-center gap-7 animate-reveal">
+              <div class="shrink-0">${renderWinnerObjektShowcase(first, cat, 'lg')}</div>
+              <div class="text-center lg:text-left space-y-2.5 max-w-lg">
+                <span class="inline-block px-3 py-1 rounded-full bg-goldAcc text-obsidian font-display font-black text-xs uppercase">🏆 #1 Grand Winner</span>
+                <h3 class="font-display text-3xl sm:text-4xl font-black text-white break-words">${escapeHtml(first.name)}</h3>
+                <div class="font-display text-2xl font-black text-cyanAcc">${first.score} ${first.suffix}</div>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-1.5">${(first.breakdown || []).map(b => `<span class="px-2 py-0.5 rounded-lg bg-obsidian border border-white/10 text-xs text-gray-200">${escapeHtml(b)}</span>`).join('')}</div>
+              </div>
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>${step >= 3 && second ? pCard(second, '🥈 2ND', 'border-slate-300/60') : hid('2ND')}</div>
+            <div>${step >= 4 && first ? pCard(first, '🏆 1ST', 'border-goldAcc') : hid('1ST')}</div>
+            <div>${step >= 2 && third ? pCard(third, '🥉 3RD', 'border-amber-700/60') : hid('3RD')}</div>
+          </div>
+          ${cat.mode === 'rank_24' && step >= 4 && client.revealCompareMode === 'side_by_side' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${judges.length} gap-3">
+              ${judges.map(j => `<div class="rounded-2xl bg-panel border border-white/10 p-3 space-y-1.5"><div class="flex items-center gap-2 border-b border-white/10 pb-1"><span class="w-2.5 h-2.5 rounded-full" style="background:${j.color}"></span><span class="font-display font-black text-sm text-white">${escapeHtml(j.name)}</span></div><div class="max-h-60 overflow-y-auto space-y-0.5">${(getJudgeCatData(j.seatIndex, cat.id).ranked || []).map((m, i) => `<div class="flex justify-between text-xs"><span class="truncate text-gray-200"><span class="text-cyanAcc font-bold mr-1">#${i + 1}</span>${escapeHtml(m)}</span><span class="text-gray-400 text-[10px]">${24 - i}p</span></div>`).join('')}</div></div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /***************************************************************************
+     * 10. JUDGE CONTROLLER (MOBILE-FIRST + STICKY BOTTOM BAR)
+     ***************************************************************************/
+    function selectJudgeCategory(catId) {
+      client.activeCatId = catId; client.dragRankIndex = null; client.comboBuilder = [];
+      client.trendDraftName = ''; client.trendDraftMembers = [];
+      if (roomState?.judges?.[client.seatIndex]) {
+        roomState.judges[client.seatIndex].activeCatId = catId;
+        pushJudgeUpdateToHost();
+      }
+      renderJudgeController();
+    }
+
+    function updateJudgeCatEntry(catId, updaterFn, activityText, debounced = false) {
+      const idx = client.seatIndex;
+      if (!roomState.ballots[idx]) roomState.ballots[idx] = createEmptyBallot(idx);
+      const cur = roomState.ballots[idx].categories[catId] || {};
+      roomState.ballots[idx].categories[catId] = updaterFn(cur);
+      pushJudgeUpdateToHost(activityText, debounced);
+      if (!debounced) renderJudgeController();
+    }
+
+    function toggleJudgeLockBallot() {
+      const idx = client.seatIndex;
+      if (!roomState.ballots[idx]) roomState.ballots[idx] = createEmptyBallot(idx);
+      roomState.ballots[idx].locked = !roomState.ballots[idx].locked;
+      const locked = roomState.ballots[idx].locked;
+      pushJudgeUpdateToHost(locked ? 'locked in their ballot! ✅' : 'unlocked their ballot');
+      showToast(locked ? 'Ballot Locked In! ✅' : 'Ballot Unlocked');
+      renderJudgeController();
+    }
+
+    function renderJudgeController() {
+      const root = document.getElementById('app-root');
+      const idx = client.seatIndex;
+      const myJudge = roomState.judges[idx] || { name: `Judge ${idx + 1}`, color: '#00f5d4' };
+      const isLocked = Boolean(roomState.ballots[idx]?.locked);
+      const done = getJudgeCompletedCount(idx);
+      const catIdx = CATEGORIES.findIndex(c => c.id === client.activeCatId), cat = CATEGORIES[catIdx] || CATEGORIES[0];
+      const prevCat = catIdx > 0 ? CATEGORIES[catIdx - 1] : null, nextCat = catIdx < CATEGORIES.length - 1 ? CATEGORIES[catIdx + 1] : null;
+
+      let editorHtml = '';
+      if (cat.mode === 'rank_24' || cat.mode === 'rank_ordered') editorHtml = renderJudgePointedListRanker(cat, idx, isLocked);
+      else if (cat.mode === 'weighted') editorHtml = renderJudgeWeightedBallot(cat, idx, isLocked);
+      else if (cat.mode === 'consensus') editorHtml = renderJudgeConsensusBallot(cat, idx, isLocked);
+      else if (cat.mode === 'bracket') editorHtml = renderJudgeBracketBallot(idx);
+
+      root.innerHTML = `
+        <div class="space-y-4">
+          <div class="glass-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-display font-black text-obsidian" style="background:${myJudge.color}">#${idx + 1}</div>
+              <div>
+                <div class="flex items-center gap-2"><h2 class="font-display font-black text-lg text-white">${escapeHtml(myJudge.name)}</h2><span class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-cyanAcc">${done}/25</span></div>
+                <p class="text-[11px] text-gray-400">Auto-saves locally &amp; syncs live</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="manualResyncNow()" class="px-3 py-2 rounded-xl bg-white/10 text-xs font-bold text-cyanAcc cursor-pointer">🔄 Re-sync</button>
+              <button onclick="openCopyMyBallotModal()" class="px-3 py-2 rounded-xl bg-white/10 text-xs font-bold text-white cursor-pointer">📤 Copy Code</button>
+              <button onclick="switchRoleToHost()" class="px-3 py-2 rounded-xl bg-white/10 text-xs font-bold text-gray-300 cursor-pointer">📺 Host</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto">
+            ${CATEGORIES.map(c => `<button onclick="selectJudgeCategory('${c.id}')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border cursor-pointer ${c.id === cat.id ? 'bg-cyanAcc text-obsidian border-cyanAcc' : isJudgeCatComplete(idx, c) ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' : 'bg-obsidian/70 border-white/10 text-gray-300'}">#${c.num} ${escapeHtml(c.title.slice(0, 18))}${c.title.length > 18 ? '…' : ''}</button>`).join('')}
+          </div>
+
+          <div class="glass-card holo-ring rounded-3xl p-4 sm:p-5 space-y-1">
+            <span class="text-[11px] font-extrabold uppercase text-cyanAcc">${escapeHtml(cat.actTitle)} • #${cat.num}/25</span>
+            <h3 class="font-display text-xl sm:text-2xl font-black text-white">${escapeHtml(cat.title)}</h3>
+            <p class="text-xs text-gray-300">${escapeHtml(cat.subtitle)}</p>
+          </div>
+          ${editorHtml}
+        </div>
+      `;
+
+      // Sticky Mobile Bottom Bar
+      const bb = document.getElementById('judge-bottom-bar');
+      if (bb) {
+        bb.classList.remove('hidden');
+        bb.innerHTML = `
+          <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <button ${!prevCat ? 'disabled' : ''} onclick="selectJudgeCategory('${prevCat?.id || cat.id}')" class="px-3.5 py-2.5 rounded-xl bg-panel border border-white/15 text-xs font-bold text-gray-200 disabled:opacity-40 cursor-pointer">← Prev</button>
+            <button onclick="toggleJudgeLockBallot()" class="flex-1 max-w-xs py-2.5 rounded-xl font-display font-black text-xs uppercase cursor-pointer ${isLocked ? 'bg-emerald-500 text-obsidian' : 'bg-gradient-to-r from-cyanAcc to-violetAcc text-obsidian'}">${isLocked ? '✅ Locked In' : '🔒 Lock In My Ballot'}</button>
+            <button ${!nextCat ? 'disabled' : ''} onclick="selectJudgeCategory('${nextCat?.id || cat.id}')" class="px-3.5 py-2.5 rounded-xl bg-cyanAcc text-obsidian font-display font-black text-xs uppercase disabled:opacity-40 cursor-pointer">Next →</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderJudgeWeightedBallot(cat, seatIdx, isLocked) {
+      const entry = getJudgeCatData(seatIdx, cat.id);
+      const boostActive = Boolean(entry.boost), actBoost = getActBoostUsedCatId(seatIdx, cat.act);
+      const boostBlocked = actBoost && actBoost !== cat.id, mult = boostActive ? 2 : 1;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <span class="text-xs font-extrabold uppercase text-cyanAcc">Top 3 Ballot</span>
+              <button ${isLocked || boostBlocked ? 'disabled' : ''} onclick="toggleWeightedBoost('${cat.id}')" class="px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${boostActive ? 'bg-goldAcc text-obsidian border-goldAcc' : boostBlocked ? 'bg-white/5 text-gray-500 border-white/10' : 'bg-goldAcc/15 text-goldAcc border-goldAcc/40'}">${boostActive ? '⚡ 2x ACTIVE' : boostBlocked ? '⚡ Used in Act' : '⚡ 2x Como Boost'}</button>
+            </div>
+            ${[{ key: 'first', label: '1ST PLACE', pts: 5 * mult, cls: 'bg-goldAcc text-obsidian' }, { key: 'second', label: '2ND PLACE', pts: 3 * mult, cls: 'bg-slate-200 text-obsidian' }, { key: 'third', label: '3RD PLACE', pts: 1 * mult, cls: 'bg-amber-600 text-white' }].map(s => `
+              <div class="p-3 rounded-2xl bg-obsidian border border-white/10 space-y-1.5">
+                <div class="flex justify-between"><span class="px-2 py-0.5 rounded text-[10px] font-black ${s.cls}">${s.label}</span><span class="text-xs font-black text-cyanAcc">+${s.pts} PTS</span></div>
+                <div class="flex gap-2">
+                  <input type="text" ${isLocked ? 'disabled' : ''} value="${escapeHtml(entry[s.key] || '')}" placeholder="Type or tap builder..."
+                    oninput="setWeightedSlotValue('${cat.id}','${s.key}',this.value,true)"
+                    class="flex-1 px-3 py-2 rounded-xl bg-panel border border-white/15 text-xs sm:text-sm text-white" />
+                  ${!isLocked && entry[s.key] ? `<button onclick="setWeightedSlotValue('${cat.id}','${s.key}','',false)" class="px-2.5 rounded-xl bg-roseAcc/15 text-roseAcc text-xs font-bold cursor-pointer">✕</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="lg:col-span-6 glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+            ${cat.helper === 'trend' ? `
+              <div class="p-3.5 rounded-2xl bg-obsidian border border-roseAcc/40 space-y-2.5">
+                <span class="text-xs font-extrabold uppercase text-roseAcc">🔥 Trend Quick-Builder</span>
+                <input id="trend-builder-name-input" value="${escapeHtml(client.trendDraftName)}" oninput="client.trendDraftName=this.value" placeholder="Trend / challenge name..." class="w-full px-3 py-2 rounded-xl bg-panel border border-white/15 text-xs text-white" />
+                <div class="flex flex-wrap gap-1.5">${TREND_PRESET_TAGS.map(t => `<button onclick="client.trendDraftName='${escapeAttr(t)}'; renderJudgeController();" class="px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${client.trendDraftName === t ? 'bg-roseAcc text-white border-roseAcc' : 'bg-panel text-gray-200 border-white/10'}">${escapeHtml(t)}</button>`).join('')}</div>
+                <div class="flex flex-wrap gap-1 max-h-36 overflow-y-auto">${MEMBERS.map(m => `<button onclick="toggleTrendDraftMember('${escapeAttr(m.name)}')" class="px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${client.trendDraftMembers.includes(m.name) ? 'bg-cyanAcc text-obsidian border-cyanAcc' : 'bg-panel text-gray-200 border-white/10'}"><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${m.color}"></span>${m.id} ${m.name}</button>`).join('')}</div>
+                <button onclick="submitTrendBuilderToNextSlot('${cat.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-roseAcc to-violetAcc text-white font-display font-black text-xs uppercase cursor-pointer">+ Add Trend</button>
+              </div>
+            ` : cat.helper === 'objekt' ? `
+              <div class="p-3.5 rounded-2xl bg-obsidian border border-violetAcc/40 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                  <select onchange="client.objektMember=this.value" class="px-3 py-2 rounded-xl bg-panel border border-white/15 text-xs text-white">${MEMBERS.map(m => `<option value="${escapeHtml(m.label)}" ${client.objektMember === m.label ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('')}</select>
+                  <select onchange="client.objektEdition=this.value" class="px-3 py-2 rounded-xl bg-panel border border-white/15 text-xs text-white">${OBJEKT_EDITIONS.map(e => `<option value="${e}" ${client.objektEdition === e ? 'selected' : ''}>${e}</option>`).join('')}</select>
+                </div>
+                <button onclick="quickFillNextWeightedSlot('${cat.id}', client.objektMember + ' — ' + client.objektEdition)" class="w-full py-2.5 rounded-xl bg-violetAcc text-white font-display font-black text-xs uppercase cursor-pointer">+ Add Objekt</button>
+              </div>
+            ` : ''}
+            ${cat.helper === 'duo' || cat.helper === 'trio' ? `<div class="p-3 rounded-2xl bg-obsidian border border-cyanAcc/40 text-xs text-white">${client.comboBuilder.length ? client.comboBuilder.join(' × ') : `Tap ${cat.helper === 'duo' ? 2 : 3} members below to build combo`}</div>` : ''}
+            ${cat.helper !== 'trend' ? `<div class="flex flex-wrap gap-1.5 max-h-[300px] overflow-y-auto">${MEMBERS.map(m => `<button ${isLocked ? 'disabled' : ''} onclick="handleWeightedRosterChip('${cat.id}','${escapeAttr(m.label)}','${cat.helper}')" class="px-2.5 py-2 rounded-xl bg-panel hover:bg-panelHover border border-white/10 text-xs font-semibold text-gray-100 flex items-center gap-1.5 cursor-pointer"><span class="w-2 h-2 rounded-full" style="background:${m.color}"></span>${escapeHtml(m.label)}</button>`).join('')}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTrendDraftMember(n) { client.trendDraftMembers = client.trendDraftMembers.includes(n) ? client.trendDraftMembers.filter(x => x !== n) : [...client.trendDraftMembers, n]; renderJudgeController(); }
+    function submitTrendBuilderToNextSlot(catId) {
+      const name = (document.getElementById('trend-builder-name-input')?.value || client.trendDraftName || '').trim();
+      if (!name) { showToast('Enter a trend name first!'); return; }
+      const full = `${name}${client.trendDraftMembers.length ? ' — ' + client.trendDraftMembers.join(' & ') : ''}`;
+      client.trendDraftName = ''; client.trendDraftMembers = []; quickFillNextWeightedSlot(catId, full);
+    }
+    function handleWeightedRosterChip(catId, label, helper) {
+      if (helper === 'duo' || helper === 'trio') {
+        const target = helper === 'duo' ? 2 : 3;
+        if (!client.comboBuilder.includes(label)) client.comboBuilder.push(label);
+        if (client.comboBuilder.length >= target) { const t = client.comboBuilder.join(' × '); client.comboBuilder = []; quickFillNextWeightedSlot(catId, t); }
+        else renderJudgeController();
+        return;
+      }
+      quickFillNextWeightedSlot(catId, label);
+    }
+    function quickFillNextWeightedSlot(catId, text) {
+      const e = getJudgeCatData(client.seatIndex, catId);
+      if (!e.first) setWeightedSlotValue(catId, 'first', text, false);
+      else if (!e.second) setWeightedSlotValue(catId, 'second', text, false);
+      else if (!e.third) setWeightedSlotValue(catId, 'third', text, false);
+      else showToast('All 3 slots full!');
+    }
+    function toggleWeightedBoost(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId), next = !getJudgeCatData(client.seatIndex, catId).boost;
+      if (next && getActBoostUsedCatId(client.seatIndex, cat.act) && getActBoostUsedCatId(client.seatIndex, cat.act) !== catId) { showToast('Boost already used in this Act!'); return; }
+      updateJudgeCatEntry(catId, c => ({ ...c, boost: next }), next ? `activated 2x Como Boost on ${cat.title}!` : `removed 2x Boost on ${cat.title}`);
+    }
+    function setWeightedSlotValue(catId, key, val, debounced = false) {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      updateJudgeCatEntry(catId, c => ({ ...c, [key]: val.trim() }), val.trim() ? `updated #${cat.num} ${cat.title}` : null, debounced);
+    }
+
+    function renderJudgePointedListRanker(cat, seatIdx, isLocked) {
+      const e = getJudgeCatData(seatIdx, cat.id), ranked = e.ranked || [];
+      const pool = [...new Set([...getPresetPool(cat.preset), ...(e.customPool || [])])];
+      const unranked = pool.filter(x => !ranked.includes(x)), is24 = cat.mode === 'rank_24';
+      const maxPts = is24 ? 24 : Math.max(pool.length, ranked.length);
+      return `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-5 glass-card rounded-3xl p-4 space-y-3">
+            <div class="flex justify-between border-b border-white/10 pb-2">
+              <span class="text-xs font-extrabold uppercase text-cyanAcc">Tap for #${ranked.length + 1} (${Math.max(1, maxPts - ranked.length)}p)</span>
+              ${!isLocked && unranked.length ? `<button onclick="fillRemainingRanked('${cat.id}')" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-bold text-gray-200 cursor-pointer">Randomize / Fill</button>` : ''}
+            </div>
+            ${!isLocked && !is24 ? `<div class="flex gap-2"><input id="custom-rank-input-${cat.id}" placeholder="Add custom track..." class="flex-1 px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-white" /><button onclick="addCustomRankPoolItem('${cat.id}')" class="px-3 py-2 rounded-xl bg-cyanAcc/20 text-cyanAcc text-xs font-bold cursor-pointer">+ Add</button></div>` : ''}
+            <div class="flex flex-wrap gap-1.5 max-h-[380px] overflow-y-auto">${unranked.map(item => { const m = MEMBERS.find(x => x.label === item); return `<button ${isLocked ? 'disabled' : ''} onclick="appendItemToRanked('${cat.id}','${escapeAttr(item)}')" class="px-2.5 py-2 rounded-xl bg-panel border border-white/10 text-xs font-semibold text-gray-100 flex items-center gap-1.5 cursor-pointer">${m ? `<span class="w-2 h-2 rounded-full" style="background:${m.color}"></span>` : ''}${escapeHtml(item)}</button>`; }).join('')}</div>
+          </div>
+          <div class="xl:col-span-7 glass-card rounded-3xl p-4 space-y-3">
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-xs font-extrabold uppercase text-violetAcc">Your Pointed Ladder (${ranked.length}/${maxPts})</span>${!isLocked && ranked.length ? `<button onclick="clearRankedList('${cat.id}')" class="text-xs font-bold text-roseAcc cursor-pointer">Reset</button>` : ''}</div>
+            <div class="space-y-1.5 max-h-[460px] overflow-y-auto">
+              ${ranked.map((item, idx) => {
+                const m = MEMBERS.find(x => x.label === item);
+                return `
+                  <div draggable="${!isLocked}" ondragstart="client.dragRankIndex=${idx}" ondragover="event.preventDefault()" ondrop="handleRankDrop('${cat.id}',${idx})"
+                    class="px-3 py-2 rounded-2xl bg-obsidian border ${idx === 0 ? 'border-goldAcc/60' : 'border-white/10'} flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      ${!isLocked ? `<select onchange="moveRankedItemTo('${cat.id}',${idx},parseInt(this.value,10))" class="px-1.5 py-1 rounded-lg bg-panel text-[11px] font-black text-cyanAcc">${ranked.map((_, ri) => `<option value="${ri}" ${ri === idx ? 'selected' : ''}>#${ri + 1}</option>`).join('')}</select>` : `<span class="text-xs font-black text-cyanAcc">#${idx + 1}</span>`}
+                      ${m ? `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${m.color}"></span>` : ''}
+                      <span class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item)}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <span class="px-1.5 py-0.5 rounded bg-panel text-[11px] font-black text-cyanAcc">${Math.max(1, maxPts - idx)}p</span>
+                      ${!isLocked ? `<button onclick="moveRankedItemTo('${cat.id}',${idx},${idx - 1})" class="w-7 h-7 rounded-lg bg-panel text-xs cursor-pointer">▲</button><button onclick="moveRankedItemTo('${cat.id}',${idx},${idx + 1})" class="w-7 h-7 rounded-lg bg-panel text-xs cursor-pointer">▼</button><button onclick="removeRankedItem('${cat.id}',${idx})" class="w-7 h-7 rounded-lg bg-roseAcc/15 text-xs text-roseAcc cursor-pointer">✕</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function appendItemToRanked(catId, item) { const cat = CATEGORIES.find(c => c.id === catId); const cur = getJudgeCatData(client.seatIndex, catId).ranked || []; if (!cur.includes(item)) updateJudgeCatEntry(catId, c => ({ ...c, ranked: [...cur, item] }), `ranked #${cur.length + 1} in ${cat.title}`); }
+    function moveRankedItemTo(catId, from, to) { const l = [...(getJudgeCatData(client.seatIndex, catId).ranked || [])]; if (to < 0 || to >= l.length || from === to) return; const [m] = l.splice(from, 1); l.splice(to, 0, m); updateJudgeCatEntry(catId, c => ({ ...c, ranked: l }), to === 0 ? `moved #1 in ${CATEGORIES.find(x => x.id === catId).title}` : null); }
+    function handleRankDrop(catId, to) { if (client.dragRankIndex !== null) { moveRankedItemTo(catId, client.dragRankIndex, to); client.dragRankIndex = null; } }
+    function removeRankedItem(catId, i) { updateJudgeCatEntry(catId, c => { const n = [...(c.ranked || [])]; n.splice(i, 1); return { ...c, ranked: n }; }); }
+    function clearRankedList(catId) { updateJudgeCatEntry(catId, c => ({ ...c, ranked: [] })); }
+    function fillRemainingRanked(catId) { const cat = CATEGORIES.find(c => c.id === catId), e = getJudgeCatData(client.seatIndex, catId), cur = e.ranked || []; const rem = [...new Set([...getPresetPool(cat.preset), ...(e.customPool || [])])].filter(x => !cur.includes(x)).sort(() => Math.random() - 0.5); updateJudgeCatEntry(catId, c => ({ ...c, ranked: [...cur, ...rem] }), `auto-filled ${cat.title}`); }
+    function addCustomRankPoolItem(catId) { const v = (document.getElementById(`custom-rank-input-${catId}`)?.value || '').trim(); if (!v) return; updateJudgeCatEntry(catId, c => ({ ...c, customPool: [...new Set([...(c.customPool || []), v])], ranked: [...(c.ranked || []), v] })); }
+
+    function renderJudgeConsensusBallot(cat, seatIdx, isLocked) {
+      const scores = getJudgeCatData(seatIdx, cat.id).scores || {}, slate = roomState.sharedDrafts?.[cat.id] || [];
+      return `<div class="glass-card rounded-3xl p-5 space-y-4"><div class="flex gap-2"><input id="draft-nom-input-${cat.id}" placeholder="Nominate show/series..." class="flex-1 px-4 py-2.5 rounded-2xl bg-obsidian border border-white/20 text-xs text-white" /><button ${isLocked ? 'disabled' : ''} onclick="addConsensusDraftNominee('${cat.id}')" class="px-5 py-2.5 rounded-2xl bg-violetAcc text-white text-xs font-black cursor-pointer">+ Nominate</button></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${slate.map(nom => `<div class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-2"><div class="flex justify-between font-bold text-sm text-white"><span>${escapeHtml(nom)}</span><span class="text-cyanAcc">${scores[nom] !== undefined ? Number(scores[nom]).toFixed(1) : '—'}/10</span></div><input type="range" min="1" max="10" step="0.5" ${isLocked ? 'disabled' : ''} value="${scores[nom] ?? 8.0}" oninput="setConsensusRating('${cat.id}','${escapeAttr(nom)}',this.value)" class="w-full accent-cyanAcc" /></div>`).join('')}</div></div>`;
+    }
+    function addConsensusDraftNominee(catId) { const v = (document.getElementById(`draft-nom-input-${catId}`)?.value || '').trim(); if (!v) return; if (!roomState.sharedDrafts[catId]) roomState.sharedDrafts[catId] = []; if (!roomState.sharedDrafts[catId].includes(v)) roomState.sharedDrafts[catId].push(v); if (client.role === 'host') broadcastStateFromHost(); else pushJudgeUpdateToHost(`nominated "${v}"`); renderJudgeController(); }
+    function setConsensusRating(catId, nom, raw) { const n = Math.min(10, Math.max(1, parseFloat(raw))); if (!isNaN(n)) updateJudgeCatEntry(catId, c => ({ ...c, scores: { ...(c.scores || {}), [nom]: n } }), null, true); }
+
+    function renderJudgeBracketBallot(seatIdx) {
+      const b = roomState.bracket || buildBracketStructure(4, PRESET_2026_SONGS.slice(0, 4)), votes = getJudgeCatData(seatIdx, 'cat_20').bracketVotes || {};
+      return `<div class="glass-card rounded-3xl p-5 grid grid-cols-1 md:grid-cols-${b.rounds.length} gap-4">${b.rounds.map((r, ri) => `<div class="space-y-2"><div class="text-xs font-black uppercase text-gray-400">Round ${ri + 1}</div>${r.map((m, mi) => { const k = `r${ri}_m${mi}`; return `<div class="p-3 rounded-2xl bg-obsidian border border-white/15 space-y-1.5"><button ${!m.a ? 'disabled' : ''} onclick="voteJudgeBracket('${k}','a')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold ${votes[k] === 'a' ? 'bg-cyanAcc text-obsidian' : 'bg-panel text-white'}">${escapeHtml(m.a || 'TBD')}</button><button ${!m.b ? 'disabled' : ''} onclick="voteJudgeBracket('${k}','b')" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold ${votes[k] === 'b' ? 'bg-cyanAcc text-obsidian' : 'bg-panel text-white'}">${escapeHtml(m.b || 'TBD')}</button></div>`; }).join('')}</div>`).join('')}</div>`;
+    }
+    function voteJudgeBracket(k, s) { updateJudgeCatEntry('cat_20', c => ({ ...c, bracketVotes: { ...(c.bracketVotes || {}), [k]: s } }), 'voted in #20 SOTY Bracket'); showToast('Vote sent!'); }
+
+    /***************************************************************************
+     * 11. SAMPLE VOTES, INVITE LINK, MODALS & BACKUPS
+     ***************************************************************************/
+    function copyInviteLink() {
+      const code = roomState?.roomCode;
+      if (!code) return;
+      let text = `Join our tripleS COSMO Gravity Awards! Room Code: ${code}`;
+      try {
+        const u = new URL(window.location.href);
+        if (u.protocol.startsWith('http')) { u.searchParams.set('room', code); text = u.toString(); }
+      } catch (e) {}
+      const ta = document.createElement('textarea'); ta.value = text;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(text.startsWith('http') ? '🔗 Copied Invite Link!' : `Copied Room Code: ${code}`);
+    }
+
+    function fillDemoVotes() {
+      const sampleTrends = ['Baby Flower Challenge — SeoYeon', 'One Breath Challenge — Xinyu', 'Andless Challenge — Kaede & Lynn', 'Toploader Decor — JiWoo'];
+      roomState.judges.slice(0, roomState.judgeCount).forEach((j, idx) => {
+        const cats = {};
+        CATEGORIES.forEach((c, cIdx) => {
+          if (c.mode === 'rank_24' || c.mode === 'rank_ordered') {
+            const rot = [...getPresetPool(c.preset)];
+            for (let s = 0; s < (idx * 3 + cIdx) % rot.length; s++) rot.push(rot.shift());
+            cats[c.id] = { ranked: rot };
+          } else if (c.mode === 'weighted') {
+            const r = MEMBERS.map(m => m.label);
+            if (c.helper === 'trend') cats[c.id] = { first: sampleTrends[idx % 4], second: sampleTrends[(idx + 1) % 4], third: sampleTrends[(idx + 2) % 4], boost: idx === 1 };
+            else if (c.helper === 'duo') cats[c.id] = { first: `${r[(cIdx + idx) % 24]} × ${r[(cIdx + idx + 6) % 24]}`, second: `${r[(cIdx + idx + 2) % 24]} × ${r[(cIdx + idx + 9) % 24]}`, third: `${r[(cIdx + idx + 4) % 24]} × ${r[(cIdx + idx + 11) % 24]}` };
+            else if (c.helper === 'trio') cats[c.id] = { first: `${r[(cIdx + idx) % 24]} × ${r[(cIdx + idx + 4) % 24]} × ${r[(cIdx + idx + 8) % 24]}`, second: `${r[(cIdx + idx + 1) % 24]} × ${r[(cIdx + idx + 5) % 24]} × ${r[(cIdx + idx + 9) % 24]}`, third: `${r[(cIdx + idx + 2) % 24]} × ${r[(cIdx + idx + 6) % 24]} × ${r[(cIdx + idx + 10) % 24]}` };
+            else if (c.helper === 'objekt') cats[c.id] = { first: `${r[(cIdx + idx) % 24]} — Divine02`, second: `${r[(cIdx + idx + 4) % 24]} — Cream02`, third: `${r[(cIdx + idx + 9) % 24]} — Binary02` };
+            else cats[c.id] = { first: r[(cIdx + idx) % 24], second: r[(cIdx + idx + 4) % 24], third: r[(cIdx + idx + 9) % 24], boost: c.num === 25 && idx === 0 };
+          } else if (c.mode === 'consensus') {
+            const sc = {}; (roomState.sharedDrafts[c.id] || []).forEach((n, ni) => { sc[n] = Math.min(10, 7.5 + ((ni + idx) % 3) * 0.5); });
+            cats[c.id] = { scores: sc };
+          }
+        });
+        roomState.judges[idx].connected = true; roomState.judges[idx].lastSeen = Date.now();
+        roomState.ballots[idx] = { seatIndex: idx, locked: true, rev: 10, updatedAt: Date.now(), categories: cats };
+      });
+      broadcastStateFromHost(); showToast('✨ Sample votes loaded for all 25 categories!'); renderMainScreenHost();
+    }
+
+    function openBackupModal() { document.getElementById('backup-modal').classList.replace('hidden', 'flex'); }
+    function closeBackupModal() { document.getElementById('backup-modal').classList.replace('flex', 'hidden'); }
+    function openCopyMyBallotModal() {
+      const idx = client.seatIndex;
+      const code = 'WAV26:' + btoa(encodeURIComponent(JSON.stringify({ v: 1, roomCode: roomState.roomCode, seatIndex: idx, rev: roomState.ballots[idx]?.rev || 1, judgeMeta: roomState.judges[idx], ballot: roomState.ballots[idx] })));
+      document.getElementById('ballot-modal-title').textContent = 'Copy Ballot Code';
+      document.getElementById('ballot-modal-desc').textContent = 'Paste this into your group chat if Wi-Fi blocks WebRTC.';
+      const ta = document.getElementById('ballot-modal-textarea'); ta.value = code; ta.readOnly = true;
+      const btn = document.getElementById('ballot-modal-action-btn'); btn.textContent = '📋 Copy';
+      btn.onclick = () => { ta.select(); document.execCommand('copy'); showToast('Copied Ballot Code!'); closeBallotCodeModal(); };
+      document.getElementById('ballot-code-modal').classList.replace('hidden', 'flex');
+    }
+    function openPasteBallotModal() {
+      document.getElementById('ballot-modal-title').textContent = 'Paste Judge Ballot Code';
+      document.getElementById('ballot-modal-desc').textContent = 'Paste a WAV26:... code to merge a judge ballot immediately.';
+      const ta = document.getElementById('ballot-modal-textarea'); ta.value = ''; ta.readOnly = false;
+      const btn = document.getElementById('ballot-modal-action-btn'); btn.textContent = '✅ Merge Ballot';
+      btn.onclick = () => {
+        const raw = ta.value.trim(); if (!raw.startsWith('WAV26:')) { showToast('Invalid code!'); return; }
+        try {
+          const d = JSON.parse(decodeURIComponent(atob(raw.slice(6))));
+          applyJudgePatchOnHost({ type: 'JUDGE_PATCH', seatIndex: d.seatIndex, rev: d.rev || 999, judgeMeta: d.judgeMeta, ballot: d.ballot, activityItem: { id: 'p_' + Date.now(), ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }), judgeName: d.judgeMeta?.name || 'Judge', color: d.judgeMeta?.color || '#00f5d4', text: 'merged via Ballot Code!' } });
+          showToast('Merged judge ballot!'); closeBallotCodeModal();
+        } catch (e) { showToast('Could not parse code.'); }
+      };
+      document.getElementById('ballot-code-modal').classList.replace('hidden', 'flex');
+    }
+    function closeBallotCodeModal() { document.getElementById('ballot-code-modal').classList.replace('flex', 'hidden'); }
+    function openCoinModal() { document.getElementById('coin-modal').classList.replace('hidden', 'flex'); }
+    function closeCoinModal() { document.getElementById('coin-modal').classList.replace('flex', 'hidden'); }
+    function spinGravityCoin() {
+      const d = document.getElementById('coin-disc'); d.classList.remove('coin-spinning'); void d.offsetWidth; d.classList.add('coin-spinning');
+      setTimeout(() => { const h = Math.random() < 0.5; d.textContent = h ? 'HEADS' : 'TAILS'; document.getElementById('coin-result-title').textContent = h ? 'HEADS • OPTION A' : 'TAILS • OPTION B'; }, 1100);
+    }
+    function triggerConfettiBurst() {
+      const colors = ['#00f5d4', '#9d4edd', '#ffd166', '#f43f5e', '#34d399'];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div'); p.className = 'confetti-piece rounded-sm';
+        p.style.left = `${Math.random() * 100}vw`; p.style.backgroundColor = colors[i % colors.length];
+        p.style.animationDuration = `${1.8 + Math.random() * 1.8}s`; document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3800);
+      }
+    }
+    function exportRoomJson() {
+      if (!roomState) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(roomState, null, 2)], { type: 'application/json' }));
+      a.download = `tripleS_COSMO_Awards_2026_${roomState.roomCode}.json`; a.click();
+      showToast('Exported JSON backup!');
+    }
+    function importRoomJson(ev) {
+      const file = ev.target.files?.[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          if (p?.judges && p?.ballots) { roomState = p; client.roomCode = p.roomCode || client.roomCode; broadcastStateFromHost(); showToast('Imported JSON backup!'); closeBackupModal(); renderApp(); }
+        } catch (e) { showToast('Invalid JSON file.'); }
+      };
+      r.readAsText(file);
+    }
+
+    /***************************************************************************
+     * 12. HEADER & BOOTSTRAP (AUTO-DETECT ?room=CODE)
+     ***************************************************************************/
+    function renderHeaderActions() {
+      const el = document.getElementById('header-actions'); if (!el) return;
+      if (!client.role) {
+        el.innerHTML = `<button onclick="openObjektGalleryModal()" class="px-3 py-1.5 rounded-xl bg-cyanAcc/15 border border-cyanAcc/40 text-cyanAcc text-xs font-bold cursor-pointer">📸 Objekts</button>`;
+        return;
+      }
+      el.innerHTML = `
+        ${client.role === 'host' ? `<button onclick="toggleWakeLock()" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer ${client.wakeLock ? 'bg-amber-400/20 border-amber-400 text-amber-300' : 'bg-white/5 border-white/15 text-gray-300'}">☀️ ${client.wakeLock ? 'Awake' : 'Wake Lock'}</button>` : ''}
+        <button onclick="openObjektGalleryModal()" class="px-2.5 py-1.5 rounded-xl bg-cyanAcc/15 border border-cyanAcc/40 text-cyanAcc text-xs font-bold cursor-pointer">📸 Objekts</button>
+        <button onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-bold cursor-pointer">⚙️</button>
+        <button onclick="openCoinModal()" class="px-2.5 py-1.5 rounded-xl bg-goldAcc/15 border border-goldAcc/40 text-goldAcc text-xs font-bold cursor-pointer">🪙</button>
+        <button onclick="confirmReturnHome()" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-gray-300 cursor-pointer">Exit</button>
+      `;
+    }
+
+    function renderApp() {
+      updateSyncPill();
+      renderHeaderActions();
+      const bb = document.getElementById('judge-bottom-bar');
+      if (bb && client.role !== 'judge') bb.classList.add('hidden');
+      if (!client.role || !roomState) renderWelcomeScreen();
+      else if (client.role === 'host') renderMainScreenHost();
+      else renderJudgeController();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get('room');
+      if (urlRoom) {
+        renderApp();
+        handleLookupRoomToJoin(urlRoom);
+      } else {
+        renderApp();
+      }
+    });
+  </script>
+</body>
+</html>
