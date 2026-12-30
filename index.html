@@ -5,30 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>tripleS COSMO Gravity Awards (2026 Edition)</title>
   <style>
-    /* =====================================================================
-     * COSMO NEON-HOLOGRAPHIC DESIGN SYSTEM (100% SELF-CONTAINED)
-     * ===================================================================== */
     :root {
-      --bg: #07070c;
-      --bg-elev: #0e101c;
-      --card: rgba(15, 18, 32, 0.88);
-      --card-solid: #0f1220;
-      --card-hover: #171c34;
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      --bg: #07070f;
+      --bg-elev: #0e1020;
+      --card: #101120;
+      --card-glass: rgba(16, 17, 32, 0.90);
+      --card-hover: #181b33;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.24);
       --text: #f3f4f6;
       --muted: #9ca3af;
       --dim: #6b7280;
-      --cyan: #00f0c8;
-      --violet: #a855f7;
-      --magenta: #ff3d9a;
-      --gold: #fbbf24;
+      --cyan: #00f5d4;
+      --magenta: #ff3b9a;
+      --violet: #8b5cf6;
+      --gold: #ffd166;
       --emerald: #10b981;
       --amber: #f59e0b;
       --rose: #f43f5e;
-      --shadow-cyan: 0 0 24px rgba(0, 240, 200, 0.24);
-      --shadow-mag: 0 0 24px rgba(255, 61, 154, 0.24);
-      --shadow-gold: 0 0 30px rgba(251, 191, 36, 0.34);
+      --shadow-cyan: 0 0 22px rgba(0, 245, 212, 0.24);
+      --shadow-mag: 0 0 22px rgba(255, 59, 154, 0.24);
+      --shadow-gold: 0 0 28px rgba(255, 209, 102, 0.34);
       --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -43,9 +40,9 @@
       min-height: 100vh;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 10%, rgba(0, 240, 200, 0.13), transparent 34%),
-        radial-gradient(circle at 50% 95%, rgba(255, 61, 154, 0.10), transparent 40%);
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(0, 245, 212, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(255, 59, 154, 0.10), transparent 40%);
       background-attachment: fixed;
     }
 
@@ -55,7 +52,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(0, 240, 200, 0.18);
+      box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.18);
     }
 
     .hidden { display: none !important; }
@@ -85,11 +82,11 @@
     @media (min-width: 640px) { .container { padding: 0 20px; } }
 
     .glass {
-      background: var(--card);
+      background: var(--card-glass);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
     }
 
     .holo-border { position: relative; }
@@ -104,7 +101,7 @@
     /* HEADER */
     .site-header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(7, 7, 12, 0.90);
+      background: rgba(7, 7, 15, 0.92);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -126,7 +123,7 @@
 
     /* PILLS & DOTS */
     .pill {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 700;
       border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
       color: var(--text); white-space: nowrap;
@@ -134,10 +131,10 @@
     .pill-live { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
     .pill-warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
     .pill-off  { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.40); color: #fda4af; }
-    .pill-gold { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.42); color: var(--gold); }
-    .pill-cyan { background: rgba(0, 240, 200, 0.14); border-color: rgba(0, 240, 200, 0.40); color: var(--cyan); }
-    .pill-mag  { background: rgba(255, 61, 154, 0.14); border-color: rgba(255, 61, 154, 0.40); color: #f9a8d4; }
-    .pill-vio  { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
+    .pill-gold { background: rgba(255, 209, 102, 0.14); border-color: rgba(255, 209, 102, 0.42); color: var(--gold); }
+    .pill-cyan { background: rgba(0, 245, 212, 0.14); border-color: rgba(0, 245, 212, 0.40); color: var(--cyan); }
+    .pill-mag  { background: rgba(255, 59, 154, 0.14); border-color: rgba(255, 59, 154, 0.40); color: #f9a8d4; }
+    .pill-vio  { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.45); color: #d8b4fe; }
     .pill-btn:hover { filter: brightness(1.18); }
 
     .dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
@@ -157,31 +154,31 @@
     .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 10px; }
     .btn-xs { padding: 4px 8px; font-size: 10px; border-radius: 8px; }
-    .btn-lg { padding: 13px 18px; font-size: 13px; border-radius: 16px; text-transform: uppercase; letter-spacing: 0.04em; }
-    .btn-cyan { background: var(--cyan); color: #07070c; border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
+    .btn-lg { padding: 13px 18px; font-size: 13px; border-radius: 15px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .btn-cyan { background: var(--cyan); color: #07070f; border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
     .btn-mag { background: var(--magenta); color: #fff; border-color: var(--magenta); box-shadow: var(--shadow-mag); }
     .btn-violet { background: var(--violet); color: #fff; border-color: var(--violet); }
-    .btn-gold { background: var(--gold); color: #07070c; border-color: var(--gold); box-shadow: var(--shadow-gold); }
-    .btn-emerald { background: var(--emerald); color: #07070c; border-color: var(--emerald); }
+    .btn-gold { background: var(--gold); color: #07070f; border-color: var(--gold); box-shadow: var(--shadow-gold); }
+    .btn-emerald { background: var(--emerald); color: #07070f; border-color: var(--emerald); }
     .btn-rose-soft { background: rgba(244, 63, 94, 0.15); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
-    .btn-cyan-soft { background: rgba(0, 240, 200, 0.13); color: var(--cyan); border-color: rgba(0, 240, 200, 0.38); }
-    .btn-mag-soft { background: rgba(255, 61, 154, 0.13); color: #f9a8d4; border-color: rgba(255, 61, 154, 0.38); }
-    .btn-gold-soft { background: rgba(251, 191, 36, 0.14); color: var(--gold); border-color: rgba(251, 191, 36, 0.4); }
-    .btn-grad { background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta)); color: #07070c; border-color: transparent; box-shadow: var(--shadow-cyan); }
+    .btn-cyan-soft { background: rgba(0, 245, 212, 0.13); color: var(--cyan); border-color: rgba(0, 245, 212, 0.38); }
+    .btn-mag-soft { background: rgba(255, 59, 154, 0.13); color: #f9a8d4; border-color: rgba(255, 59, 154, 0.38); }
+    .btn-gold-soft { background: rgba(255, 209, 102, 0.14); color: var(--gold); border-color: rgba(255, 209, 102, 0.4); }
+    .btn-grad { background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta)); color: #07070f; border-color: transparent; box-shadow: var(--shadow-cyan); }
 
     /* INPUTS */
     .input {
-      width: 100%; padding: 10px 13px; border-radius: 12px;
+      width: 100%; padding: 9px 12px; border-radius: 12px;
       border: 1px solid var(--border-strong); background: var(--bg);
       color: var(--text); font-size: 13px;
     }
     .input::placeholder { color: var(--dim); }
     .select {
-      padding: 8px 11px; border-radius: 12px; border: 1px solid var(--border-strong);
+      padding: 8px 10px; border-radius: 11px; border: 1px solid var(--border-strong);
       background: var(--bg); color: var(--text); font-size: 12px; font-weight: 700;
     }
     .textarea {
-      width: 100%; padding: 12px; border-radius: 14px;
+      width: 100%; padding: 11px; border-radius: 13px;
       border: 1px solid var(--border-strong); background: var(--bg);
       color: var(--cyan); font-family: var(--font-mono); font-size: 11px; resize: vertical;
     }
@@ -209,7 +206,7 @@
     @media (min-width: 860px) { .grid-standings { grid-template-columns: 220px 1fr; } }
 
     .grid-rank { grid-template-columns: 1fr; }
-    @media (min-width: 920px) { .grid-rank { grid-template-columns: 1.25fr 0.95fr; } }
+    @media (min-width: 920px) { .grid-rank { grid-template-columns: 1.2fr 0.95fr; } }
 
     .grid-members { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     @media (min-width: 640px) { .grid-members { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; } }
@@ -222,67 +219,76 @@
     .panel { padding: 18px; }
     @media (min-width: 640px) { .panel { padding: 22px; } }
     .subcard {
-      background: rgba(7, 7, 12, 0.72);
+      background: rgba(7, 7, 15, 0.72);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 12px;
     }
+
     .pool-chip {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 11px; border-radius: 12px;
-      background: rgba(0, 240, 200, 0.08);
-      border: 1px solid rgba(0, 240, 200, 0.28);
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.28);
       font-size: 12px; font-weight: 700; color: #fff;
       transition: transform 0.1s, background 0.15s, border-color 0.15s;
     }
-    .pool-chip:hover:not(:disabled) { background: rgba(0, 240, 200, 0.18); border-color: var(--cyan); }
-    .pool-chip.slotted { background: rgba(251, 191, 36, 0.16); border-color: var(--gold); color: var(--gold); }
+    .pool-chip:hover:not(:disabled) { background: rgba(0, 245, 212, 0.18); border-color: var(--cyan); }
+    .pool-chip.slotted { background: rgba(255, 209, 102, 0.16); border-color: var(--gold); color: var(--gold); }
 
     .song-card {
-      position: relative; padding: 11px 12px; border-radius: 14px;
-      background: rgba(7, 7, 12, 0.85); border: 1px solid var(--border);
+      position: relative; padding: 10px 12px; border-radius: 13px;
+      background: rgba(7, 7, 15, 0.85); border: 1px solid var(--border);
       text-align: left; display: flex; flex-direction: column; gap: 4px;
       transition: transform 0.1s, border-color 0.15s, background 0.15s;
     }
     .song-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--card-hover); }
-    .song-card.slotted { border-color: var(--gold); background: rgba(251, 191, 36, 0.10); }
+    .song-card.ranked, .song-card.slotted { border-color: var(--gold); background: rgba(255, 209, 102, 0.09); opacity: 0.72; }
 
-    .app-main { padding: 16px 0 100px 0; }
-    @media (min-width: 640px) { .app-main { padding: 22px 0 100px 0; } }
+    .variety-card {
+      padding: 11px 12px; border-radius: 13px;
+      background: rgba(7, 7, 15, 0.85); border: 1px solid var(--border);
+      text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .variety-card:hover:not(:disabled) { border-color: var(--cyan); background: var(--card-hover); }
+    .variety-card.slotted { border-color: var(--gold); background: rgba(255, 209, 102, 0.10); }
+
+    .app-main { padding: 16px 0 104px 0; }
+    @media (min-width: 640px) { .app-main { padding: 22px 0 104px 0; } }
 
     .scroll-x { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
     .scroll-x::-webkit-scrollbar { display: none; }
-    .scroll-y { overflow-y: auto; max-height: 430px; padding-right: 4px; }
-
-    /* OBJEKT THUMB STRIP */
-    .thumb-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
-    .thumb-item {
-      position: relative; width: 58px; height: 88px; border-radius: 9px;
-      overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-strong); background: #07070c;
-    }
-    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-del {
-      position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
-      border-radius: 999px; background: rgba(0, 0, 0, 0.82); color: #fda4af;
-      font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(244, 63, 94, 0.55);
-    }
+    .scroll-y { overflow-y: auto; max-height: 440px; padding-right: 4px; }
 
     /* MEMBER TILE */
     .member-tile {
-      position: relative; padding: 7px 6px; border-radius: 12px;
+      position: relative; padding: 7px 6px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--bg);
-      text-align: left; display: flex; flex-direction: column; gap: 4px; min-height: 56px;
+      text-align: left; display: flex; flex-direction: column; gap: 4px; min-height: 54px;
       transition: transform 0.1s, border-color 0.15s;
     }
     .member-tile:hover:not(:disabled) { border-color: var(--cyan); background: var(--card-hover); }
     .member-tile:active:not(:disabled) { transform: scale(0.95); }
-    .member-tile.selected { border-color: var(--cyan); background: rgba(0, 240, 200, 0.08); }
+    .member-tile.selected { border-color: var(--cyan); background: rgba(0, 245, 212, 0.08); }
     .member-bar { height: 4px; width: 100%; border-radius: 99px; }
     .member-badge {
       position: absolute; top: -6px; right: -4px;
-      background: var(--cyan); color: #07070c; font-size: 9px; font-weight: 800;
+      background: var(--cyan); color: #07070f; font-size: 9px; font-weight: 800;
       padding: 2px 6px; border-radius: 999px; box-shadow: var(--shadow-cyan);
+    }
+
+    .thumb-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
+    .thumb-item {
+      position: relative; width: 58px; height: 88px; border-radius: 9px;
+      overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-strong); background: #07070f;
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-del {
+      position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
+      border-radius: 999px; background: rgba(0, 0, 0, 0.85); color: #fda4af;
+      font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(244, 63, 94, 0.55);
     }
 
     .prog-track { width: 100%; height: 7px; border-radius: 99px; background: var(--bg); overflow: hidden; }
@@ -295,7 +301,7 @@
 
     .judge-bottom-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 42;
-      background: rgba(7, 7, 12, 0.94); backdrop-filter: blur(14px);
+      background: rgba(7, 7, 15, 0.94); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-strong); padding: 10px 14px;
     }
 
@@ -314,8 +320,8 @@
     }
     .toast-wrap.show { opacity: 1; transform: translateY(0); }
     .toast-msg {
-      padding: 10px 16px; border-radius: 14px;
-      background: var(--card-solid); border: 1px solid rgba(0, 240, 200, 0.55);
+      padding: 10px 16px; border-radius: 13px;
+      background: var(--card); border: 1px solid rgba(0, 245, 212, 0.55);
       color: #fff; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-cyan);
     }
 
@@ -329,14 +335,14 @@
       position: absolute; inset: 0;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
       border-radius: 16px; overflow: hidden;
-      box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.85), 0 0 26px var(--obj-glow, rgba(0, 240, 200, 0.35));
+      box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.85), 0 0 26px var(--obj-glow, rgba(0, 245, 212, 0.35));
     }
     .objekt-back { transform: rotateY(180deg); }
     .objekt-foil {
       position: absolute; inset: 0; pointer-events: none;
       background:
-        radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255,255,255,0.44) 0%, rgba(0,240,200,0.22) 25%, rgba(168,85,247,0.22) 50%, rgba(251,191,36,0.18) 72%, transparent 90%),
-        linear-gradient(115deg, transparent 18%, rgba(255,255,255,0.22) 38%, rgba(0,240,200,0.22) 45%, rgba(255,61,154,0.22) 52%, transparent 72%);
+        radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255,255,255,0.42) 0%, rgba(0,245,212,0.22) 25%, rgba(139,92,246,0.22) 50%, rgba(255,209,102,0.18) 72%, transparent 90%),
+        linear-gradient(115deg, transparent 18%, rgba(255,255,255,0.22) 38%, rgba(0,245,212,0.22) 45%, rgba(255,59,154,0.22) 52%, transparent 72%);
       mix-blend-mode: overlay; opacity: 0.9;
     }
     .objekt-spine { writing-mode: vertical-rl; text-orientation: mixed; }
@@ -391,10 +397,10 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN APP -->
   <main id="app-root" class="container app-main"></main>
 
-  <!-- STICKY BOTTOM BAR FOR JUDGES -->
+  <!-- JUDGE STICKY BOTTOM BAR -->
   <div id="judge-bottom-bar" class="judge-bottom-bar hidden"></div>
 
   <!-- TOAST -->
@@ -408,99 +414,141 @@
 
   <script>
     /***************************************************************************
-     * 1. EXACT 2026 ROSTER & PRESETS
+     * 1. EXACT DATA CONSTANTS (ZERO DATES IN SONG TITLES)
      ***************************************************************************/
     const MEMBERS = [
-      { s: 1,  id: 'S1',  name: 'SeoYeon',  hangul: '윤서연', color: '#22AEFF', emoji: '🐶', msnz: 'neptune', leader: true  },
-      { s: 2,  id: 'S2',  name: 'HyeRin',   hangul: '정혜린', color: '#9200FF', emoji: '🐱', msnz: 'sun',     leader: false },
-      { s: 3,  id: 'S3',  name: 'JiWoo',    hangul: '이지우', color: '#FFF800', emoji: '🐻', msnz: 'zenith',  leader: false },
-      { s: 4,  id: 'S4',  name: 'ChaeYeon', hangul: '김채연', color: '#98F21D', emoji: '🍑', msnz: 'sun',     leader: false },
-      { s: 5,  id: 'S5',  name: 'YooYeon',  hangul: '김유연', color: '#EC118F', emoji: '🐰', msnz: 'sun',     leader: false },
-      { s: 6,  id: 'S6',  name: 'SooMin',   hangul: '김수민', color: '#FF8FB5', emoji: '🐿️', msnz: 'zenith',  leader: false },
-      { s: 7,  id: 'S7',  name: 'NaKyoung', hangul: '김나경', color: '#5F9EA0', emoji: '🐈‍⬛', msnz: 'neptune', leader: false },
-      { s: 8,  id: 'S8',  name: 'YuBin',    hangul: '공유빈', color: '#FFE0E3', emoji: '🐯', msnz: 'zenith',  leader: false },
-      { s: 9,  id: 'S9',  name: 'Kaede',    hangul: '카에데', color: '#FFC935', emoji: '🍁', msnz: 'moon',    leader: false },
-      { s: 10, id: 'S10', name: 'DaHyun',   hangul: '서다현', color: '#FEA1DA', emoji: '🍒', msnz: 'neptune', leader: false },
-      { s: 11, id: 'S11', name: 'Kotone',   hangul: '코토네', color: '#FFDF00', emoji: '🦭', msnz: 'neptune', leader: false },
-      { s: 12, id: 'S12', name: 'YeonJi',   hangul: '곽연지', color: '#4169E1', emoji: '🦆', msnz: 'zenith',  leader: false },
-      { s: 13, id: 'S13', name: 'Nien',     hangul: '니엔',   color: '#FF953F', emoji: '🍓', msnz: 'neptune', leader: false },
-      { s: 14, id: 'S14', name: 'SoHyun',   hangul: '박소현', color: '#1034A6', emoji: '🐺', msnz: 'moon',    leader: false },
-      { s: 15, id: 'S15', name: 'Xinyu',    hangul: '신위',   color: '#C80815', emoji: '🦊', msnz: 'sun',     leader: true  },
-      { s: 16, id: 'S16', name: 'Mayu',     hangul: '마유',   color: '#FFA089', emoji: '🐇', msnz: 'sun',     leader: false },
-      { s: 17, id: 'S17', name: 'Lynn',     hangul: '린',     color: '#8F5EFF', emoji: '🦈', msnz: 'moon',    leader: false },
-      { s: 18, id: 'S18', name: 'JooBin',   hangul: '주빈',   color: '#6FD9F5', emoji: '🐣', msnz: 'zenith',  leader: false },
-      { s: 19, id: 'S19', name: 'HaYeon',   hangul: '정하연', color: '#4AD8B8', emoji: '🦔', msnz: 'zenith',  leader: true  },
-      { s: 20, id: 'S20', name: 'ShiOn',    hangul: '박시온', color: '#FF5CA8', emoji: '🍞', msnz: 'moon',    leader: false },
-      { s: 21, id: 'S21', name: 'ChaeWon',  hangul: '김채원', color: '#B69CE4', emoji: '🎀', msnz: 'sun',     leader: false },
-      { s: 22, id: 'S22', name: 'Sullin',   hangul: '설린',   color: '#33C46C', emoji: '⛄', msnz: 'moon',    leader: true  },
-      { s: 23, id: 'S23', name: 'SeoAh',    hangul: '서아',   color: '#A8E4FF', emoji: '🫧', msnz: 'neptune', leader: false },
-      { s: 24, id: 'S24', name: 'JiYeon',   hangul: '지연',   color: '#FF703B', emoji: '🦢', msnz: 'moon',    leader: false }
+      { s: 1,  id: 'S1',  name: 'SeoYeon',  hangul: '윤서연', color: '#1E90FF', emoji: '🐶', msnz: 'neptune', aura: true  },
+      { s: 2,  id: 'S2',  name: 'HyeRin',   hangul: '정혜린', color: '#736AFF', emoji: '🐱', msnz: 'sun',     aura: false },
+      { s: 3,  id: 'S3',  name: 'JiWoo',    hangul: '이지우', color: '#FAFA33', emoji: '🐻', msnz: 'zenith',  aura: false },
+      { s: 4,  id: 'S4',  name: 'ChaeYeon', hangul: '김채연', color: '#66CC33', emoji: '🍑', msnz: 'sun',     aura: false },
+      { s: 5,  id: 'S5',  name: 'YooYeon',  hangul: '김유연', color: '#EC118F', emoji: '🐰', msnz: 'sun',     aura: false },
+      { s: 6,  id: 'S6',  name: 'SooMin',   hangul: '김수민', color: '#FC83A5', emoji: '🐿️', msnz: 'zenith',  aura: false },
+      { s: 7,  id: 'S7',  name: 'NaKyoung', hangul: '김나경', color: '#5F9EA0', emoji: '🐈‍⬛', msnz: 'neptune', aura: false },
+      { s: 8,  id: 'S8',  name: 'YuBin',    hangul: '공유빈', color: '#FFE3E2', emoji: '🐯', msnz: 'zenith',  aura: false },
+      { s: 9,  id: 'S9',  name: 'Kaede',    hangul: '카에데', color: '#FFC936', emoji: '🍁', msnz: 'moon',    aura: false },
+      { s: 10, id: 'S10', name: 'DaHyun',   hangul: '서다현', color: '#FBA0E3', emoji: '🍒', msnz: 'neptune', aura: false },
+      { s: 11, id: 'S11', name: 'Kotone',   hangul: '코토네', color: '#FEE002', emoji: '🦭', msnz: 'neptune', aura: false },
+      { s: 12, id: 'S12', name: 'YeonJi',   hangul: '곽연지', color: '#5974FF', emoji: '🦆', msnz: 'zenith',  aura: false },
+      { s: 13, id: 'S13', name: 'Nien',     hangul: '니엔',   color: '#FF953F', emoji: '🍓', msnz: 'neptune', aura: false },
+      { s: 14, id: 'S14', name: 'SoHyun',   hangul: '박소현', color: '#1222B5', emoji: '🐺', msnz: 'moon',    aura: false },
+      { s: 15, id: 'S15', name: 'Xinyu',    hangul: '신위',   color: '#D51312', emoji: '🦊', msnz: 'sun',     aura: false },
+      { s: 16, id: 'S16', name: 'Mayu',     hangul: '마유',   color: '#FE8E76', emoji: '🐇', msnz: 'sun',     aura: false },
+      { s: 17, id: 'S17', name: 'Lynn',     hangul: '린',     color: '#AB63B4', emoji: '🦈', msnz: 'moon',    aura: false },
+      { s: 18, id: 'S18', name: 'JooBin',   hangul: '주빈',   color: '#B7F54C', emoji: '🐣', msnz: 'zenith',  aura: true  },
+      { s: 19, id: 'S19', name: 'HaYeon',   hangul: '정하연', color: '#52D8BB', emoji: '🦔', msnz: 'zenith',  aura: false },
+      { s: 20, id: 'S20', name: 'ShiOn',    hangul: '박시온', color: '#FF428A', emoji: '🍞', msnz: 'moon',    aura: true  },
+      { s: 21, id: 'S21', name: 'ChaeWon',  hangul: '김채원', color: '#C9A0DC', emoji: '🎀', msnz: 'sun',     aura: false },
+      { s: 22, id: 'S22', name: 'Sullin',   hangul: '설린',   color: '#8FBC8F', emoji: '⛄', msnz: 'moon',    aura: false },
+      { s: 23, id: 'S23', name: 'SeoAh',    hangul: '서아',   color: '#E0FFFF', emoji: '🫧', msnz: 'neptune', aura: true  },
+      { s: 24, id: 'S24', name: 'JiYeon',   hangul: '지연',   color: '#F7B360', emoji: '🦢', msnz: 'moon',    aura: false }
     ].map(m => ({ ...m, label: `${m.id} ${m.name}` }));
 
     const MEMBER_BY_LABEL = Object.fromEntries(MEMBERS.map(m => [m.label, m]));
     const MEMBER_BY_S = Object.fromEntries(MEMBERS.map(m => [m.s, m]));
 
-    const DEFAULT_PALETTE = ['#00f0c8', '#ff3d9a', '#fbbf24', '#a855f7'];
-    const ACTS = ['Pre-Show', 'Act I', 'Act II', 'Act III', 'Act IV', 'Act V'];
+    const DEFAULT_PALETTE = ['#00f5d4', '#ff3b9a', '#ffd166', '#8b5cf6'];
+    const ACTS = ['Pre-Show', 'Act I', 'Act II', 'Act III', 'Act IV'];
 
-    const OBJEKT_EDITIONS = ['Atom02', 'Binary02', 'Cream02', 'Divine02', 'Special', 'Event / Offline', 'DCO / Motion', 'Grid / Gravity'];
+    const OBJEKT_EDITIONS = ['Atom02', 'Binary02', 'Cream02', 'Divine02', 'Special', 'DCO / Motion'];
     const MSNZ_UNITS = ['moon', 'sun', 'neptune', 'zenith'];
-    const MSNZ_SONGS = ['Cameo Love (moon)', 'Bubble Gum Girl (sun)', 'Fly Up (neptune)', 'Q&A (zenith)', 'Christmas Alone', 'Magic Shine New Zone'];
-    const PRESET_2026_SONGS = ['Baby Flower', "Sad Girls Schemin'", 'Peer', 'Type of Girl', 'Sleek', 'I Like That', 'Me Myself Mode', 'Andless', 'I Want You To Know', 'Dream Dress (moon)', 'DNA (Dream N Access) (sun)', 'Welcome to Heaven (neptune)', 'See You (zenith)', 'Dream Drip (Aura)'];
-    const PRESET_ALLTIME_SONGS = ['Generation', 'Rising', "Girls' Capitalism", 'Invincible', 'Girls Never Die', 'Hit the Floor', 'Are You Alive', 'Cameo Love', 'Bubble Gum Girl', 'Fly Up', 'Q&A', 'Baby Flower', 'Andless', 'Dream Drip'];
-    const VARIETY_PRESETS = ['Badge War Season 4: Trust No One', 'Badge War Season 3', 'SIGNAL Weekly Highlights', '2판4판 / Game Specials', 'Holiday Special', 'Idol Human Theater', 'K-Star Next Door / Guest Show'];
 
-    const TREND_TAGS = ['Dance Challenge', 'TikTok Sound', 'Viral Meme', 'One Breath Challenge', 'Baby Flower Challenge', 'Andless Challenge', 'Toploader Decor', 'Fan Edit Trend'];
-    const LIVE_TAGS = ['Solo Chat', 'Late Night', 'Dorm Chaos', 'Gaming / Karaoke', 'Birthday Live', 'Q&A'];
+    // ALL 17 PRESET_2026_SONGS — ZERO DATES
+    const PRESET_2026_SONGS = [
+      { title: "Sad Girls Schemin'", group: 'LOVE&POP pt.1' },
+      { title: 'Peer', group: 'LOVE&POP pt.1' },
+      { title: 'Baby Flower', group: 'LOVE&POP pt.1', badge: 'Title' },
+      { title: 'Type of Girl', group: 'LOVE&POP pt.1' },
+      { title: 'Sleek', group: 'LOVE&POP pt.1' },
+      { title: 'I Like That', group: 'LOVE&POP pt.1' },
+      { title: 'Me Myself Mode', group: 'LOVE&POP pt.1' },
+      { title: 'Andless', group: 'LOVE&POP pt.2', badge: 'Title' },
+      { title: 'I Want You To Know', group: 'LOVE&POP pt.2' },
+      { title: 'Tokimetique', group: 'Singles' },
+      { title: 'World Wild Women', group: 'Singles' },
+      { title: 'Lit Pop', group: 'Singles' },
+      { title: 'Dream Dress – moon', group: 'Units' },
+      { title: 'DNA – sun', group: 'Units' },
+      { title: 'Welcome to Heaven – neptune', group: 'Units' },
+      { title: 'See You – zenith', group: 'Units' },
+      { title: 'Dream Drip – Aura', group: 'Units' }
+    ];
+    const PRESET_2026_TITLES = PRESET_2026_SONGS.map(s => s.title);
+
+    // ALL 6 MSNZ BEYOND BEAUTY SONGS
+    const MSNZ_BEYOND_BEAUTY_SONGS = [
+      'Cameo Love – moon',
+      'Bubble Gum Girl – sun',
+      'Fly Up – neptune',
+      'Q&A – zenith',
+      'Christmas Alone',
+      'Magic Shine New Zone'
+    ];
+
+    // ALL-TIME CLASSICS
+    const PRESET_ALLTIME_SONGS = [
+      'Generation', 'Rising', 'Cherry Talk', "Girls' Capitalism", 'Complexity',
+      'Invincible', 'Just Do It', 'Door', 'Girls Never Die', 'Inner Dance',
+      'Hit the Floor', 'Untitled', 'Are You Alive', 'Diablo', 'Password',
+      'Bionic Power', 'Non Scale', 'Love2Love', 'Detective Soseol', 'Choom',
+      '24', 'Midnight Flower'
+    ];
+
+    // REFINED VARIETY PRESETS (NO DATES)
+    const VARIETY_PRESETS = [
+      'Badge War 4: Trust No One',
+      'Badge War Season 3',
+      'Badge War Season 2',
+      'Badge War Season 1',
+      'SIGNAL Weekly',
+      'HAUS Dorm Chaos / Cooking',
+      'Idol Human Theater',
+      'ANDLESS Tour Behind',
+      '2026 tripleS Awards'
+    ];
+
+    const COSMO_LIVE_TAGS = ['Solo', 'Duo', 'Mukbang', 'Late Night', 'Behind', 'Q&A'];
     const CONTENT_TAGS = ['Viral Clip', 'Funny Moment', 'Vocal', 'Dance', 'Seed Stage', 'Behind the Scenes'];
-    const SQUAD_PRESETS = ['MOD Forest HAUS', 'MODU HAUS', 'Cookie HAUS', 'msnz moon', 'msnz sun', 'msnz neptune', 'msnz zenith', 'Unnie Line', 'Maknae Line'];
 
-    // ALL 25 CHRONOLOGICAL CATEGORIES
+    // EXACT 24 CATEGORIES (NO "Best Trend of the Year")
     const CATEGORIES = [
-      { id: 'cat_1',  num: 1,  act: 'Pre-Show', actTitle: 'Pre-Show: Red Carpet & Personal Rankings', title: 'Attractiveness (Visual Ranking S1–S24)', mode: 'rank_24', badge: '👤 Rank 24', subtitle: 'Full 1–24 pointed ladder (1st = 24 pts down to 24th = 1 pt).' },
+      // Pre-Show
+      { id: 'cat_1',  num: 1,  act: 'Pre-Show', actTitle: 'Pre-Show: Red Carpet & Personal Rankings', title: 'Attractiveness (Visual Ranking S1–S24)', mode: 'rank_24', badge: '👤 Rank 24', subtitle: 'Full 1–24 pointed ladder (24 pts down to 1 pt).' },
       { id: 'cat_2',  num: 2,  act: 'Pre-Show', actTitle: 'Pre-Show: Red Carpet & Personal Rankings', title: 'Most GF Material', mode: 'weighted', helper: 'members', badge: '👤 Member', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' },
       { id: 'cat_3',  num: 3,  act: 'Pre-Show', actTitle: 'Pre-Show: Red Carpet & Personal Rankings', title: 'General Fondness (Bias Board S1–S24)', mode: 'rank_24', badge: '👤 Rank 24', subtitle: 'Full 1–24 pointed ladder — copy order from #1 Attractiveness anytime!' },
 
-      { id: 'cat_4',  num: 4,  act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best Objekt of the Year', mode: 'weighted', helper: 'objekt', badge: '🎴 Objekt', subtitle: 'Member + Edition quick builder.' },
-      { id: 'cat_5',  num: 5,  act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best Reels / TikTok', mode: 'weighted', helper: 'content', badge: '🎥 Content', subtitle: 'Clip title + tags + collapsed optional member tagger.' },
-      { id: 'cat_6',  num: 6,  act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best Trend of the Year', mode: 'weighted', helper: 'trend', badge: '🔥 Trend', subtitle: 'Dedicated Trend Quick-Builder with 1-tap tags + optional member tagger.' },
-      { id: 'cat_7',  num: 7,  act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best SIGNAL (Daily Vlog)', mode: 'weighted', helper: 'content', badge: '🎥 SIGNAL', subtitle: 'Title / ep # + collapsed optional member tagger.' },
-      { id: 'cat_8',  num: 8,  act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best SIGNAL Live (YouTube)', mode: 'weighted', helper: 'live', badge: '📺 Live', subtitle: 'Stream title + format tags + collapsed optional member tagger.' },
-      { id: 'cat_9',  num: 9,  act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best COSMO Live', mode: 'weighted', helper: 'live', badge: '📱 COSMO', subtitle: 'Stream title + format chips + collapsed optional host member tagger.' },
-      { id: 'cat_10', num: 10, act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best Variety Series', mode: 'consensus', badge: '⭐ 1–10', subtitle: 'Shared Draft Nomination + quick-tap 1–10 consensus rating.' },
-      { id: 'cat_11', num: 11, act: 'Act I', actTitle: 'Act I: COSMO & Daily Content Era', title: 'Best One-Off Content / Behind-the-Scenes', mode: 'weighted', helper: 'content', badge: '🎬 BTS', subtitle: 'Video / BTS title + collapsed optional member tagger.' },
+      // Act I
+      { id: 'cat_4',  num: 4,  act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Objekt of the Year', mode: 'weighted', helper: 'objekt', badge: '🎴 Objekt', subtitle: 'Member + Edition chip quick builder.' },
+      { id: 'cat_5',  num: 5,  act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Reels / TikTok', mode: 'weighted', helper: 'content', badge: '🎥 Reels', subtitle: 'Title + optional collapsed member tagger.' },
+      { id: 'cat_6',  num: 6,  act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best SIGNAL (Daily Vlog)', mode: 'weighted', helper: 'content', badge: '🎥 SIGNAL', subtitle: 'Title / episode # + optional collapsed member tagger.' },
+      { id: 'cat_7',  num: 7,  act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best SIGNAL Live (YouTube)', mode: 'weighted', helper: 'content', badge: '📺 Live', subtitle: 'Stream title + optional collapsed member tagger.' },
+      { id: 'cat_8',  num: 8,  act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best COSMO Live', mode: 'weighted', helper: 'cosmo_live', badge: '📱 COSMO', subtitle: 'Stream title + format chips + optional collapsed host member tagger.' },
+      { id: 'cat_9',  num: 9,  act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best Variety Series', mode: 'weighted', helper: 'variety', badge: '🎬 Variety', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost) — 1-tap presets + highlight notes!' },
+      { id: 'cat_10', num: 10, act: 'Act I', actTitle: 'Act I: The COSMO & Daily Content Era', title: 'Best One-Off Content / Behind-the-Scenes', mode: 'weighted', helper: 'content', badge: '🎞️ BTS', subtitle: 'Title + optional collapsed member tagger.' },
 
-      { id: 'cat_12', num: 12, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Duo', mode: 'weighted', helper: 'duo', badge: '👥 Duo', subtitle: '2-member quick builder (fans out 2 Objekts on win!).' },
-      { id: 'cat_13', num: 13, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Trio', mode: 'weighted', helper: 'trio', badge: '👥 Trio', subtitle: '3-member quick builder (fans out 3 Objekts on win!).' },
-      { id: 'cat_14', num: 14, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Squad', mode: 'weighted', helper: 'squad', badge: '👥 Squad', subtitle: '4+ member / HAUS / unit builder.' },
-      { id: 'cat_15', num: 15, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Most Chaotic / Comedy Combo', mode: 'weighted', helper: 'squad', badge: '😂 Combo', subtitle: 'Moment / combo label + optional member tagger.' },
+      // Act II
+      { id: 'cat_11', num: 11, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Duo', mode: 'weighted', helper: 'duo', badge: '👥 Duo', subtitle: '2-member quick builder (fans out 2 Objekts on win!).' },
+      { id: 'cat_12', num: 12, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Trio', mode: 'weighted', helper: 'trio', badge: '👥 Trio', subtitle: '3-member quick builder (fans out 3 Objekts on win!).' },
+      { id: 'cat_13', num: 13, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Best Squad', mode: 'weighted', helper: 'members', badge: '👥 Squad', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' },
+      { id: 'cat_14', num: 14, act: 'Act II', actTitle: 'Act II: Chemistry & Dynamics', title: 'Most Chaotic / Comedy Combo', mode: 'weighted', helper: 'members', badge: '😂 Combo', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' },
 
-      { id: 'cat_16', num: 16, act: 'Act III', actTitle: 'Act III: Discography & Chronological Music Timeline', title: 'msnz Dimension Ranking', mode: 'rank_ordered', preset: 'msnz_units', badge: '🎵 Units', subtitle: 'moon, sun, neptune, zenith (4 → 1 pts).' },
-      { id: 'cat_17', num: 17, act: 'Act III', actTitle: 'Act III: Discography & Chronological Music Timeline', title: 'msnz [Beyond Beauty] Song Ranking', mode: 'rank_ordered', preset: 'msnz_songs', badge: '🎵 msnz', subtitle: 'Ordered Pointed Ranking.' },
-      { id: 'cat_18', num: 18, act: 'Act III', actTitle: 'Act III: Discography & Chronological Music Timeline', title: '2026 Comebacks & Singles Ranking', mode: 'rank_ordered', preset: 'songs_2026', badge: '🎵 2026', subtitle: 'PRESET_2026_SONGS + add custom track.' },
-      { id: 'cat_19', num: 19, act: 'Act III', actTitle: 'Act III: Discography & Chronological Music Timeline', title: 'All-Time Discography Ranking', mode: 'rank_ordered', preset: 'songs_alltime', badge: '🎵 All-Time', subtitle: 'PRESET_ALLTIME_SONGS + add custom track.' },
-      { id: 'cat_20', num: 20, act: 'Act III', actTitle: 'Act III: Discography & Chronological Music Timeline', title: 'Song of the Year (SOTY)', mode: 'weighted_soty', badge: '🏆 SOTY', subtitle: 'Top 3 Weighted Song Ballot + Live Bracket Showdown on Main Screen!' },
+      // Act III
+      { id: 'cat_15', num: 15, act: 'Act III', actTitle: 'Act III: The Discography & Musical Timeline', title: 'msnz Dimension Ranking', mode: 'rank_ordered_4', badge: '🎵 Units', subtitle: 'Rank moon, sun, neptune, zenith (#1 = 4 pts down to #4 = 1 pt).' },
+      { id: 'cat_16', num: 16, act: 'Act III', actTitle: 'Act III: The Discography & Musical Timeline', title: 'msnz [Beyond Beauty] Song Ranking', mode: 'rank_ordered_15', defaultTab: 'msnz', badge: '🎵 Top 15', subtitle: 'Top 15 cap (#1 = 15 pts down to #15 = 1 pt) — Beyond Beauty + 2026 & All-Time tabs!' },
+      { id: 'cat_17', num: 17, act: 'Act III', actTitle: 'Act III: The Discography & Musical Timeline', title: '2026 Releases & Singles Ranking', mode: 'rank_ordered_15', defaultTab: '2026', badge: '🎵 Top 15', subtitle: 'Pick your Top 15 out of all 17 2026 songs (#1 = 15 pts down to #15 = 1 pt).' },
+      { id: 'cat_18', num: 18, act: 'Act III', actTitle: 'Act III: The Discography & Musical Timeline', title: 'All-Time Discography Ranking', mode: 'rank_ordered_15', defaultTab: 'alltime', badge: '🎵 Top 15', subtitle: 'Top 15 cap (#1 = 15 pts down to #15 = 1 pt) — All-Time, 2026 & Beyond Beauty tabs!' },
+      { id: 'cat_19', num: 19, act: 'Act III', actTitle: 'Act III: The Discography & Musical Timeline', title: 'Song of the Year (SOTY)', mode: 'weighted_soty', badge: '🏆 SOTY', subtitle: 'Top 3 Weighted Song Ballot + Live Bracket Showdown on Main Screen!' },
 
-      { id: 'cat_21', num: 21, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Cover', mode: 'weighted', helper: 'content', badge: '🎤 Cover', subtitle: 'Cover title + Vocal / Dance / Seed Stage chip + optional member tagger.' },
-      { id: 'cat_22', num: 22, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Live Performance', mode: 'weighted', helper: 'content', badge: '✨ Stage', subtitle: 'Stage / Tour / Music show + optional member tagger.' },
-
-      { id: 'cat_23', num: 23, act: 'Act V', actTitle: 'Act V: The Daesangs (Grand Prizes)', title: 'Underrated Member of the Year', mode: 'weighted', helper: 'members', badge: '👤 Member', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' },
-      { id: 'cat_24', num: 24, act: 'Act V', actTitle: 'Act V: The Daesangs (Grand Prizes)', title: 'Most Improved Member', mode: 'weighted', helper: 'members', badge: '👤 Member', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' },
-      { id: 'cat_25', num: 25, act: 'Act V', actTitle: 'Act V: The Daesangs (Grand Prizes)', title: 'Best Performing Member (Artist of the Year)', mode: 'weighted', helper: 'members', badge: '👤 Member', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' }
+      // Act IV
+      { id: 'cat_20', num: 20, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Cover (Vocal / Dance / Seed Stage)', mode: 'weighted', helper: 'content', badge: '🎤 Cover', subtitle: 'Title + optional collapsed member tagger.' },
+      { id: 'cat_21', num: 21, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Live Performance / Stage', mode: 'weighted', helper: 'content', badge: '✨ Stage', subtitle: 'Title + optional collapsed member tagger.' },
+      { id: 'cat_22', num: 22, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Fancam / Ending Fairy', mode: 'weighted', helper: 'content', badge: '📹 Fancam', subtitle: 'Title + optional collapsed member tagger.' },
+      { id: 'cat_23', num: 23, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Best Choreography / Killing Part', mode: 'weighted', helper: 'content', badge: '💃 Choreo', subtitle: 'Title + optional collapsed member tagger.' },
+      { id: 'cat_24', num: 24, act: 'Act IV', actTitle: 'Act IV: Stage & Performance Excellence', title: 'Member of the Year (Daesang)', mode: 'weighted', helper: 'members', badge: '👑 Daesang', subtitle: 'Top 3 Podium (5 / 3 / 1 pts • ⚡2x Como Boost).' }
     ];
     const CAT_BY_ID = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
-    function getPresetLabels(preset) {
-      if (preset === 'members') return MEMBERS.map(m => m.label);
-      if (preset === 'msnz_units') return [...MSNZ_UNITS];
-      if (preset === 'msnz_songs') return [...MSNZ_SONGS];
-      if (preset === 'songs_2026') return [...PRESET_2026_SONGS];
-      if (preset === 'songs_alltime') return [...PRESET_ALLTIME_SONGS];
-      return [];
-    }
-
     /***************************************************************************
-     * 2. HELPERS & AUTOFILL SUPPRESSION
+     * 2. HELPERS & ZERO-AUTOFILL UTILITIES
      ***************************************************************************/
     function escapeHtml(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -524,27 +572,29 @@
       if (!val) return null;
       if (typeof val === 'string') { const t = val.trim(); return t ? { label: t } : null; }
       if (typeof val === 'object' && val.label && String(val.label).trim()) {
-        return { label: String(val.label).trim(), meta: val.meta || '', members: Array.isArray(val.members) ? val.members : undefined };
+        return {
+          label: String(val.label).trim(),
+          meta: val.meta || '',
+          note: val.note ? String(val.note).trim() : '',
+          members: Array.isArray(val.members) ? val.members : undefined
+        };
       }
       return null;
     }
 
     /***************************************************************************
-     * 3. MULTI-OBJEKT DECK ENGINE (INDEXEDDB v2 + COMPRESSION + PERSISTENCE + SHUFFLE)
+     * 3. MULTI-OBJEKT DECKS (INDEXEDDB v2 + COMPRESSION + MANIFEST + SHUFFLE)
      ***************************************************************************/
     const IDB_NAME = 'triples_awards_objekts_v2';
     const IDB_STORE = 'decks';
     const SHUFFLE_PREF_KEY = 'triples_objekt_shuffle_on_v2';
 
-    // Memory mirror: memberKey ('s1'..'s24') -> [{ id, dataUrl, label, addedAt, source }]
     let objektDecks = {};
     let manifestDecks = {};
     let shuffleOnReveal = true;
     try { shuffleOnReveal = localStorage.getItem(SHUFFLE_PREF_KEY) !== '0'; } catch (e) {}
 
-    // Non-repeating shuffle bag history per member: sNum -> Set/Array of shown IDs
     let shuffleHistory = {};
-    // Current displayed objekt object per reveal context key (`${catId}_s${sNum}`)
     let currentRevealPick = {};
     let storagePersisted = false;
 
@@ -595,32 +645,25 @@
     }
 
     async function clearAllDecksIDB() {
-      objektDecks = {};
-      shuffleHistory = {};
-      currentRevealPick = {};
+      objektDecks = {}; shuffleHistory = {}; currentRevealPick = {};
       const db = await openObjektDB();
       if (!db) return;
       try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).clear(); } catch (e) {}
     }
 
     async function checkStoragePersistence() {
-      try {
-        if (navigator.storage?.persisted) storagePersisted = await navigator.storage.persisted();
-      } catch (e) {}
+      try { if (navigator.storage?.persisted) storagePersisted = await navigator.storage.persisted(); } catch (e) {}
     }
     async function requestStoragePersistence() {
       try {
         if (navigator.storage?.persist) {
           storagePersisted = await navigator.storage.persist();
-          showToast(storagePersisted ? '🔒 Storage is now Persistent!' : 'Storage remains Best-Effort (add to Home Screen on iOS).');
+          showToast(storagePersisted ? '🔒 Storage is now Persistent!' : 'Storage remains Best-Effort.');
           renderObjektModalContent();
-        } else {
-          showToast('Storage Persistence API not supported in this browser.');
-        }
+        } else showToast('Storage Persistence API not supported here.');
       } catch (e) { showToast('Could not request persistence.'); }
     }
 
-    // Silent GitHub Pages static manifest loader (never spams errors if missing)
     async function loadStaticManifest() {
       try {
         const res = await fetch('objekts/manifest.json', { cache: 'no-cache' });
@@ -633,26 +676,22 @@
                 id: `manifest_${k}_${i}_${fname}`,
                 dataUrl: `objekts/${fname}`,
                 label: fname,
-                addedAt: 0,
                 source: 'manifest'
               }));
             }
           });
         }
-      } catch (e) { /* silent fallback */ }
+      } catch (e) { /* silent */ }
     }
 
     function getCombinedDeck(sNum) {
       const k = `s${sNum}`;
-      const uploaded = objektDecks[k] || [];
-      const fromRepo = manifestDecks[k] || [];
-      return [...uploaded, ...fromRepo];
+      return [...(manifestDecks[k] || []), ...(objektDecks[k] || [])];
     }
     function getTotalStoredObjekts() {
       return MEMBERS.reduce((sum, m) => sum + getCombinedDeck(m.s).length, 0);
     }
 
-    // Offscreen canvas compression (~660x1020 max, JPEG quality 0.82)
     function compressImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -662,18 +701,12 @@
           img.onerror = () => reject(new Error('Decode failed'));
           img.onload = () => {
             const maxW = 660, maxH = 1020;
-            let w = img.width, h = img.height;
-            const scale = Math.min(1, maxW / w, maxH / h);
-            w = Math.max(1, Math.round(w * scale));
-            h = Math.max(1, Math.round(h * scale));
+            const scale = Math.min(1, maxW / img.width, maxH / img.height);
             const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            let out = '';
-            try { out = canvas.toDataURL('image/webp', 0.82); } catch (e) {}
-            if (!out || !out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.82);
-            resolve(out);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
           };
           img.src = reader.result;
         };
@@ -681,20 +714,16 @@
       });
     }
 
-    // Non-repeating shuffle bag picker
     function pickObjektForMember(sNum, contextKey = 'default', forceNew = false) {
       const deck = getCombinedDeck(sNum);
       if (!deck.length) return { id: 'fallback', dataUrl: `objekts/s${sNum}.jpg`, label: 'Auto fallback', source: 'fallback' };
       if (!shuffleOnReveal && !forceNew) return deck[0];
-
       const cacheKey = `${contextKey}_s${sNum}`;
       if (!forceNew && currentRevealPick[cacheKey]) {
-        const stillExists = deck.find(x => x.id === currentRevealPick[cacheKey].id);
-        if (stillExists) return stillExists;
+        const found = deck.find(x => x.id === currentRevealPick[cacheKey].id);
+        if (found) return found;
       }
-
       if (deck.length === 1) { currentRevealPick[cacheKey] = deck[0]; return deck[0]; }
-
       if (!shuffleHistory[sNum]) shuffleHistory[sNum] = [];
       let pool = deck.filter(item => !shuffleHistory[sNum].includes(item.id));
       if (!pool.length) {
@@ -705,7 +734,6 @@
       }
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       shuffleHistory[sNum].push(chosen.id);
-      if (shuffleHistory[sNum].length > deck.length) shuffleHistory[sNum] = shuffleHistory[sNum].slice(-deck.length);
       currentRevealPick[cacheKey] = chosen;
       return chosen;
     }
@@ -726,11 +754,7 @@
             const fb = img.nextElementSibling;
             if (fb && fb.classList.contains('img-fb')) fb.style.display = 'none';
           }
-          const lbl = document.getElementById(`${flipperId}_deck_lbl`);
-          if (lbl) lbl.textContent = picked.label ? picked.label.slice(0, 18) : `Deck: ${getCombinedDeck(sNum).length}`;
         }, 260);
-      } else {
-        renderHostScreen();
       }
     }
 
@@ -755,11 +779,11 @@
     }
 
     function contrastOn(hex) {
-      const c = (hex || '#00f0c8').replace('#', '');
+      const c = (hex || '#00f5d4').replace('#', '');
       const r = parseInt(c.slice(0, 2), 16) || 0;
-      const g = parseInt(c.slice(2, 4), 16) || 240;
-      const b = parseInt(c.slice(4, 6), 16) || 200;
-      return ((r * 299 + g * 587 + b * 114) / 1000) >= 152 ? '#07070c' : '#ffffff';
+      const g = parseInt(c.slice(2, 4), 16) || 245;
+      const b = parseInt(c.slice(4, 6), 16) || 212;
+      return ((r * 299 + g * 587 + b * 114) / 1000) >= 152 ? '#07070f' : '#ffffff';
     }
 
     function detectWinningMembers(text, explicitMembers = null) {
@@ -807,10 +831,8 @@
       const fg = contrastOn(member.color);
       const deck = getCombinedDeck(member.s);
       const picked = pickObjektForMember(member.s, contextKey, false);
-      const isUploaded = picked.source !== 'fallback';
       const szCls = size === 'sm' ? 'objekt-sm' : size === 'md' ? 'objekt-md' : 'objekt-lg';
-      const serialNum = 101 + ((member.s * 13 + deck.length * 7) % 298);
-      const serial = `#${serialNum}Z`;
+      const serial = `#${101 + ((member.s * 13 + deck.length * 7) % 298)}Z`;
       const icon = member.msnz === 'moon' ? '☾' : member.msnz === 'sun' ? '☀' : member.msnz === 'neptune' ? '♆' : '✦';
 
       return `
@@ -819,8 +841,8 @@
                onpointermove="onObjektMove(event,this)" onpointerleave="onObjektLeave(this)" onclick="flipObjekt('${domId}')">
             <div class="objekt-tilt"><div id="${domId}" class="objekt-flipper">
               <div class="objekt-face flex" style="background:${member.color}; color:${fg}; padding:7px;">
-                <div style="position:relative; flex:1; height:100%; border-radius:11px; overflow:hidden; background:#07070c; display:flex; flex-direction:column; justify-content:space-between;">
-                  <img class="objekt-photo-img" src="${picked.dataUrl}" data-fb="${isUploaded ? '3' : '0'}" onerror="onMemberImgError(this, ${member.s})" alt="${escapeHtml(member.name)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
+                <div style="position:relative; flex:1; height:100%; border-radius:11px; overflow:hidden; background:#07070f; display:flex; flex-direction:column; justify-content:space-between;">
+                  <img class="objekt-photo-img" src="${picked.dataUrl}" data-fb="${picked.source === 'fallback' ? '0' : '3'}" onerror="onMemberImgError(this, ${member.s})" alt="${escapeHtml(member.name)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
                   <div class="img-fb" style="display:none; position:absolute; inset:0; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 30%, ${member.color}66 0%, #0d1124 75%);">
                     <div style="font-size:${size === 'sm' ? '26px' : '42px'};">${member.emoji}</div>
                     <div style="font-size:${size === 'sm' ? '16px' : '24px'}; font-weight:900; color:#fff;">${member.id}</div>
@@ -841,15 +863,13 @@
                   <span class="objekt-spine" style="font-size:8px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase;">${escapeHtml(member.name)} • ${member.id}</span>
                   <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
                     <span class="objekt-spine font-mono" style="font-size:7px; font-weight:700; opacity:0.85;">${serial}</span>
-                    <div style="width:11px; height:11px; border:1px solid currentColor; padding:1px; display:grid; grid-template-columns:1fr 1fr; gap:1px;">
-                      <span style="background:currentColor;"></span><span></span><span></span><span style="background:currentColor;"></span>
-                    </div>
+                    <svg width="11" height="11" viewBox="0 0 10 10" fill="currentColor" style="opacity:0.9;"><rect x="0" y="0" width="4" height="4"/><rect x="6" y="0" width="4" height="4"/><rect x="0" y="6" width="4" height="4"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/></svg>
                   </div>
                 </div>
                 <div class="objekt-foil"></div>
               </div>
-              <div class="objekt-face objekt-back" style="background:#07070c; border:2px solid ${member.color}; padding:8px;">
-                <div style="height:100%; border-radius:10px; padding:11px; background:linear-gradient(to bottom, #131930, #07070c); display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
+              <div class="objekt-face objekt-back" style="background:#07070f; border:2px solid ${member.color}; padding:8px;">
+                <div style="height:100%; border-radius:10px; padding:11px; background:linear-gradient(to bottom, #131930, #07070f); display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
                   <div style="border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:6px;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                       <span style="padding:2px 6px; border-radius:6px; background:${member.color}; color:${fg}; font-size:10px; font-weight:900;">${member.id}</span>
@@ -861,12 +881,12 @@
                     <div style="font-size:9px; font-weight:800; color:var(--gold); text-transform:uppercase;">Award Won</div>
                     <div style="font-size:12px; font-weight:800; color:#fff; margin-top:2px;">${escapeHtml(awardTitle)}</div>
                     <div style="font-size:10px; font-weight:700; color:var(--cyan); margin-top:2px;" class="truncate">${escapeHtml(winnerText)}</div>
-                    ${scoreText ? `<div style="display:inline-block; margin-top:6px; padding:2px 8px; border-radius:8px; background:rgba(0,240,200,0.14); border:1px solid rgba(0,240,200,0.4); color:var(--cyan); font-size:11px; font-weight:800;">${escapeHtml(scoreText)}</div>` : ''}
+                    ${scoreText ? `<div style="display:inline-block; margin-top:6px; padding:2px 8px; border-radius:8px; background:rgba(0,245,212,0.14); border:1px solid rgba(0,245,212,0.4); color:var(--cyan); font-size:11px; font-weight:800;">${escapeHtml(scoreText)}</div>` : ''}
                   </div>
                   <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:6px;">
                     <div style="font-size:8px; font-weight:800; color:#9ca3af; text-transform:uppercase; margin-bottom:4px;">Judges</div>
                     <div style="display:flex; flex-wrap:wrap; gap:3px; max-height:76px; overflow-y:auto;">
-                      ${breakdown.length ? breakdown.map(b => `<span style="padding:2px 5px; border-radius:5px; background:rgba(255,255,255,0.08); font-size:9px; color:#e5e7eb;">${escapeHtml(b)}</span>`).join('') : '<span style="font-size:9px; color:#6b7280;">Winner</span>'}
+                      ${breakdown.map(b => `<span style="padding:2px 5px; border-radius:5px; background:rgba(255,255,255,0.08); font-size:9px; color:#e5e7eb;">${escapeHtml(b)}</span>`).join('')}
                     </div>
                   </div>
                 </div>
@@ -877,7 +897,7 @@
           ${size !== 'sm' ? `
             <div class="flex flex-wrap items-center justify-center gap-1">
               <button class="btn btn-xs btn-cyan-soft" onclick="flipObjekt('${domId}')">🔄 Flip</button>
-              ${deck.length >= 2 ? `<button class="btn btn-xs btn-mag-soft" onclick="shuffleWinnerObjekt(${member.s},'${escAttr(contextKey)}','${domId}')">🔀 Shuffle Objekt</button><span id="${domId}_deck_lbl" class="pill pill-gold">Deck: ${deck.length}</span>` : (deck.length === 1 ? `<span class="pill">Deck: 1</span>` : '')}
+              ${deck.length >= 2 ? `<button class="btn btn-xs btn-mag-soft" onclick="shuffleWinnerObjekt(${member.s},'${escAttr(contextKey)}','${domId}')">🔀 Shuffle Objekt</button><span class="pill pill-gold">Deck: ${deck.length}</span>` : (deck.length === 1 ? `<span class="pill">Deck: 1</span>` : '')}
             </div>
           ` : ''}
         </div>
@@ -889,11 +909,11 @@
       const szCls = size === 'sm' ? 'objekt-sm' : 'objekt-lg';
       return `
         <div class="flex-col items-center gap-2 animate-pop" style="align-items:center;">
-          <div class="objekt-scene ${szCls}" style="--obj-glow:rgba(251,191,36,0.45); cursor:pointer;"
+          <div class="objekt-scene ${szCls}" style="--obj-glow:rgba(255,209,102,0.45); cursor:pointer;"
                onpointermove="onObjektMove(event,this)" onpointerleave="onObjektLeave(this)" onclick="flipObjekt('${domId}')">
             <div class="objekt-tilt"><div id="${domId}" class="objekt-flipper">
-              <div class="objekt-face flex" style="background:linear-gradient(135deg, var(--gold), var(--cyan), var(--magenta)); color:#07070c; padding:7px;">
-                <div style="position:relative; flex:1; height:100%; border-radius:11px; background:#07070c; padding:12px; display:flex; flex-direction:column; justify-content:space-between; text-align:center;">
+              <div class="objekt-face flex" style="background:linear-gradient(135deg, var(--gold), var(--cyan), var(--magenta)); color:#07070f; padding:7px;">
+                <div style="position:relative; flex:1; height:100%; border-radius:11px; background:#07070f; padding:12px; display:flex; flex-direction:column; justify-content:space-between; text-align:center;">
                   <div class="flex justify-between font-mono" style="font-size:8px;"><span style="color:var(--gold); font-weight:800;">GOLD</span><span style="color:var(--cyan);">#2026Z</span></div>
                   <div style="margin:auto 0;">
                     <div style="font-size:${size === 'sm' ? '26px' : '40px'};">🏆</div>
@@ -908,15 +928,15 @@
                 </div>
                 <div class="objekt-foil"></div>
               </div>
-              <div class="objekt-face objekt-back" style="background:#07070c; border:2px solid var(--gold); padding:8px;">
-                <div style="height:100%; border-radius:10px; padding:11px; background:#0f1220; display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
+              <div class="objekt-face objekt-back" style="background:#07070f; border:2px solid var(--gold); padding:8px;">
+                <div style="height:100%; border-radius:10px; padding:11px; background:#101120; display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
                   <div>
                     <div style="font-size:9px; font-weight:800; color:var(--gold); text-transform:uppercase;">Official Result</div>
                     <div style="font-size:14px; font-weight:800; color:#fff; margin-top:4px;">${escapeHtml(winnerTitle)}</div>
                     <div style="font-size:10px; color:var(--cyan); margin-top:2px;">${escapeHtml(awardTitle)}</div>
                   </div>
                   <div style="display:flex; flex-wrap:wrap; gap:3px; max-height:110px; overflow-y:auto;">
-                    ${breakdown.map(b => `<span style="padding:2px 6px; border-radius:5px; background:#07070c; font-size:9px; color:#e5e7eb;">${escapeHtml(b)}</span>`).join('')}
+                    ${breakdown.map(b => `<span style="padding:2px 6px; border-radius:5px; background:#07070f; font-size:9px; color:#e5e7eb;">${escapeHtml(b)}</span>`).join('')}
                   </div>
                 </div>
                 <div class="objekt-foil"></div>
@@ -943,7 +963,7 @@
     }
 
     /***************************************************************************
-     * 4. HARDENED 3-LAYER SYNC ENGINE & SHARED GROUP NOMINEE POOL
+     * 4. HARDENED 3-LAYER LIVE SYNC ENGINE
      ***************************************************************************/
     const PEER_CONFIG = {
       debug: 0,
@@ -978,10 +998,11 @@
       revealCatId: 'cat_1', revealStep: 0,
       activeCatId: 'cat_1', activeAct: 'Pre-Show', activeSlotIdx: 0,
       memberSearch: '', memberFilter: 'all',
-      builderText: '', builderMeta: '', builderEdition: OBJEKT_EDITIONS[3], builderTags: [], builderMembers: [],
-      showOptionalMembers: false, sotyFilterTab: '2026', sotySearch: '',
-      scoreHalfStep: false, dirtyFlag: false,
-      signalingState: 'idle', peer: null, hostConns: {}, judgeConn: null,
+      builderText: '', builderNote: '', builderMeta: '', builderEdition: OBJEKT_EDITIONS[3],
+      builderTags: [], builderMembers: [], showOptionalMembers: false,
+      songTab: '2026', songGroupFilter: 'All', songSearch: '',
+      dirtyFlag: false, signalingState: 'idle',
+      peer: null, hostConns: {}, judgeConn: null,
       judgeRttMs: null, judgeIceDiscSince: 0, bc: null,
       hbTimer: null, iceTimer: null, reconTimer: null, reconAttempts: 0, hostIdRetries: 0,
       pendingOutbox: {}, outboxSeq: 0, debounceTimers: {}, wakeLock: null
@@ -1018,10 +1039,9 @@
         roomCode: clean, judgeCount: count,
         seatMapRev: 1, sharedRev: 1, nomineePoolRev: 1,
         judges: Array.from({ length: count }, (_, i) => makeEmptyJudge(i)),
-        sharedDrafts: { cat_10: [...VARIETY_PRESETS] },
-        customSongs: { cat_18: [], cat_19: [], cat_20: [] },
+        customSongs: { cat_16: [], cat_17: [], cat_18: [], cat_19: [] },
         nomineePools: {},
-        bracket: buildBracket(4, PRESET_2026_SONGS.slice(0, 4)),
+        bracket: buildBracket(4, PRESET_2026_TITLES.slice(0, 4)),
         activity: [{ id: 'init_' + clean, ts: nowStr(), seatIndex: -1, text: `Room ${clean} opened (${count} blank seats).` }],
         updatedAt: Date.now()
       };
@@ -1056,7 +1076,6 @@
       });
       return changed;
     }
-
     function addToGroupNomineePool(catId, item, broadcast = true) {
       if (!room || !item?.label) return null;
       if (!room.nomineePools) room.nomineePools = {};
@@ -1068,7 +1087,7 @@
         if (!existing.meta && item.meta) existing.meta = item.meta;
         return existing;
       }
-      const entry = { id: 'nom_' + randHex(6), label: item.label.trim(), meta: item.meta || '', members: Array.isArray(item.members) ? [...item.members] : [] };
+      const entry = { id: 'nom_' + randHex(6), label: item.label.trim(), meta: item.meta || '', note: item.note || '', members: Array.isArray(item.members) ? [...item.members] : [] };
       room.nomineePools[catId].push(entry);
       room.nomineePoolRev = (room.nomineePoolRev || 0) + 1;
       if (broadcast) queueAndSend(`pool:${catId}`, { type: 'NOMINEE_POOL_UPDATE', seatIndex: ui.seatIndex, catId, items: room.nomineePools[catId], nomineePoolRev: room.nomineePoolRev });
@@ -1110,13 +1129,6 @@
     function mergeSharedState(incoming) {
       if (!room || !incoming) return false;
       let changed = false;
-      if (incoming.sharedDrafts) {
-        Object.keys(incoming.sharedDrafts).forEach(cid => {
-          const cur = room.sharedDrafts[cid] || [];
-          const merged = [...new Set([...cur, ...(incoming.sharedDrafts[cid] || [])])];
-          if (merged.length !== cur.length) { room.sharedDrafts[cid] = merged; changed = true; }
-        });
-      }
       if (incoming.customSongs) {
         Object.keys(incoming.customSongs).forEach(cid => {
           const cur = room.customSongs[cid] || [];
@@ -1434,7 +1446,7 @@
     }
 
     /***************************************************************************
-     * 5. SCORING & STANDINGS
+     * 5. SCORING & STANDINGS (TOP 15 = 16 - rank)
      ***************************************************************************/
     function getCatEntry(seatIdx, catId) { return room?.judges?.[seatIdx]?.ballots?.[catId] || {}; }
     function getPodium(seatIdx, catId) {
@@ -1445,19 +1457,15 @@
     function getCatStatus(seatIdx, cat) {
       const e = getCatEntry(seatIdx, cat.id);
       if (cat.mode === 'rank_24') { const n = (e.ranked || []).length; return n >= 24 ? 'done' : n > 0 ? 'partial' : 'empty'; }
-      if (cat.mode === 'rank_ordered') {
-        const poolLen = getPresetLabels(cat.preset).length + (room?.customSongs?.[cat.id] || []).length;
+      if (cat.mode === 'rank_ordered_4') { const n = (e.ranked || []).length; return n >= 4 ? 'done' : n > 0 ? 'partial' : 'empty'; }
+      if (cat.mode === 'rank_ordered_15') {
         const n = (e.ranked || []).length;
-        return n >= Math.min(poolLen, cat.preset === 'msnz_units' ? 4 : poolLen) && n > 0 ? 'done' : n > 0 ? 'partial' : 'empty';
+        const cap = cat.id === 'cat_16' ? 6 : 15;
+        return n >= cap ? 'done' : n > 0 ? 'partial' : 'empty';
       }
       if (cat.mode === 'weighted' || cat.mode === 'weighted_soty') {
         const cnt = getPodium(seatIdx, cat.id).filter(Boolean).length;
         return cnt === 3 ? 'done' : cnt > 0 ? 'partial' : 'empty';
-      }
-      if (cat.mode === 'consensus') {
-        const slateLen = (room?.sharedDrafts?.[cat.id] || []).length;
-        const cnt = Object.keys(e.scores || {}).length;
-        return cnt > 0 && cnt >= Math.ceil(slateLen / 2) ? 'done' : cnt > 0 ? 'partial' : 'empty';
       }
       return 'empty';
     }
@@ -1466,42 +1474,32 @@
     function computeStandings(cat) {
       const judges = room.judges.slice(0, room.judgeCount);
       const map = {};
-      const add = (item, pts, pillText, isBoost = false) => {
+      const add = (item, pts, pillText, isBoost = false, judgeName = '') => {
         const obj = normSlotItem(item); if (!obj) return;
         const k = normKey(obj.label);
-        if (!map[k]) map[k] = { name: obj.label, members: obj.members ? [...obj.members] : [], score: 0, suffix: 'PTS', breakdown: [], pills: [] };
+        if (!map[k]) map[k] = { name: obj.label, members: obj.members ? [...obj.members] : [], notes: [], score: 0, suffix: 'PTS', breakdown: [], pills: [] };
         if (obj.members?.length && (!map[k].members || !map[k].members.length)) map[k].members = [...obj.members];
+        if (obj.note) map[k].notes.push(`${judgeName || 'Judge'}: "${obj.note}"`);
         map[k].score += pts; map[k].breakdown.push(pillText); map[k].pills.push({ text: pillText, isBoost });
       };
       if (cat.mode === 'rank_24') {
-        judges.forEach(j => { const dn = seatDisplayName(j); (getCatEntry(j.seatIndex, cat.id).ranked || []).forEach((lbl, idx) => { if (idx < 24) add(lbl, 24 - idx, `${dn}: ${24 - idx}p (#${idx + 1})`); }); });
-      } else if (cat.mode === 'rank_ordered') {
-        judges.forEach(j => {
-          const dn = seatDisplayName(j), ranked = getCatEntry(j.seatIndex, cat.id).ranked || [];
-          const poolSize = Math.max(ranked.length, getPresetLabels(cat.preset).length + (room.customSongs?.[cat.id] || []).length);
-          ranked.forEach((lbl, idx) => { const pts = Math.max(1, poolSize - idx); add(lbl, pts, `${dn}: ${pts}p (#${idx + 1})`); });
-        });
+        judges.forEach(j => { const dn = seatDisplayName(j); (getCatEntry(j.seatIndex, cat.id).ranked || []).forEach((lbl, idx) => { if (idx < 24) add(lbl, 24 - idx, `${dn}: ${24 - idx}p (#${idx + 1})`, false, dn); }); });
+      } else if (cat.mode === 'rank_ordered_4') {
+        judges.forEach(j => { const dn = seatDisplayName(j); (getCatEntry(j.seatIndex, cat.id).ranked || []).forEach((lbl, idx) => { if (idx < 4) add(lbl, 4 - idx, `${dn}: ${4 - idx}p (#${idx + 1})`, false, dn); }); });
+      } else if (cat.mode === 'rank_ordered_15') {
+        judges.forEach(j => { const dn = seatDisplayName(j); (getCatEntry(j.seatIndex, cat.id).ranked || []).slice(0, 15).forEach((lbl, idx) => { const pts = 16 - (idx + 1); add(lbl, pts, `${dn}: ${pts}p (#${idx + 1})`, false, dn); }); });
       } else if (cat.mode === 'weighted' || cat.mode === 'weighted_soty') {
         judges.forEach(j => {
           const dn = seatDisplayName(j), e = getCatEntry(j.seatIndex, cat.id), p = getPodium(j.seatIndex, cat.id);
           const boost = Boolean(e.boost), ptsArr = boost ? [10, 6, 2] : [5, 3, 1];
-          p.forEach((slot, si) => { if (slot) add(slot, ptsArr[si], `${dn}: ${ptsArr[si]}p${boost ? ' ⚡2x' : ''}`, boost); });
-        });
-      } else if (cat.mode === 'consensus') {
-        (room.sharedDrafts?.[cat.id] || []).forEach(nom => {
-          let sum = 0, cnt = 0; const bd = [], pills = [];
-          judges.forEach(j => {
-            const v = parseFloat(getCatEntry(j.seatIndex, cat.id).scores?.[nom]);
-            if (!isNaN(v)) { const dn = seatDisplayName(j); sum += v; cnt++; bd.push(`${dn}: ${v.toFixed(1)}`); pills.push({ text: `${dn}: ${v.toFixed(1)}`, isBoost: false }); }
-          });
-          if (cnt > 0) map[normKey(nom)] = { name: nom, members: [], score: parseFloat((sum / cnt).toFixed(2)), suffix: '/ 10', breakdown: bd, pills };
+          p.forEach((slot, si) => { if (slot) add(slot, ptsArr[si], `${dn}: ${ptsArr[si]}p${boost ? ' ⚡2x' : ''}`, boost, dn); });
         });
       }
       return Object.values(map).sort((a, b) => b.score - a.score);
     }
 
     /***************************************************************************
-     * 6. TOAST & MODALS (INCLUDING MULTI-OBJEKT DECK MANAGER!)
+     * 6. TOAST & MODALS (OBJEKTS, RENAME, SWAP, DIAGNOSTICS, BALLOT CODE, COIN)
      ***************************************************************************/
     function showToast(msg) {
       const w = document.getElementById('toast-wrap'), t = document.getElementById('toast-msg');
@@ -1520,22 +1518,19 @@
     }
     function renderObjektModalContent() {
       const el = document.getElementById('objekt-modal-inner'); if (!el) return;
-      const total = getTotalStoredObjekts();
       el.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="section-label">IndexedDB v2 (triples_awards_objekts_v2) + Auto Compression</div>
-            <h3 class="h3-title">📸 Multi-Objekt Deck Manager <span class="pill pill-cyan">${total} Total</span></h3>
-            <p class="muted-xs" style="margin:3px 0 0;">Upload 1 or many photos per member. Auto-compressed (~660×1020) and shuffled non-repeating on the Reveal Stage!</p>
+            <div class="section-label">IndexedDB v2 + GitHub Pages objekts/manifest.json</div>
+            <h3 class="h3-title">📸 Multi-Objekt Deck Manager <span class="pill pill-cyan">${getTotalStoredObjekts()} Total</span></h3>
           </div>
           <button class="btn btn-sm" onclick="closeModal()">✕</button>
         </div>
-
         <div class="subcard flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="pill ${storagePersisted ? 'pill-live' : 'pill-warn'}">${storagePersisted ? '🔒 Persistent' : '⚠️ Best-Effort (Safari may clear after 7 days idle)'}</span>
+            <span class="pill ${storagePersisted ? 'pill-live' : 'pill-warn'}">${storagePersisted ? '🔒 Persistent' : '⚠️ Best-Effort'}</span>
             ${!storagePersisted ? `<button class="btn btn-xs btn-cyan-soft" onclick="requestStoragePersistence()">🔒 Protect Storage</button>` : ''}
-            <button class="btn btn-xs ${shuffleOnReveal ? 'btn-mag' : ''}" onclick="toggleShuffleOnReveal()">🔀 Shuffle on Reveal: ${shuffleOnReveal ? 'ON' : 'OFF'}</button>
+            <button class="btn btn-xs ${shuffleOnReveal ? 'btn-mag' : ''}" onclick="toggleShuffleOnReveal()">🔀 Shuffle: ${shuffleOnReveal ? 'ON' : 'OFF'}</button>
           </div>
           <div class="flex flex-wrap gap-1">
             <label class="btn btn-xs btn-cyan">📦 Bulk Auto-Match Upload<input type="file" multiple accept="image/*" class="hidden" onchange="handleBulkObjektUpload(event)" /></label>
@@ -1543,30 +1538,16 @@
             <button class="btn btn-xs btn-rose-soft" onclick="confirmClearAllDecks()">Clear All</button>
           </div>
         </div>
-
-        <div class="grid grid-objekt-modal" style="max-height:60vh; overflow-y:auto; padding-right:2px;">
+        <div class="grid grid-objekt-modal" style="max-height:60vh; overflow-y:auto;">
           ${MEMBERS.map(m => {
             const deck = getCombinedDeck(m.s);
             return `
               <div class="subcard flex-col gap-2" style="border-color:${deck.length ? m.color + '88' : 'var(--border)'};">
                 <div class="flex items-center justify-between gap-1">
-                  <div class="flex items-center gap-1 min-w-0">
-                    <span class="dot" style="background:${m.color};"></span>
-                    <strong class="truncate" style="font-size:12px;">${m.id} ${escapeHtml(m.name)}</strong>
-                    <span style="font-size:10px; color:var(--muted);">${escapeHtml(m.hangul)}</span>
-                  </div>
-                  <span class="pill ${deck.length ? 'pill-cyan' : ''}" style="font-size:9px;">${deck.length} ${deck.length === 1 ? 'Objekt' : 'Objekts'}</span>
+                  <div class="flex items-center gap-1 min-w-0"><span class="dot" style="background:${m.color};"></span><strong class="truncate" style="font-size:12px;">${m.id} ${escapeHtml(m.name)}</strong></div>
+                  <span class="pill ${deck.length ? 'pill-cyan' : ''}" style="font-size:9px;">${deck.length}</span>
                 </div>
-                ${deck.length ? `
-                  <div class="thumb-strip">
-                    ${deck.map(item => `
-                      <div class="thumb-item" title="${escapeHtml(item.label || '')}">
-                        <img src="${item.dataUrl}" onerror="this.style.opacity=0.2" alt="" />
-                        ${item.source !== 'manifest' ? `<button class="thumb-del" onclick="deleteObjektFromDeck(${m.s},'${escAttr(item.id)}')" title="Remove">✕</button>` : `<span style="position:absolute;bottom:1px;left:1px;background:rgba(0,0,0,0.75);color:var(--cyan);font-size:7px;padding:1px 3px;border-radius:3px;">repo</span>`}
-                      </div>
-                    `).join('')}
-                  </div>
-                ` : `<div class="muted-xs text-center" style="padding:18px 6px; border:1px dashed var(--border); border-radius:10px; font-size:10px;">No Objekts yet (uses color card fallback)</div>`}
+                ${deck.length ? `<div class="thumb-strip">${deck.map(item => `<div class="thumb-item"><img src="${item.dataUrl}" onerror="this.style.opacity=0.2" alt="" />${item.source !== 'manifest' ? `<button class="thumb-del" onclick="deleteObjektFromDeck(${m.s},'${escAttr(item.id)}')">✕</button>` : `<span style="position:absolute;bottom:1px;left:1px;background:rgba(0,0,0,0.8);color:var(--cyan);font-size:7px;padding:1px 3px;border-radius:3px;">repo</span>`}</div>`).join('')}</div>` : `<div class="muted-xs text-center" style="padding:14px 4px; border:1px dashed var(--border); border-radius:9px; font-size:10px;">No Objekts yet</div>`}
                 <label class="btn btn-xs btn-cyan-soft w-full" style="text-align:center;">+ Add Photo(s)<input type="file" accept="image/*" multiple class="hidden" onchange="handleMemberDeckUpload(${m.s}, event)" /></label>
               </div>
             `;
@@ -1579,89 +1560,50 @@
       shuffleOnReveal = !shuffleOnReveal;
       try { localStorage.setItem(SHUFFLE_PREF_KEY, shuffleOnReveal ? '1' : '0'); } catch (e) {}
       renderObjektModalContent();
-      showToast(`Shuffle on Reveal: ${shuffleOnReveal ? 'ON' : 'OFF'}`);
     }
-
     async function handleMemberDeckUpload(sNum, ev) {
-      const files = Array.from(ev.target.files || []);
-      if (!files.length) return;
-      const key = `s${sNum}`;
-      const existing = [...(objektDecks[key] || [])];
-      let added = 0;
+      const files = Array.from(ev.target.files || []); if (!files.length) return;
+      const key = `s${sNum}`, existing = [...(objektDecks[key] || [])];
       for (const f of files) {
+        try { existing.push({ id: `obj_${sNum}_${Date.now()}_${randHex(4)}`, dataUrl: await compressImageFile(f), label: f.name, source: 'idb' }); } catch (e) {}
+      }
+      await saveDeckToIDB(key, existing); renderObjektModalContent();
+      showToast(`Added ${files.length} photo(s) to S${sNum}!`); ev.target.value = '';
+    }
+    async function handleBulkObjektUpload(ev) {
+      const files = Array.from(ev.target.files || []); if (!files.length) return;
+      let matched = 0; const updates = {};
+      for (const f of files) {
+        const sNum = parseMemberNumFromFilename(f.name); if (!sNum) continue;
         try {
-          const dataUrl = await compressImageFile(f);
-          existing.push({ id: `obj_${sNum}_${Date.now()}_${randHex(4)}`, dataUrl, label: f.name, addedAt: Date.now(), source: 'idb' });
-          added++;
+          const key = `s${sNum}`; if (!updates[key]) updates[key] = [...(objektDecks[key] || [])];
+          updates[key].push({ id: `obj_${sNum}_${Date.now()}_${randHex(4)}`, dataUrl: await compressImageFile(f), label: f.name, source: 'idb' });
+          matched++;
         } catch (e) {}
       }
-      await saveDeckToIDB(key, existing);
-      renderObjektModalContent();
-      if (ui.role === 'host' && ui.hostTab === 'reveal') renderHostScreen();
-      showToast(`Added ${added} Objekt${added === 1 ? '' : 's'} to S${sNum}!`);
-      ev.target.value = '';
-    }
-
-    async function handleBulkObjektUpload(ev) {
-      const files = Array.from(ev.target.files || []);
-      if (!files.length) return;
-      let matched = 0, skipped = 0;
-      const updates = {};
-      for (const f of files) {
-        const sNum = parseMemberNumFromFilename(f.name);
-        if (!sNum) { skipped++; continue; }
-        try {
-          const dataUrl = await compressImageFile(f);
-          const key = `s${sNum}`;
-          if (!updates[key]) updates[key] = [...(objektDecks[key] || [])];
-          updates[key].push({ id: `obj_${sNum}_${Date.now()}_${randHex(4)}`, dataUrl, label: f.name, addedAt: Date.now(), source: 'idb' });
-          matched++;
-        } catch (e) { skipped++; }
-      }
       for (const [k, arr] of Object.entries(updates)) await saveDeckToIDB(k, arr);
-      renderObjektModalContent();
-      if (ui.role === 'host' && ui.hostTab === 'reveal') renderHostScreen();
-      showToast(`Bulk matched ${matched} photo(s)${skipped ? ` • skipped ${skipped}` : ''}!`);
-      ev.target.value = '';
+      renderObjektModalContent(); showToast(`Bulk matched ${matched} photo(s)!`); ev.target.value = '';
     }
-
     async function deleteObjektFromDeck(sNum, id) {
-      const key = `s${sNum}`;
-      const next = (objektDecks[key] || []).filter(x => x.id !== id);
-      await saveDeckToIDB(key, next);
+      const key = `s${sNum}`; await saveDeckToIDB(key, (objektDecks[key] || []).filter(x => x.id !== id));
       renderObjektModalContent();
-      showToast(`Removed Objekt from S${sNum}.`);
     }
-
     function confirmClearAllDecks() {
-      openModal(`
-        <div class="flex-col gap-3">
-          <div class="flex items-center justify-between"><h3 class="h3-title">Clear All Uploaded Objekts?</h3><button class="btn btn-sm" onclick="closeModal(); openObjektModal();">✕</button></div>
-          <p class="muted-xs">This permanently deletes all uploaded photos from IndexedDB on this device. (Repo files in <span class="font-mono">objekts/</span> are unaffected.)</p>
-          <div class="flex justify-end gap-2">
-            <button class="btn btn-sm" onclick="closeModal(); openObjektModal();">Cancel</button>
-            <button class="btn btn-sm btn-rose-soft" onclick="clearAllDecksIDB().then(()=>{ showToast('Cleared all uploaded Objekts.'); openObjektModal(); })">Yes, Clear All</button>
-          </div>
-        </div>
-      `);
+      openModal(`<div class="flex-col gap-3"><h3 class="h3-title">Clear All Uploaded Objekts?</h3><div class="flex justify-end gap-2"><button class="btn btn-sm" onclick="closeModal(); openObjektModal();">Cancel</button><button class="btn btn-sm btn-rose-soft" onclick="clearAllDecksIDB().then(()=>openObjektModal())">Clear All</button></div></div>`);
     }
-
     function copyGithubManifest() {
       const obj = {};
       MEMBERS.forEach(m => {
-        const key = `s${m.s}`;
         const list = getCombinedDeck(m.s);
-        if (list.length) obj[key] = list.map((x, i) => x.label && !x.label.startsWith('data:') ? x.label : `s${m.s}_${i + 1}.jpg`);
+        if (list.length) obj[`s${m.s}`] = list.map((x, i) => x.label && !x.label.startsWith('data:') ? x.label : `s${m.s}_${i + 1}.jpg`);
       });
       if (!Object.keys(obj).length) { obj.s1 = ['s1_1.jpg', 's1_2.jpg']; obj.s5 = ['s5_1.jpg']; }
-      const ta = document.createElement('textarea');
-      ta.value = JSON.stringify(obj, null, 2);
+      const ta = document.createElement('textarea'); ta.value = JSON.stringify(obj, null, 2);
       document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      showToast('📋 Copied objekts/manifest.json template!');
+      showToast('📋 Copied objekts/manifest.json!');
     }
 
     function openRenameModal(seatIndex) {
-      const j = room.judges[seatIndex]; if (!j) return;
       openModal(`
         <div class="flex-col gap-3">
           <div class="flex items-center justify-between"><h3 class="h3-title">Rename Seat #${seatIndex + 1}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
@@ -1689,17 +1631,11 @@
     }
 
     function openSwapModal(seatIndex) {
-      const src = room.judges[seatIndex]; if (!src) return;
       openModal(`
         <div class="flex-col gap-3">
           <div class="flex items-center justify-between"><h3 class="h3-title">⇄ Swap Seat #${seatIndex + 1}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
           <div class="flex-col gap-2">
-            ${room.judges.filter(j => j.seatIndex !== seatIndex).map(j => `
-              <button class="subcard flex items-center justify-between w-full" onclick="executeSwapSeats(${seatIndex},${j.seatIndex})">
-                <span class="flex items-center gap-2"><span style="width:26px;height:26px;border-radius:8px;background:${j.color};color:#07070c;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center;">#${j.seatIndex + 1}</span><strong>${escapeHtml(seatDisplayName(j))}</strong></span>
-                <span style="color:var(--cyan); font-size:12px; font-weight:800;">⇄ Swap</span>
-              </button>
-            `).join('')}
+            ${room.judges.filter(j => j.seatIndex !== seatIndex).map(j => `<button class="subcard flex items-center justify-between w-full" onclick="executeSwapSeats(${seatIndex},${j.seatIndex})"><span class="flex items-center gap-2"><span style="width:26px;height:26px;border-radius:8px;background:${j.color};color:#07070f;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center;">#${j.seatIndex + 1}</span><strong>${escapeHtml(seatDisplayName(j))}</strong></span><span style="color:var(--cyan); font-size:12px; font-weight:800;">⇄ Swap</span></button>`).join('')}
           </div>
         </div>
       `);
@@ -1715,8 +1651,6 @@
 
     function openDiagnosticsModal() {
       const peerCnt = ui.role === 'host' ? Object.values(ui.hostConns).filter(o => o.conn?.open).length : (ui.judgeConn?.open ? 1 : 0);
-      const rtts = ui.role === 'host' ? Object.values(ui.hostConns).map(o => o.rttMs).filter(x => typeof x === 'number') : (typeof ui.judgeRttMs === 'number' ? [ui.judgeRttMs] : []);
-      const avgRtt = rtts.length ? Math.round(rtts.reduce((a, b) => a + b, 0) / rtts.length) + ' ms' : '—';
       openModal(`
         <div class="flex-col gap-3">
           <div class="flex items-center justify-between"><h3 class="h3-title">📡 Sync Health Diagnostics</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
@@ -1724,7 +1658,7 @@
             <div class="subcard"><div class="muted-xs">Signaling</div><strong>${escapeHtml(ui.signalingState.toUpperCase())}</strong></div>
             <div class="subcard"><div class="muted-xs">P2P Peers</div><strong>${peerCnt}</strong></div>
             <div class="subcard"><div class="muted-xs">Outbox Queue</div><strong>${Object.keys(ui.pendingOutbox).length}</strong></div>
-            <div class="subcard"><div class="muted-xs">Avg RTT</div><strong>${avgRtt}</strong></div>
+            <div class="subcard"><div class="muted-xs">RTT</div><strong>${typeof ui.judgeRttMs === 'number' ? ui.judgeRttMs + ' ms' : '—'}</strong></div>
           </div>
           <div class="flex-col gap-2">
             ${ui.roomCode ? `<button class="btn btn-cyan-soft" onclick="copyInviteLink()">🔗 Copy Invite Link (?room=${escapeHtml(ui.roomCode)})</button>` : ''}
@@ -1785,7 +1719,7 @@
       openModal(`
         <div class="flex-col gap-4 text-center" style="align-items:center;">
           <div class="flex justify-between items-center w-full"><span class="section-label" style="color:var(--gold);">Gravity Coin Tie-Breaker</span><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
-          <div id="coin-disc" style="width:110px;height:110px;border-radius:999px;background:linear-gradient(135deg, var(--gold), var(--cyan), var(--magenta));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#07070c;box-shadow:var(--shadow-gold);">COMO</div>
+          <div id="coin-disc" style="width:110px;height:110px;border-radius:999px;background:linear-gradient(135deg, var(--gold), var(--cyan), var(--magenta));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#07070f;box-shadow:var(--shadow-gold);">COMO</div>
           <div><h3 id="coin-title" class="h2-title">Break the Deadlock</h3><p class="muted-xs">Heads = ${escapeHtml(a)} • Tails = ${escapeHtml(b)}</p></div>
           <button class="btn btn-lg btn-gold w-full" onclick="spinGravityCoin()">🪙 Flip Gravity Coin</button>
         </div>
@@ -1797,7 +1731,7 @@
       setTimeout(() => { const heads = Math.random() < 0.5; d.textContent = heads ? 'HEADS' : 'TAILS'; const t = document.getElementById('coin-title'); if (t) t.textContent = heads ? 'HEADS WINS!' : 'TAILS WINS!'; }, 1150);
     }
     function fireConfetti() {
-      const colors = ['#00f0c8', '#ff3d9a', '#fbbf24', '#a855f7', '#10b981'];
+      const colors = ['#00f5d4', '#ff3b9a', '#ffd166', '#8b5cf6', '#10b981'];
       for (let i = 0; i < 42; i++) {
         const p = document.createElement('div'); p.className = 'confetti-piece';
         p.style.left = `${Math.random() * 100}vw`; p.style.backgroundColor = colors[i % colors.length];
@@ -1814,47 +1748,41 @@
     }
 
     function loadSampleVotes() {
-      const pools = {
-        cat_4: [{ label: 'S1 SeoYeon — Divine02', members: [1] }, { label: 'S5 YooYeon — Cream02', members: [5] }, { label: 'S14 SoHyun — Special', members: [14] }],
-        cat_5: [{ label: 'Baby Flower Rooftop Transition', meta: 'Dance Challenge' }, { label: 'Badge War 4 Mafia Staredown', meta: 'Viral Clip' }],
-        cat_6: [{ label: 'Baby Flower Challenge', meta: 'Dance Challenge' }, { label: 'Andless Challenge', meta: 'TikTok Sound' }, { label: 'One Breath Challenge', meta: 'Viral Meme' }],
-        cat_7: [{ label: 'SIGNAL: Cookie HAUS Packing Night', meta: 'Vlog' }, { label: 'SIGNAL: Late Night Ramyeon', meta: 'Funny Moment' }],
-        cat_8: [{ label: 'Comeback Countdown: Baby Flower', meta: 'Q&A' }, { label: 'Kitchen Chaos Live', meta: 'Dorm Chaos' }],
-        cat_9: [{ label: 'YooYeon 2am Late Night Chat', meta: 'Late Night', members: [5] }, { label: 'ChaeWon Karaoke Live', meta: 'Gaming / Karaoke', members: [21] }, { label: 'JiWoo Birthday Live', meta: 'Birthday Live', members: [3] }],
-        cat_11: [{ label: 'Baby Flower Recording BTS', meta: 'Behind the Scenes' }, { label: 'ANDLESS MV Behind', meta: 'Behind the Scenes' }],
-        cat_12: [{ label: 'SeoYeon × YooYeon', members: [1, 5] }, { label: 'Kaede × Lynn', members: [9, 17] }],
-        cat_13: [{ label: 'SeoYeon × HyeRin × JiWoo', members: [1, 2, 3] }, { label: 'Kaede × Kotone × Mayu', members: [9, 11, 16] }],
-        cat_14: [{ label: 'msnz moon', members: [9, 14, 17, 20, 22, 24] }, { label: 'MOD Forest HAUS', members: [] }],
-        cat_15: [{ label: 'SooMin & YeonJi Mafia Betrayal', members: [6, 12] }, { label: 'Nien & Xinyu Kitchen Incident', members: [13, 15] }],
-        cat_21: [{ label: 'Seed Stage Acoustic Cover', meta: 'Vocal' }, { label: 'Dance Cover Special', meta: 'Dance' }],
-        cat_22: [{ label: 'KGMA 2026 — Baby Flower', meta: 'Award Show' }, { label: 'ANDLESS Tour — Seoul', meta: 'Concert' }]
-      };
-      Object.entries(pools).forEach(([cid, items]) => items.forEach(it => addToGroupNomineePool(cid, it, false)));
       room.judges.slice(0, room.judgeCount).forEach((j, idx) => {
         CATEGORIES.forEach((c, cIdx) => {
           j.catRevs[c.id] = (j.catRevs[c.id] || 0) + 1;
-          if (c.mode === 'rank_24' || c.mode === 'rank_ordered') {
-            const rot = [...getPresetLabels(c.preset)];
-            for (let s = 0; s < (idx * 2 + cIdx) % rot.length; s++) rot.push(rot.shift());
+          if (c.mode === 'rank_24') {
+            const rot = MEMBERS.map(m => m.label);
+            for (let s = 0; s < (idx * 3 + cIdx) % 24; s++) rot.push(rot.shift());
             j.ballots[c.id] = { ranked: rot };
+          } else if (c.mode === 'rank_ordered_4') {
+            const rot = [...MSNZ_UNITS];
+            for (let s = 0; s < (idx + cIdx) % 4; s++) rot.push(rot.shift());
+            j.ballots[c.id] = { ranked: rot };
+          } else if (c.mode === 'rank_ordered_15') {
+            const src = c.id === 'cat_16' ? [...MSNZ_BEYOND_BEAUTY_SONGS] : c.id === 'cat_17' ? [...PRESET_2026_TITLES] : [...PRESET_ALLTIME_SONGS];
+            const rot = [...src];
+            for (let s = 0; s < (idx * 2 + cIdx) % rot.length; s++) rot.push(rot.shift());
+            j.ballots[c.id] = { ranked: rot.slice(0, 15) };
           } else if (c.mode === 'weighted_soty') {
-            const pool = PRESET_2026_SONGS.map(t => ({ label: t }));
-            j.ballots[c.id] = { podium: [pool[idx % 4], pool[(idx + 1) % 6], pool[(idx + 3) % 8]], boost: idx === 0 };
-          } else if (c.mode === 'weighted') {
-            if (pools[c.id]) {
-              const p = pools[c.id];
-              j.ballots[c.id] = { podium: [p[idx % p.length], p[(idx + 1) % p.length], p[(idx + 2) % p.length]], boost: false };
-            } else {
-              const r = MEMBERS.map(m => ({ label: m.label, members: [m.s] }));
-              j.ballots[c.id] = { podium: [r[(cIdx + idx) % 24], r[(cIdx + idx + 5) % 24], r[(cIdx + idx + 11) % 24]], boost: c.num === 25 && idx === 1 };
-            }
-          } else if (c.mode === 'consensus') {
-            const sc = {}; (room.sharedDrafts[c.id] || []).forEach((n, ni) => { sc[n] = Math.min(10, 7.5 + ((ni + idx) % 5) * 0.5); });
-            j.ballots[c.id] = { scores: sc };
+            const p = PRESET_2026_TITLES.map(t => ({ label: t }));
+            j.ballots[c.id] = { podium: [p[idx % 5], p[(idx + 2) % 7], p[(idx + 4) % 9]], boost: idx === 0 };
+          } else if (c.helper === 'variety') {
+            const p = VARIETY_PRESETS.map((t, i) => ({ label: t, note: i === 0 ? 'Unbelievable mafia betrayal episode!' : '' }));
+            j.ballots[c.id] = { podium: [p[idx % 4], p[(idx + 1) % 5], p[(idx + 2) % 6]], boost: false };
+          } else if (c.helper === 'duo') {
+            j.ballots[c.id] = { podium: [{ label: 'SeoYeon × YooYeon', members: [1, 5] }, { label: 'Kaede × Lynn', members: [9, 17] }, { label: 'JiWoo × ChaeYeon', members: [3, 4] }], boost: false };
+          } else if (c.helper === 'trio') {
+            j.ballots[c.id] = { podium: [{ label: 'SeoYeon × HyeRin × JiWoo', members: [1, 2, 3] }, { label: 'Kaede × Kotone × Mayu', members: [9, 11, 16] }, { label: 'SooMin × YeonJi × HaYeon', members: [6, 12, 19] }], boost: false };
+          } else if (c.helper === 'objekt') {
+            j.ballots[c.id] = { podium: [{ label: 'S1 SeoYeon — Divine02', members: [1] }, { label: 'S5 YooYeon — Cream02', members: [5] }, { label: 'S14 SoHyun — Special', members: [14] }], boost: false };
+          } else {
+            const r = MEMBERS.map(m => ({ label: m.label, members: [m.s] }));
+            j.ballots[c.id] = { podium: [r[(cIdx + idx) % 24], r[(cIdx + idx + 5) % 24], r[(cIdx + idx + 11) % 24]], boost: c.num === 24 && idx === 1 };
           }
         });
         j.locked = true; j.metaRev = (j.metaRev || 0) + 1; j.metaUpdatedAt = Date.now();
-        // NEVER overwrite j.name!
+        // ZERO autofill: j.name is NEVER overwritten!
         addActivity(idx, `loaded sample ballot (${seatDisplayName(j)})`);
       });
       autoSeedSotyBracket(4, false);
@@ -1918,9 +1846,9 @@
       root.innerHTML = `
         <div class="flex-col gap-5" style="max-width:980px; margin:0 auto;">
           <div class="text-center">
-            <span class="pill pill-cyan">25 Categories • Multi-Objekt Shuffle Decks • 3D COSMO Reveals</span>
+            <span class="pill pill-cyan">24 Categories • Top 15 Song Rankings • 3D Objekt Decks</span>
             <h1 class="hero-title">2026 <span class="grad-text">COSMO Gravity</span> Awards</h1>
-            <p class="muted-xs" style="max-width:560px; margin:0 auto;">Upload multiple Objekt photocards per member with non-repeating shuffle reveals, vote simultaneously across 2–4 devices, and present winners live.</p>
+            <p class="muted-xs" style="max-width:560px; margin:0 auto;">Multi-device live voting for 2–4 judges with all 17 2026 songs, Top 15 ranking ladders, refined Variety voting, and holographic Objekt reveals.</p>
           </div>
           <div class="grid grid-resp-2">
             <div class="glass holo-border panel flex-col justify-between gap-5">
@@ -1937,7 +1865,7 @@
                 ${hasSaved ? `<button class="btn btn-sm btn-cyan-soft w-full" onclick="rejoinLastRoom()">↩ Rejoin Last Saved Room (${escapeHtml(lastCode)})</button>` : ''}
               </div>
             </div>
-            <div class="glass panel flex-col justify-between gap-5" style="border-color:rgba(255,61,154,0.35);">
+            <div class="glass panel flex-col justify-between gap-5" style="border-color:rgba(255,59,154,0.35);">
               <div class="flex-col gap-4">
                 <div class="flex items-center justify-between"><div><div class="section-label" style="color:var(--magenta);">Phone / Personal Device</div><h2 class="h2-title">Join as Judge</h2></div><div style="font-size:28px;">📱</div></div>
                 <div class="flex gap-2">
@@ -1951,13 +1879,13 @@
                       ${meta.judges.slice(0, meta.judgeCount).map(j => {
                         const sel = ui.joinSelectedSeat === j.seatIndex;
                         return `<button class="subcard text-left" onclick="selectJoinSeat(${j.seatIndex})" style="border-width:2px; border-color:${sel ? 'var(--cyan)' : 'var(--border)'}; background:${sel ? 'var(--card-hover)' : 'var(--bg)'};">
-                          <div class="flex justify-between items-center" style="margin-bottom:4px;"><span style="padding:2px 7px; border-radius:7px; background:${j.color}; color:#07070c; font-size:10px; font-weight:900;">Seat #${j.seatIndex + 1}</span><span style="font-size:9px; color:var(--muted);">${j.claimedBy ? 'Claimed' : 'Open'}</span></div>
+                          <div class="flex justify-between items-center" style="margin-bottom:4px;"><span style="padding:2px 7px; border-radius:7px; background:${j.color}; color:#07070f; font-size:10px; font-weight:900;">Seat #${j.seatIndex + 1}</span><span style="font-size:9px; color:var(--muted);">${j.claimedBy ? 'Claimed' : 'Open'}</span></div>
                           <div class="truncate" style="font-size:12px; font-weight:700; color:${j.name ? '#fff' : 'var(--muted)'};">${escapeHtml(j.name || 'Open — waiting to join...')}</div>
                         </button>`;
                       }).join('')}
                     </div>
                     ${ui.joinSelectedSeat !== null ? `
-                      <div class="subcard flex-col gap-2" style="border-color:rgba(0,240,200,0.5);">
+                      <div class="subcard flex-col gap-2" style="border-color:rgba(0,245,212,0.5);">
                         <label style="font-size:11px; font-weight:800; color:var(--cyan);">Type your name for Seat #${ui.joinSelectedSeat + 1}</label>
                         <div class="flex items-center gap-2">
                           <input id="join-name-inp" class="input" type="text" value="" placeholder="Enter name" ${noAutofillAttrs('seat_name')} onkeydown="if(event.key==='Enter') claimSeatAndJoin()" />
@@ -1991,8 +1919,8 @@
       renderHostScreen();
     }
     function autoSeedSotyBracket(size = 4, notify = true) {
-      const soty = computeStandings(CAT_BY_ID.cat_20);
-      const list = [...new Set([...soty.map(x => x.name), ...PRESET_2026_SONGS])].slice(0, size);
+      const soty = computeStandings(CAT_BY_ID.cat_19);
+      const list = [...new Set([...soty.map(x => x.name), ...PRESET_2026_TITLES])].slice(0, size);
       room.bracket = buildBracket(size, list); room.sharedRev = (room.sharedRev || 0) + 1;
       if (notify) { sendHostSnapshotToAll(); surgicalUpdateHostUI(); showToast(`Auto-seeded Top ${size} SOTY Bracket!`); }
     }
@@ -2025,13 +1953,13 @@
       const judges = room.judges.slice(0, room.judgeCount);
       grid.className = `grid grid-host-judges cols-${judges.length}`;
       grid.innerHTML = judges.map(j => {
-        const done = getJudgeDoneCount(j.seatIndex), pct = Math.round((done / 25) * 100);
+        const done = getJudgeDoneCount(j.seatIndex), pct = Math.round((done / 24) * 100);
         const pres = getPresence(j), activeCat = CAT_BY_ID[j.activeCatId];
         return `
           <div class="glass subcard flex-col gap-3 ${flashSeatIdx === j.seatIndex ? 'live-flash' : ''}" style="border-color:${j.locked ? 'rgba(16,185,129,0.55)' : 'var(--border)'};">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0 flex-1">
-                <div style="width:38px;height:38px;border-radius:11px;background:${j.color};color:#07070c;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">#${j.seatIndex + 1}</div>
+                <div style="width:38px;height:38px;border-radius:11px;background:${j.color};color:#07070f;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">#${j.seatIndex + 1}</div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1">
                     <strong class="truncate" style="font-size:15px; color:${j.name ? '#fff' : 'var(--muted)'};">${escapeHtml(seatDisplayName(j))}</strong>
@@ -2045,7 +1973,7 @@
             </div>
             <div style="padding:6px 9px; border-radius:10px; background:rgba(0,0,0,0.35); font-size:11px;" class="truncate">On: <span style="color:var(--cyan); font-weight:700;">${activeCat ? `#${activeCat.num} ${escapeHtml(activeCat.title)}` : 'Lobby'}</span></div>
             <div class="flex-col gap-1">
-              <div class="flex justify-between" style="font-size:11px; font-weight:700;"><span style="color:var(--muted);">Progress</span><span>${done}/25 (${pct}%)</span></div>
+              <div class="flex justify-between" style="font-size:11px; font-weight:700;"><span style="color:var(--muted);">Progress</span><span>${done}/24 (${pct}%)</span></div>
               <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${j.color};"></div></div>
             </div>
             <button class="btn btn-sm w-full" onclick="openSeatBallotFromHost(${j.seatIndex})">Open Seat #${j.seatIndex + 1} Ballot →</button>
@@ -2058,7 +1986,7 @@
       return room.activity.map(ev => {
         const j = ev.seatIndex >= 0 ? room.judges[ev.seatIndex] : null;
         return `<div class="subcard" style="padding:8px 10px; font-size:11px; display:flex; gap:8px; align-items:flex-start;">
-          <span class="dot" style="background:${j ? j.color : '#00f0c8'}; margin-top:4px;"></span>
+          <span class="dot" style="background:${j ? j.color : '#00f5d4'}; margin-top:4px;"></span>
           <div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><strong class="truncate">${escapeHtml(j ? seatDisplayName(j) : 'COSMO')}</strong><span class="font-mono" style="font-size:9px; color:var(--dim);">${escapeHtml(ev.ts)}</span></div><div style="color:var(--muted);">${escapeHtml(ev.text)}</div></div>
         </div>`;
       }).join('');
@@ -2069,7 +1997,7 @@
     }
 
     function buildHostBracketHtml() {
-      const b = room.bracket || buildBracket(4, PRESET_2026_SONGS.slice(0, 4));
+      const b = room.bracket || buildBracket(4, PRESET_2026_TITLES.slice(0, 4));
       const finalWinner = b.rounds[b.rounds.length - 1]?.[0]?.winner;
       return `
         <div class="flex-col gap-3">
@@ -2095,22 +2023,22 @@
       const standings = computeStandings(cat);
       const scored = judges.filter(j => getCatStatus(j.seatIndex, cat) !== 'empty');
       const topScore = Math.max(1, standings[0]?.score || 1);
-      const sotySwitch = cat.id === 'cat_20' ? `<div class="flex gap-1" style="margin-bottom:10px;"><button class="btn btn-sm ${ui.sotyHostView === 'votes' ? 'btn-cyan' : ''}" onclick="ui.sotyHostView='votes'; renderHostScreen();">📊 Votes Standings</button><button class="btn btn-sm ${ui.sotyHostView === 'bracket' ? 'btn-gold' : ''}" onclick="ui.sotyHostView='bracket'; renderHostScreen();">🥊 Live Bracket Showdown</button></div>` : '';
-      if (cat.id === 'cat_20' && ui.sotyHostView === 'bracket') return sotySwitch + buildHostBracketHtml();
-      const coverage = `<div class="subcard flex flex-wrap items-center gap-2" style="font-size:11px; margin-bottom:12px;"><strong style="color:var(--cyan);">Scored by ${scored.length}/${judges.length}:</strong>${judges.map(j => { const has = getCatStatus(j.seatIndex, cat) !== 'empty'; return `<span class="pill ${has ? 'pill-live' : ''}">${has ? '✅' : '⏳'} ${escapeHtml(seatDisplayName(j))}</span>`; }).join('')}</div>`;
+      const sotySwitch = cat.id === 'cat_19' ? `<div class="flex gap-1" style="margin-bottom:10px;"><button class="btn btn-sm ${ui.sotyHostView === 'votes' ? 'btn-cyan' : ''}" onclick="ui.sotyHostView='votes'; renderHostScreen();">📊 Votes Standings</button><button class="btn btn-sm ${ui.sotyHostView === 'bracket' ? 'btn-gold' : ''}" onclick="ui.sotyHostView='bracket'; renderHostScreen();">🥊 Live Bracket Showdown</button></div>` : '';
+      if (cat.id === 'cat_19' && ui.sotyHostView === 'bracket') return sotySwitch + buildHostBracketHtml();
+      const coverage = `<div class="subcard flex flex-wrap items-center gap-2" style="font-size:11px; margin-bottom:12px;"><strong style="color:var(--cyan);">Scored by ${scored.length}/${judges.length} judges:</strong>${judges.map(j => { const has = getCatStatus(j.seatIndex, cat) !== 'empty'; return `<span class="pill ${has ? 'pill-live' : ''}">${has ? '✅' : '⏳'} ${escapeHtml(seatDisplayName(j))}</span>`; }).join('')}</div>`;
       if (!standings.length) return sotySwitch + coverage + `<div class="muted-xs text-center" style="padding:36px;">Waiting for votes in <strong>#${cat.num}</strong>...</div>`;
       if (ui.standingsCompare === 'side_by_side' && cat.mode === 'rank_24') {
         return sotySwitch + coverage + `<div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));">
-          <div class="subcard" style="border-color:rgba(251,191,36,0.45);"><div style="font-size:11px; font-weight:800; color:var(--gold); margin-bottom:6px;">GROUP TOTAL</div><div class="scroll-y" style="max-height:290px;">${standings.map((it, i) => `<div class="flex justify-between" style="font-size:11px; padding:3px 0;"><span class="truncate"><strong style="color:var(--gold); margin-right:4px;">#${i + 1}</strong>${escapeHtml(it.name)}</span><strong style="color:var(--cyan);">${it.score}p</strong></div>`).join('')}</div></div>
+          <div class="subcard" style="border-color:rgba(255,209,102,0.45);"><div style="font-size:11px; font-weight:800; color:var(--gold); margin-bottom:6px;">GROUP TOTAL</div><div class="scroll-y" style="max-height:290px;">${standings.map((it, i) => `<div class="flex justify-between" style="font-size:11px; padding:3px 0;"><span class="truncate"><strong style="color:var(--gold); margin-right:4px;">#${i + 1}</strong>${escapeHtml(it.name)}</span><strong style="color:var(--cyan);">${it.score}p</strong></div>`).join('')}</div></div>
           ${judges.map(j => { const list = getCatEntry(j.seatIndex, cat.id).ranked || []; return `<div class="subcard"><div style="font-size:11px; font-weight:800; margin-bottom:6px;"><span class="dot" style="background:${j.color}; margin-right:5px;"></span>${escapeHtml(seatDisplayName(j))}</div><div class="scroll-y" style="max-height:290px;">${list.length ? list.map((nm, i) => `<div class="flex justify-between" style="font-size:11px; padding:3px 0;"><span class="truncate"><strong style="color:var(--cyan); margin-right:4px;">#${i + 1}</strong>${escapeHtml(nm)}</span><span style="color:var(--muted);">${24 - i}p</span></div>`).join('') : '<div class="muted-xs">Not ranked</div>'}</div></div>`; }).join('')}
         </div>`;
       }
       return sotySwitch + coverage + `<div class="grid grid-standings">
-        <div class="subcard flex-col items-center justify-center gap-2" style="align-items:center; border-color:rgba(251,191,36,0.35);"><span class="section-label" style="color:var(--gold);">Leading</span>${renderWinnerObjekt(standings[0], cat, 'sm', `standings_${cat.id}`)}</div>
+        <div class="subcard flex-col items-center justify-center gap-2" style="align-items:center; border-color:rgba(255,209,102,0.35);"><span class="section-label" style="color:var(--gold);">Leading</span>${renderWinnerObjekt(standings[0], cat, 'sm', `standings_${cat.id}`)}</div>
         <div class="scroll-y flex-col gap-2">${standings.map((item, idx) => {
           const pct = Math.max(6, Math.round((item.score / topScore) * 100));
           const mem = detectWinningMembers(item.name, item.members)[0];
-          return `<div class="subcard flex-col gap-1" style="border-color:${idx === 0 ? 'rgba(251,191,36,0.55)' : 'var(--border)'};">
+          return `<div class="subcard flex-col gap-1" style="border-color:${idx === 0 ? 'rgba(255,209,102,0.55)' : 'var(--border)'};">
             <div class="flex justify-between items-center gap-2"><div class="flex items-center gap-2 min-w-0"><strong>${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}</strong>${mem ? `<span class="dot" style="background:${mem.color};"></span>` : ''}<strong class="truncate" style="font-size:13px;">${escapeHtml(item.name)}</strong></div><strong style="color:var(--cyan);">${item.score} ${item.suffix}</strong></div>
             <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${idx === 0 ? 'linear-gradient(90deg, var(--gold), var(--cyan))' : 'var(--cyan)'};"></div></div>
             <div class="flex flex-wrap gap-1">${(item.pills || []).map(p => `<span class="pill ${p.isBoost ? 'pill-gold' : ''}">${escapeHtml(p.text)}</span>`).join('')}</div>
@@ -2143,7 +2071,7 @@
               </button>
               <div class="flex-col gap-1">
                 <button class="btn btn-sm" onclick="loadSampleVotes()">✨ Sample Votes</button>
-                <button class="btn btn-sm btn-cyan-soft" onclick="startHostNet(room.roomCode); sendHostSnapshotToAll(); showToast('P2P refreshed!');">🔄 Re-sync P2P</button>
+                <button class="btn btn-sm btn-cyan-soft" onclick="startHostNet(room.roomCode); sendHostSnapshotToAll(); showToast('P2P refreshed!');">🔄 Re-sync Host P2P</button>
               </div>
             </div>
           </div>
@@ -2151,7 +2079,7 @@
           ${ui.hostTab === 'tracker' ? `
             <div class="grid grid-tracker">
               <div class="glass panel flex-col gap-3"><div class="flex justify-between items-center"><strong class="h3-title">Live Activity Feed</strong><span class="pill">${room.activity.length}/40</span></div><div id="host-activity-feed" class="scroll-y flex-col gap-2">${buildActivityFeedHtml()}</div></div>
-              <div class="glass panel flex-col gap-3 scroll-x"><div><div class="section-label">Spoiler-Free Matrix</div><h3 class="h3-title">All 25 Categories</h3></div><table class="matrix-table"><thead><tr><th># Category</th>${room.judges.slice(0, room.judgeCount).map(j => `<th><span class="dot" style="background:${j.color}; margin-right:4px;"></span>${escapeHtml(seatDisplayName(j))}</th>`).join('')}</tr></thead><tbody id="host-matrix-body">${buildMatrixRowsHtml()}</tbody></table></div>
+              <div class="glass panel flex-col gap-3 scroll-x"><div><div class="section-label">Spoiler-Free Matrix</div><h3 class="h3-title">All 24 Categories</h3></div><table class="matrix-table"><thead><tr><th># Category</th>${room.judges.slice(0, room.judgeCount).map(j => `<th><span class="dot" style="background:${j.color}; margin-right:4px;"></span>${escapeHtml(seatDisplayName(j))}</th>`).join('')}</tr></thead><tbody id="host-matrix-body">${buildMatrixRowsHtml()}</tbody></table></div>
             </div>
           ` : `
             <div class="glass panel flex-col gap-3">
@@ -2174,8 +2102,7 @@
     function renderRevealStage(root) {
       const idx = CATEGORIES.findIndex(c => c.id === ui.revealCatId);
       const cat = CATEGORIES[idx] || CATEGORIES[0];
-      const prev = idx > 0 ? CATEGORIES[idx - 1] : null;
-      const next = idx < CATEGORIES.length - 1 ? CATEGORIES[idx + 1] : null;
+      const prev = idx > 0 ? CATEGORIES[idx - 1] : null, next = idx < CATEGORIES.length - 1 ? CATEGORIES[idx + 1] : null;
       const standings = computeStandings(cat);
       const [first, second, third] = standings;
       const s = ui.revealStep;
@@ -2186,10 +2113,10 @@
           <div class="glass holo-border panel flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <button class="btn btn-sm" onclick="setHostTab('tracker')">← Main Screen</button>
-              <div><div class="section-label">${escapeHtml(cat.actTitle)} • #${cat.num}/25</div><h2 class="h2-title">${escapeHtml(cat.title)}</h2></div>
+              <div><div class="section-label">${escapeHtml(cat.actTitle)} • #${cat.num}/24</div><h2 class="h2-title">${escapeHtml(cat.title)}</h2></div>
             </div>
             <div class="flex flex-wrap gap-2 items-center">
-              ${cat.id === 'cat_20' ? `<button class="btn btn-sm btn-gold-soft" onclick="ui.standingsCatId='cat_20'; ui.sotyHostView='bracket'; setHostTab('standings');">🥊 Live Bracket</button>` : ''}
+              ${cat.id === 'cat_19' ? `<button class="btn btn-sm btn-gold-soft" onclick="ui.standingsCatId='cat_19'; ui.sotyHostView='bracket'; setHostTab('standings');">🥊 Live Bracket</button>` : ''}
               <select class="select" onchange="ui.revealCatId=this.value; ui.revealStep=0; renderHostScreen();">${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === cat.id ? 'selected' : ''}>#${c.num} ${escapeHtml(c.title)}</option>`).join('')}</select>
             </div>
           </div>
@@ -2200,10 +2127,11 @@
                   ${s >= 3 && first ? `
                     <div class="subcard flex flex-wrap items-center justify-center gap-5 animate-pop" style="border:2px solid var(--gold); box-shadow:var(--shadow-gold); padding:20px;">
                       ${renderWinnerObjekt(first, cat, 'lg', `reveal_${cat.id}`)}
-                      <div class="flex-col gap-2" style="max-width:380px;">
+                      <div class="flex-col gap-2" style="max-width:400px;">
                         <span class="pill pill-gold" style="width:fit-content;">🏆 #1 Grand Winner</span>
                         <h3 style="font-size:30px; font-weight:900; margin:0; line-height:1.1; word-break:break-word;">${escapeHtml(first.name)}</h3>
                         <div style="font-size:22px; font-weight:900; color:var(--cyan);">${first.score} ${first.suffix}</div>
+                        ${first.notes?.length ? `<div class="flex-col gap-1" style="margin-top:4px;">${first.notes.map(nt => `<div style="font-size:12px; color:#fcd34d; font-style:italic;">💬 ${escapeHtml(nt)}</div>`).join('')}</div>` : ''}
                         <div class="flex flex-wrap gap-1">${(first.pills || []).map(p => `<span class="pill ${p.isBoost ? 'pill-gold' : ''}">${escapeHtml(p.text)}</span>`).join('')}</div>
                       </div>
                     </div>
@@ -2230,14 +2158,17 @@
     }
 
     /***************************************************************************
-     * 9. STREAMLINED JUDGE BALLOT
+     * 9. JUDGE BALLOT BUILDERS (TOP 15 SONGS, REFINED #9 VARIETY, #8 COSMO LIVE)
      ***************************************************************************/
     function resetBuilder() {
-      ui.activeSlotIdx = 0; ui.builderText = ''; ui.builderMeta = ''; ui.builderEdition = OBJEKT_EDITIONS[3];
-      ui.builderTags = []; ui.builderMembers = []; ui.showOptionalMembers = false; ui.sotySearch = '';
+      ui.activeSlotIdx = 0; ui.builderText = ''; ui.builderNote = ''; ui.builderMeta = '';
+      ui.builderEdition = OBJEKT_EDITIONS[3]; ui.builderTags = []; ui.builderMembers = [];
+      ui.showOptionalMembers = false; ui.songSearch = ''; ui.songGroupFilter = 'All';
     }
     function selectJudgeCat(catId) {
-      ui.activeCatId = catId; const cat = CAT_BY_ID[catId]; if (cat) ui.activeAct = cat.act; resetBuilder();
+      ui.activeCatId = catId; const cat = CAT_BY_ID[catId];
+      if (cat) { ui.activeAct = cat.act; if (cat.defaultTab) ui.songTab = cat.defaultTab; else if (cat.id === 'cat_19') ui.songTab = '2026'; }
+      resetBuilder();
       const j = room.judges[ui.seatIndex];
       if (j) { j.activeCatId = catId; j.activeCatUpdatedAt = Date.now(); queueAndSend('activeCat', { type: 'SEAT_META', seatIndex: j.seatIndex, judge: { ...j, ballots: undefined, catRevs: undefined }, rev: j.metaRev }); }
       renderJudgeScreen();
@@ -2256,9 +2187,10 @@
       const obj = normSlotItem(item); if (!obj) return;
       const finalObj = addToPool ? (addToGroupNomineePool(catId, obj) || obj) : obj;
       const slot = ui.activeSlotIdx, curP = getPodium(ui.seatIndex, catId);
-      curP[slot] = finalObj;
+      curP[slot] = { ...finalObj, note: obj.note || ui.builderNote.trim() || '' };
       const nextEmpty = curP.findIndex((x, i) => i > slot && !x);
       if (nextEmpty !== -1) ui.activeSlotIdx = nextEmpty; else if (slot < 2) ui.activeSlotIdx = slot + 1;
+      ui.builderNote = '';
       updateMyCat(catId, c => ({ ...c, podium: curP }), `slotted #${slot + 1} "${finalObj.label}" in #${CAT_BY_ID[catId].num}`);
       showToast(`Slotted into #${slot + 1}!`);
     }
@@ -2287,16 +2219,17 @@
       const labels = ['🥇 #1', '🥈 #2', '🥉 #3'], pts = [5 * mult, 3 * mult, 1 * mult];
       return `<div class="grid grid-3">${[0, 1, 2].map(i => {
         const active = ui.activeSlotIdx === i, item = p[i];
-        return `<div class="subcard" style="cursor:pointer; border-width:2px; border-color:${active ? 'var(--cyan)' : item ? 'rgba(251,191,36,0.45)' : 'var(--border)'}; background:${active ? 'var(--card-hover)' : 'var(--bg)'};" onclick="ui.activeSlotIdx=${i}; renderJudgeScreen();">
+        return `<div class="subcard" style="cursor:pointer; border-width:2px; border-color:${active ? 'var(--cyan)' : item ? 'rgba(255,209,102,0.45)' : 'var(--border)'}; background:${active ? 'var(--card-hover)' : 'var(--bg)'};" onclick="ui.activeSlotIdx=${i}; renderJudgeScreen();">
           <div class="flex justify-between" style="font-size:11px; font-weight:800; margin-bottom:4px;"><span>${labels[i]}</span><span style="color:var(--cyan);">+${pts[i]}p</span></div>
           <div class="flex justify-between items-center gap-1"><span class="truncate" style="font-size:12px; font-weight:700; color:${item ? '#fff' : 'var(--dim)'};">${item ? escapeHtml(item.label) : (active ? 'Active slot...' : 'Empty')}</span>${item && !isLocked ? `<button style="color:var(--rose); font-weight:900;" onclick="event.stopPropagation(); clearPodiumSlot('${cat.id}',${i})">✕</button>` : ''}</div>
+          ${item?.note ? `<div class="truncate" style="font-size:9px; color:#fcd34d; margin-top:2px;">💬 ${escapeHtml(item.note)}</div>` : ''}
         </div>`;
       }).join('')}</div>`;
     }
     function renderSharedPoolTray(cat, isLocked) {
       const pool = room.nomineePools?.[cat.id] || []; if (!pool.length) return '';
       const slottedKeys = new Set(getPodium(ui.seatIndex, cat.id).filter(Boolean).map(x => normKey(x.label)));
-      return `<div class="glass subcard flex-col gap-2" style="border-color:rgba(0,240,200,0.32);"><strong class="section-label">📌 Group Nominations (${pool.length}) — tap to slot into #${ui.activeSlotIdx + 1}</strong><div class="flex flex-wrap gap-2">${pool.map((nom, ni) => `<button ${isLocked ? 'disabled' : ''} class="pool-chip ${slottedKeys.has(normKey(nom.label)) ? 'slotted' : ''}" onclick="slotNomFromPool('${cat.id}',${ni})"><span class="truncate">${escapeHtml(nom.label)}</span></button>`).join('')}</div></div>`;
+      return `<div class="glass subcard flex-col gap-2" style="border-color:rgba(0,245,212,0.32);"><strong class="section-label">📌 Group Nominations (${pool.length}) — tap to slot into #${ui.activeSlotIdx + 1}</strong><div class="flex flex-wrap gap-2">${pool.map((nom, ni) => `<button ${isLocked ? 'disabled' : ''} class="pool-chip ${slottedKeys.has(normKey(nom.label)) ? 'slotted' : ''}" onclick="slotNomFromPool('${cat.id}',${ni})"><span class="truncate">${escapeHtml(nom.label)}</span></button>`).join('')}</div></div>`;
     }
     function slotNomFromPool(catId, idx) { const nom = room.nomineePools?.[catId]?.[idx]; if (nom) slotItemIntoPodium(catId, nom, false); }
 
@@ -2332,23 +2265,22 @@
 
       let body = '';
       if (cat.mode === 'rank_24') body = renderJudgeRank24(cat, j.seatIndex, j.locked);
-      else if (cat.mode === 'rank_ordered') body = renderJudgeRankOrdered(cat, j.seatIndex, j.locked);
-      else if (cat.mode === 'consensus') body = renderJudgeConsensus(cat, j.seatIndex, j.locked);
+      else if (cat.mode === 'rank_ordered_4') body = renderJudgeRank4(cat, j.seatIndex, j.locked);
+      else if (cat.mode === 'rank_ordered_15') body = renderJudgeRank15(cat, j.seatIndex, j.locked);
       else if (cat.mode === 'weighted_soty') body = renderJudgeSoty(cat, j.seatIndex, j.locked);
       else if (cat.helper === 'members') body = renderWeightedMembers(cat, j.seatIndex, j.locked);
       else if (cat.helper === 'objekt') body = renderWeightedObjekt(cat, j.seatIndex, j.locked);
-      else if (cat.helper === 'live') body = renderWeightedTagged(cat, j.seatIndex, j.locked, LIVE_TAGS, 'Stream title / moment', 'Tag Host Member(s) — optional');
-      else if (cat.helper === 'trend') body = renderWeightedTagged(cat, j.seatIndex, j.locked, TREND_TAGS, 'Trend / sound / meme', 'Tag Member(s) — optional');
+      else if (cat.helper === 'variety') body = renderWeightedVariety(cat, j.seatIndex, j.locked);
+      else if (cat.helper === 'cosmo_live') body = renderWeightedTagged(cat, j.seatIndex, j.locked, COSMO_LIVE_TAGS, 'Stream title / moment', 'Tag Host Member(s) — optional');
       else if (cat.helper === 'content') body = renderWeightedTagged(cat, j.seatIndex, j.locked, CONTENT_TAGS, 'Title / episode # / clip', 'Tag Member(s) — optional');
       else if (cat.helper === 'duo' || cat.helper === 'trio') body = renderWeightedPair(cat, j.seatIndex, j.locked);
-      else if (cat.helper === 'squad') body = renderWeightedSquad(cat, j.seatIndex, j.locked);
 
       const e = getCatEntry(j.seatIndex, cat.id);
       const boostBlocked = j.comoUsedByAct?.[cat.act] && j.comoUsedByAct[cat.act] !== cat.id;
 
       root.innerHTML = `<div class="flex-col gap-3">
         <div class="glass subcard flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2"><div style="width:36px;height:36px;border-radius:10px;background:${j.color};color:#07070c;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;">#${j.seatIndex + 1}</div><div><div class="flex items-center gap-2"><strong>${escapeHtml(seatDisplayName(j))}</strong><button class="btn btn-xs" onclick="openRenameModal(${j.seatIndex})">✏️</button><span class="pill pill-cyan">${done}/25</span></div><div class="muted-xs" style="font-size:10px;">Seat #${j.seatIndex + 1}</div></div></div>
+          <div class="flex items-center gap-2"><div style="width:36px;height:36px;border-radius:10px;background:${j.color};color:#07070f;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;">#${j.seatIndex + 1}</div><div><div class="flex items-center gap-2"><strong>${escapeHtml(seatDisplayName(j))}</strong><button class="btn btn-xs" onclick="openRenameModal(${j.seatIndex})">✏️</button><span class="pill pill-cyan">${done}/24</span></div><div class="muted-xs" style="font-size:10px;">Seat #${j.seatIndex + 1}</div></div></div>
           <div class="flex gap-1"><button class="btn btn-xs btn-cyan-soft" onclick="openCopyBallotModal()">📤 Copy Code</button><button class="btn btn-xs" onclick="ui.role='host'; ui.hostTab='tracker'; startHostNet(room.roomCode); renderApp();">← Main Screen</button></div>
         </div>
         <div class="glass subcard flex-col gap-2" style="padding:10px;">
@@ -2356,7 +2288,7 @@
           <div class="flex gap-1 scroll-x">${actCats.map(c => { const st = getCatStatus(j.seatIndex, c); return `<button class="btn btn-xs ${c.id === cat.id ? 'btn-cyan-soft' : ''}" onclick="selectJudgeCat('${c.id}')">${st === 'done' ? '✅' : st === 'partial' ? '🟡' : '⬜'} #${c.num} ${escapeHtml(c.badge)}</button>`; }).join('')}</div>
         </div>
         <div class="glass holo-border subcard flex flex-wrap items-center justify-between gap-2">
-          <div><div class="section-label">${escapeHtml(cat.act)} • #${cat.num}/25</div><h2 class="h3-title" style="font-size:18px;">${escapeHtml(cat.title)}</h2><p class="muted-xs" style="margin:2px 0 0;">${escapeHtml(cat.subtitle)}</p></div>
+          <div><div class="section-label">${escapeHtml(cat.act)} • #${cat.num}/24</div><h2 class="h3-title" style="font-size:18px;">${escapeHtml(cat.title)}</h2><p class="muted-xs" style="margin:2px 0 0;">${escapeHtml(cat.subtitle)}</p></div>
           ${(cat.mode === 'weighted' || cat.mode === 'weighted_soty') ? `<button ${j.locked || boostBlocked ? 'disabled' : ''} class="btn btn-sm ${e.boost ? 'btn-gold' : 'btn-gold-soft'}" onclick="toggleComoBoost('${cat.id}')">${e.boost ? '⚡ 2x ON' : boostBlocked ? `⚡ Used (${cat.act})` : '⚡ 2x Como Boost'}</button>` : ''}
         </div>
         ${body}
@@ -2367,7 +2299,7 @@
         bb.classList.remove('hidden');
         bb.innerHTML = `<div class="container flex items-center justify-between gap-2">
           <button ${!prevCat ? 'disabled' : ''} class="btn btn-sm" onclick="selectJudgeCat('${prevCat?.id || cat.id}')">◄ Prev</button>
-          <button class="btn btn-sm flex-1 ${j.locked ? 'btn-emerald' : 'btn-grad'}" style="max-width:260px;" onclick="toggleLockMyBallot()">${j.locked ? `✅ Locked (${done}/25)` : `🔒 Lock In (${done}/25)`}</button>
+          <button class="btn btn-sm flex-1 ${j.locked ? 'btn-emerald' : 'btn-grad'}" style="max-width:260px;" onclick="toggleLockMyBallot()">${j.locked ? `✅ Locked (${done}/24)` : `🔒 Lock In (${done}/24)`}</button>
           <button ${!nextCat ? 'disabled' : ''} class="btn btn-sm btn-cyan" onclick="selectJudgeCat('${nextCat?.id || cat.id}')">Next ►</button>
         </div>`;
       }
@@ -2394,6 +2326,165 @@
     function copyCat1ToCat3() { const c1 = [...(getCatEntry(ui.seatIndex, 'cat_1').ranked || [])]; if (!c1.length) return; updateMyCat('cat_3', () => ({ ranked: c1 }), 'copied #1 order into #3'); showToast('Copied order from #1!'); }
     function moveRank(catId, from, to) { const l = [...(getCatEntry(ui.seatIndex, catId).ranked || [])]; if (to < 0 || to >= l.length || from === to) return; const [m] = l.splice(from, 1); l.splice(to, 0, m); updateMyCat(catId, () => ({ ranked: l })); }
     function removeRank(catId, i) { const l = [...(getCatEntry(ui.seatIndex, catId).ranked || [])]; l.splice(i, 1); updateMyCat(catId, () => ({ ranked: l })); }
+
+    function renderJudgeRank4(cat, seatIdx, isLocked) {
+      const ranked = getCatEntry(seatIdx, cat.id).ranked || [];
+      const unranked = MSNZ_UNITS.filter(u => !ranked.includes(u));
+      return `<div class="grid grid-rank">
+        <div class="glass subcard flex-col gap-2"><strong class="section-label">Tap for #${ranked.length + 1} (${Math.max(1, 4 - ranked.length)}p)</strong>
+          <div class="grid grid-2">${unranked.map(u => `<button ${isLocked ? 'disabled' : ''} class="subcard text-center" style="padding:16px; font-weight:800;" onclick="appendUnit('${cat.id}','${u}')">${u.toUpperCase()}</button>`).join('')}</div>
+        </div>
+        <div class="glass subcard flex-col gap-2"><div class="flex justify-between"><strong class="section-label">My Dimension Ranking (${ranked.length}/4)</strong>${!isLocked && ranked.length ? `<button class="btn btn-xs btn-rose-soft" onclick="updateMyCat('${cat.id}', () => ({ ranked: [] }))">Clear</button>` : ''}</div>
+          ${ranked.map((lbl, i) => `<div class="subcard flex justify-between items-center"><strong style="font-size:13px;"><span style="color:var(--cyan); margin-right:6px;">#${i + 1}</span>${escapeHtml(lbl.toUpperCase())}</strong><div class="flex items-center gap-1"><span style="font-size:11px; color:var(--cyan); font-weight:800;">${4 - i}p</span>${!isLocked ? `<button class="btn btn-xs" onclick="moveRank('${cat.id}',${i},${i - 1})">▲</button><button class="btn btn-xs" onclick="moveRank('${cat.id}',${i},${i + 1})">▼</button><button class="btn btn-xs btn-rose-soft" onclick="removeRank('${cat.id}',${i})">✕</button>` : ''}</div></div>`).join('')}
+        </div>
+      </div>`;
+    }
+    function appendUnit(catId, u) { const cur = [...(getCatEntry(ui.seatIndex, catId).ranked || [])]; if (!cur.includes(u) && cur.length < 4) updateMyCat(catId, () => ({ ranked: [...cur, u] })); }
+
+    // TOP 15 SONG RANKING BUILDER (CAT 16, 17, 18)
+    function getSongPoolForTab(tab, catId) {
+      let base = [];
+      if (tab === '2026') {
+        base = PRESET_2026_SONGS.filter(s => ui.songGroupFilter === 'All' || s.group === ui.songGroupFilter).map(s => ({ title: s.title, badge: s.badge || '', group: s.group }));
+      } else if (tab === 'msnz') {
+        base = MSNZ_BEYOND_BEAUTY_SONGS.map(t => ({ title: t, badge: 'msnz', group: 'Beyond Beauty' }));
+      } else {
+        base = PRESET_ALLTIME_SONGS.map(t => ({ title: t, badge: '', group: 'All-Time' }));
+      }
+      const customs = (room.customSongs?.[catId] || []).map(t => ({ title: t, badge: 'Custom', group: 'Custom' }));
+      const q = (ui.songSearch || '').trim().toLowerCase();
+      return [...base, ...customs].filter(s => !q || s.title.toLowerCase().includes(q));
+    }
+
+    function renderJudgeRank15(cat, seatIdx, isLocked) {
+      const ranked = (getCatEntry(seatIdx, cat.id).ranked || []).slice(0, 15);
+      const isFull = ranked.length >= 15;
+      const rankMap = Object.fromEntries(ranked.map((t, i) => [normKey(t), i + 1]));
+      const songs = getSongPoolForTab(ui.songTab, cat.id);
+      return `<div class="flex-col gap-3">
+        <div class="glass subcard flex-col gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+              <strong class="section-label">My Top 15 Ladder</strong>
+              <span class="pill ${isFull ? 'pill-gold' : 'pill-cyan'}">${ranked.length} / 15 ranked</span>
+              ${isFull ? `<span class="pill pill-warn">Top 15 Full! Remove one to swap.</span>` : ''}
+            </div>
+            <div class="flex gap-1">
+              ${!isLocked && !isFull ? `<button class="btn btn-xs btn-cyan-soft" onclick="fillRemainingTop15('${cat.id}')">⚡ Fill Remaining</button>` : ''}
+              ${!isLocked && ranked.length ? `<button class="btn btn-xs btn-rose-soft" onclick="updateMyCat('${cat.id}', () => ({ ranked: [] }))">Clear</button>` : ''}
+            </div>
+          </div>
+          ${ranked.length ? `<div class="scroll-y flex-col gap-1" style="max-height:280px;">${ranked.map((lbl, i) => `
+            <div class="subcard flex justify-between items-center gap-2" style="padding:6px 10px;">
+              <div class="flex items-center gap-2 min-w-0">
+                ${!isLocked ? `<select class="select" style="padding:2px 4px; font-size:11px;" onchange="moveRank('${cat.id}',${i},parseInt(this.value,10))">${ranked.map((_, ri) => `<option value="${ri}" ${ri === i ? 'selected' : ''}>#${ri + 1}</option>`).join('')}</select>` : `<strong>#${i + 1}</strong>`}
+                <span class="truncate" style="font-size:12px; font-weight:700;">${escapeHtml(lbl)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span style="font-size:10px; font-weight:800; color:var(--cyan);">${16 - (i + 1)}P</span>
+                ${!isLocked ? `<button class="btn btn-xs" onclick="moveRank('${cat.id}',${i},${i - 1})">▲</button><button class="btn btn-xs" onclick="moveRank('${cat.id}',${i},${i + 1})">▼</button><button class="btn btn-xs btn-rose-soft" onclick="removeRank('${cat.id}',${i})">✕</button>` : ''}
+              </div>
+            </div>
+          `).join('')}</div>` : `<div class="muted-xs text-center" style="padding:14px;">Tap songs below to build your Top 15 (#1 = 15P down to #15 = 1P).</div>`}
+        </div>
+        <div class="glass subcard flex-col gap-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-1">
+              <button class="btn btn-xs ${ui.songTab === '2026' ? 'btn-cyan' : ''}" onclick="ui.songTab='2026'; ui.songGroupFilter='All'; renderJudgeScreen();">2026 Releases (17)</button>
+              <button class="btn btn-xs ${ui.songTab === 'msnz' ? 'btn-cyan' : ''}" onclick="ui.songTab='msnz'; renderJudgeScreen();">Beyond Beauty (6)</button>
+              <button class="btn btn-xs ${ui.songTab === 'alltime' ? 'btn-cyan' : ''}" onclick="ui.songTab='alltime'; renderJudgeScreen();">All-Time Classics</button>
+            </div>
+            <input id="song-search-inp" class="input" style="max-width:185px; padding:6px 10px; font-size:12px;" value="${escapeHtml(ui.songSearch)}" placeholder="Search songs..." ${noAutofillAttrs('song_search')}
+              oninput="ui.songSearch=this.value; renderJudgeScreen(); setTimeout(()=>{ const el=document.getElementById('song-search-inp'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } },0);" />
+          </div>
+          ${ui.songTab === '2026' ? `<div class="flex flex-wrap gap-1">${['All', 'LOVE&POP pt.1', 'LOVE&POP pt.2', 'Singles', 'Units'].map(g => `<button class="btn btn-xs ${ui.songGroupFilter === g ? 'btn-violet' : ''}" onclick="ui.songGroupFilter='${g}'; renderJudgeScreen();">${g}</button>`).join('')}</div>` : ''}
+          <div class="flex gap-1"><input id="custom-song-inp" class="input" style="padding:7px 10px;" placeholder="+ Add custom song" ${noAutofillAttrs('custom_song')} onkeydown="if(event.key==='Enter') addCustomSong('${cat.id}')" /><button ${isLocked ? 'disabled' : ''} class="btn btn-sm btn-cyan-soft" onclick="addCustomSong('${cat.id}')">Add</button></div>
+          <div class="grid grid-songs">${songs.map(s => {
+            const rk = rankMap[normKey(s.title)];
+            return `<button ${isLocked || (!rk && isFull) ? 'disabled' : ''} class="song-card ${rk ? 'ranked' : ''}" onclick="toggleRank15Song('${cat.id}','${escAttr(s.title)}')">
+              <div class="flex justify-between items-center gap-1"><strong class="truncate" style="font-size:12px;">${escapeHtml(s.title)}</strong>${rk ? `<span class="pill pill-gold" style="padding:1px 6px;">#${rk}</span>` : (s.badge ? `<span class="pill pill-cyan" style="padding:1px 5px; font-size:9px;">${escapeHtml(s.badge)}</span>` : '')}</div>
+              <div style="font-size:10px; color:var(--muted);">${escapeHtml(s.group)}</div>
+            </button>`;
+          }).join('')}</div>
+        </div>
+      </div>`;
+    }
+
+    function toggleRank15Song(catId, title) {
+      const cur = [...(getCatEntry(ui.seatIndex, catId).ranked || [])];
+      const idx = cur.findIndex(x => normKey(x) === normKey(title));
+      if (idx !== -1) cur.splice(idx, 1);
+      else {
+        if (cur.length >= 15) { showToast('Top 15 is full! Remove a song first.'); return; }
+        cur.push(title);
+      }
+      updateMyCat(catId, () => ({ ranked: cur }), `ranked ${cur.length}/15 in #${CAT_BY_ID[catId].num}`);
+    }
+    function fillRemainingTop15(catId) {
+      const cur = [...(getCatEntry(ui.seatIndex, catId).ranked || [])];
+      const pool = getSongPoolForTab(ui.songTab, catId).map(s => s.title);
+      for (const t of pool) {
+        if (cur.length >= 15) break;
+        if (!cur.some(x => normKey(x) === normKey(t))) cur.push(t);
+      }
+      updateMyCat(catId, () => ({ ranked: cur }), `filled ${cur.length}/15 in #${CAT_BY_ID[catId].num}`);
+    }
+    function addCustomSong(catId) {
+      const v = (document.getElementById('custom-song-inp')?.value || '').trim(); if (!v) return;
+      if (!room.customSongs[catId]) room.customSongs[catId] = [];
+      if (!room.customSongs[catId].includes(v)) room.customSongs[catId].push(v);
+      room.sharedRev = (room.sharedRev || 0) + 1;
+      queueAndSend(`shared:${catId}`, { type: 'SHARED_UPDATE', seatIndex: ui.seatIndex, customSongs: room.customSongs, sharedRev: room.sharedRev, activityText: `added "${v}"` });
+      if (catId === 'cat_19') slotItemIntoPodium(catId, { label: v });
+      else toggleRank15Song(catId, v);
+    }
+
+    function renderJudgeSoty(cat, seatIdx, isLocked) {
+      const p = getPodium(seatIdx, cat.id), slotted = {};
+      p.forEach((it, i) => { if (it) slotted[normKey(it.label)] = `#${i + 1}`; });
+      const songs = getSongPoolForTab(ui.songTab, 'cat_19');
+      return `<div class="flex-col gap-3">
+        ${renderPodiumHeader(cat, seatIdx, isLocked)}
+        <div class="glass subcard flex-col gap-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-1">
+              <button class="btn btn-xs ${ui.songTab === '2026' ? 'btn-cyan' : ''}" onclick="ui.songTab='2026'; ui.songGroupFilter='All'; renderJudgeScreen();">2026 Releases (17)</button>
+              <button class="btn btn-xs ${ui.songTab === 'msnz' ? 'btn-cyan' : ''}" onclick="ui.songTab='msnz'; renderJudgeScreen();">Beyond Beauty (6)</button>
+              <button class="btn btn-xs ${ui.songTab === 'alltime' ? 'btn-cyan' : ''}" onclick="ui.songTab='alltime'; renderJudgeScreen();">All-Time Classics</button>
+            </div>
+            <input id="song-search-inp" class="input" style="max-width:185px; padding:6px 10px; font-size:12px;" value="${escapeHtml(ui.songSearch)}" placeholder="Search songs..." ${noAutofillAttrs('soty_search')}
+              oninput="ui.songSearch=this.value; renderJudgeScreen(); setTimeout(()=>{ const el=document.getElementById('song-search-inp'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } },0);" />
+          </div>
+          ${ui.songTab === '2026' ? `<div class="flex flex-wrap gap-1">${['All', 'LOVE&POP pt.1', 'LOVE&POP pt.2', 'Singles', 'Units'].map(g => `<button class="btn btn-xs ${ui.songGroupFilter === g ? 'btn-violet' : ''}" onclick="ui.songGroupFilter='${g}'; renderJudgeScreen();">${g}</button>`).join('')}</div>` : ''}
+          <div class="flex gap-1"><input id="custom-song-inp" class="input" style="padding:7px 10px;" placeholder="+ Add custom song" ${noAutofillAttrs('soty_custom')} onkeydown="if(event.key==='Enter') addCustomSong('cat_19')" /><button ${isLocked ? 'disabled' : ''} class="btn btn-sm btn-cyan-soft" onclick="addCustomSong('cat_19')">Add</button></div>
+          <div class="grid grid-songs">${songs.map(s => `<button ${isLocked ? 'disabled' : ''} class="song-card ${slotted[normKey(s.title)] ? 'slotted' : ''}" onclick="slotItemIntoPodium('cat_19',{label:'${escAttr(s.title)}'})"><div class="flex justify-between items-center gap-1"><strong class="truncate" style="font-size:12px;">${escapeHtml(s.title)}</strong>${slotted[normKey(s.title)] ? `<span class="pill pill-gold" style="padding:1px 6px;">${slotted[normKey(s.title)]}</span>` : ''}</div><div style="font-size:10px; color:var(--muted);">${escapeHtml(s.group)}</div></button>`).join('')}</div>
+        </div>
+      </div>`;
+    }
+
+    // REFINED #9 BEST VARIETY SERIES (WEIGHTED TOP 3 + PRESETS + HIGHLIGHT NOTE)
+    function renderWeightedVariety(cat, seatIdx, isLocked) {
+      const slotted = {}; getPodium(seatIdx, cat.id).forEach((it, i) => { if (it) slotted[normKey(it.label)] = `#${i + 1}`; });
+      return `<div class="flex-col gap-3">
+        ${renderPodiumHeader(cat, seatIdx, isLocked)}
+        ${renderSharedPoolTray(cat, isLocked)}
+        <div class="glass subcard flex-col gap-3">
+          <strong class="section-label">🎬 Tap a Variety Series for Slot #${ui.activeSlotIdx + 1}</strong>
+          <div class="grid grid-songs">${VARIETY_PRESETS.map(v => `<button ${isLocked ? 'disabled' : ''} class="variety-card ${slotted[normKey(v)] ? 'slotted' : ''}" onclick="slotItemIntoPodium('cat_9',{label:'${escAttr(v)}',members:[...ui.builderMembers]})"><strong class="truncate" style="font-size:12px;">${escapeHtml(v)}</strong>${slotted[normKey(v)] ? `<span class="pill pill-gold">${slotted[normKey(v)]}</span>` : `<span style="color:var(--cyan);">+</span>`}</button>`).join('')}</div>
+          <div class="grid grid-resp-2">
+            <input class="input" value="${escapeHtml(ui.builderText)}" oninput="ui.builderText=this.value" placeholder="+ Custom show / episode" ${noAutofillAttrs('var_custom')} />
+            <input class="input" value="${escapeHtml(ui.builderNote)}" oninput="ui.builderNote=this.value" placeholder="Optional 1-line highlight note (shown on Reveal!)" ${noAutofillAttrs('var_note')} />
+          </div>
+          ${renderCollapsibleMemberPicker('Tag Member(s) — optional', isLocked)}
+          <button ${isLocked ? 'disabled' : ''} class="btn btn-cyan" onclick="submitVarietyCustom()">+ Add Custom Show to Slot #${ui.activeSlotIdx + 1}</button>
+        </div>
+      </div>`;
+    }
+    function submitVarietyCustom() {
+      const txt = ui.builderText.trim(); if (!txt) { showToast('Enter a show or tap a preset card.'); return; }
+      slotItemIntoPodium('cat_9', { label: txt, note: ui.builderNote.trim(), members: [...ui.builderMembers] });
+      ui.builderText = ''; ui.builderNote = ''; ui.builderMembers = []; ui.showOptionalMembers = false;
+    }
 
     function renderWeightedMembers(cat, seatIdx, isLocked) {
       const p = getPodium(seatIdx, cat.id), badgeMap = {};
@@ -2449,81 +2540,6 @@
       slotItemIntoPodium(catId, { label: names.length ? `${names.join(' × ')}${nick ? ` (${nick})` : ''}` : nick, members: [...ui.builderMembers] });
       ui.builderText = ''; ui.builderMembers = [];
     }
-
-    function renderWeightedSquad(cat, seatIdx, isLocked) {
-      return `<div class="flex-col gap-3">${renderPodiumHeader(cat, seatIdx, isLocked)}${renderSharedPoolTray(cat, isLocked)}
-        <div class="glass subcard flex-col gap-3"><div class="section-label">👥 Squad / Combo Builder</div>
-          <div class="flex flex-wrap gap-1">${SQUAD_PRESETS.map(sq => `<button ${isLocked ? 'disabled' : ''} class="btn btn-xs btn-cyan-soft" onclick="slotItemIntoPodium('${cat.id}',{label:'${escAttr(sq)}'})">${escapeHtml(sq)}</button>`).join('')}</div>
-          <input class="input" value="${escapeHtml(ui.builderText)}" oninput="ui.builderText=this.value" placeholder="Custom squad or combo moment" ${noAutofillAttrs('squad_txt')} />
-          ${renderCollapsibleMemberPicker('Tag Member(s) — optional', isLocked)}
-          <button ${isLocked ? 'disabled' : ''} class="btn btn-cyan" onclick="submitTaggedEntry('${cat.id}')">+ Add to Slot #${ui.activeSlotIdx + 1}</button>
-        </div></div>`;
-    }
-
-    function renderJudgeRankOrdered(cat, seatIdx, isLocked) {
-      const ranked = getCatEntry(seatIdx, cat.id).ranked || [];
-      const pool = [...new Set([...getPresetLabels(cat.preset), ...(room.customSongs?.[cat.id] || [])])];
-      const unranked = pool.filter(x => !ranked.includes(x)), maxPts = Math.max(pool.length, ranked.length);
-      return `<div class="grid grid-rank">
-        <div class="glass subcard flex-col gap-2"><strong class="section-label">Tap for #${ranked.length + 1} (${Math.max(1, maxPts - ranked.length)}p)</strong>
-          ${!isLocked && (cat.id === 'cat_18' || cat.id === 'cat_19') ? `<div class="flex gap-1"><input id="custom-song-inp" class="input" style="padding:7px 10px;" placeholder="+ Add custom track" ${noAutofillAttrs('custom_song')} onkeydown="if(event.key==='Enter') addCustomSong('${cat.id}')" /><button class="btn btn-sm btn-cyan-soft" onclick="addCustomSong('${cat.id}')">Add</button></div>` : ''}
-          <div class="flex-col gap-1 scroll-y">${unranked.map(x => `<button ${isLocked ? 'disabled' : ''} class="subcard text-left flex justify-between" style="padding:8px 10px;" onclick="appendOrdered('${cat.id}','${escAttr(x)}')"><strong style="font-size:12px;">${escapeHtml(x)}</strong><span style="color:var(--cyan);">+</span></button>`).join('')}</div>
-        </div>
-        <div class="glass subcard flex-col gap-2"><div class="flex justify-between"><strong class="section-label">My Ranking (${ranked.length}/${maxPts})</strong>${!isLocked && ranked.length ? `<button class="btn btn-xs btn-rose-soft" onclick="updateMyCat('${cat.id}', () => ({ ranked: [] }))">Reset</button>` : ''}</div>
-          <div class="scroll-y flex-col gap-1">${ranked.map((lbl, i) => `<div class="subcard flex justify-between items-center gap-2" style="padding:7px 9px;"><span class="truncate" style="font-size:12px; font-weight:700;"><strong style="color:var(--cyan); margin-right:5px;">#${i + 1}</strong>${escapeHtml(lbl)}</span><div class="flex items-center gap-1 shrink-0"><span style="font-size:10px; font-weight:800; color:var(--cyan);">${Math.max(1, maxPts - i)}p</span>${!isLocked ? `<button class="btn btn-xs" onclick="moveRank('${cat.id}',${i},${i - 1})">▲</button><button class="btn btn-xs" onclick="moveRank('${cat.id}',${i},${i + 1})">▼</button><button class="btn btn-xs btn-rose-soft" onclick="removeRank('${cat.id}',${i})">✕</button>` : ''}</div></div>`).join('')}</div>
-        </div>
-      </div>`;
-    }
-    function appendOrdered(catId, lbl) { const cur = [...(getCatEntry(ui.seatIndex, catId).ranked || [])]; if (!cur.includes(lbl)) updateMyCat(catId, () => ({ ranked: [...cur, lbl] }), `ranked #${cur.length + 1} in #${CAT_BY_ID[catId].num}`); }
-    function addCustomSong(catId) {
-      const v = (document.getElementById('custom-song-inp')?.value || '').trim(); if (!v) return;
-      if (!room.customSongs[catId]) room.customSongs[catId] = [];
-      if (!room.customSongs[catId].includes(v)) room.customSongs[catId].push(v);
-      room.sharedRev = (room.sharedRev || 0) + 1;
-      queueAndSend(`shared:${catId}`, { type: 'SHARED_UPDATE', seatIndex: ui.seatIndex, customSongs: room.customSongs, sharedRev: room.sharedRev, activityText: `added "${v}"` });
-      if (catId === 'cat_20') slotItemIntoPodium(catId, { label: v }); else appendOrdered(catId, v);
-    }
-
-    function renderJudgeSoty(cat, seatIdx, isLocked) {
-      const p = getPodium(seatIdx, cat.id), slotted = {};
-      p.forEach((it, i) => { if (it) slotted[normKey(it.label)] = `#${i + 1}`; });
-      let list = ui.sotyFilterTab === '2026' ? PRESET_2026_SONGS : ui.sotyFilterTab === 'msnz' ? MSNZ_SONGS : PRESET_ALLTIME_SONGS;
-      const q = (ui.sotySearch || '').trim().toLowerCase();
-      const filtered = [...new Set([...list, ...(room.customSongs?.cat_20 || [])])].filter(t => !q || t.toLowerCase().includes(q));
-      return `<div class="flex-col gap-3">
-        ${renderPodiumHeader(cat, seatIdx, isLocked)}
-        <div class="glass subcard flex-col gap-3">
-          <div class="flex flex-wrap justify-between items-center gap-2">
-            <div class="flex flex-wrap gap-1">
-              <button class="btn btn-xs ${ui.sotyFilterTab === '2026' ? 'btn-cyan' : ''}" onclick="ui.sotyFilterTab='2026'; renderJudgeScreen();">2026 Releases</button>
-              <button class="btn btn-xs ${ui.sotyFilterTab === 'msnz' ? 'btn-cyan' : ''}" onclick="ui.sotyFilterTab='msnz'; renderJudgeScreen();">Beyond Beauty (msnz)</button>
-              <button class="btn btn-xs ${ui.sotyFilterTab === 'alltime' ? 'btn-cyan' : ''}" onclick="ui.sotyFilterTab='alltime'; renderJudgeScreen();">All-Time Classics</button>
-            </div>
-            <input id="soty-search-inp" class="input" style="max-width:190px; padding:6px 10px; font-size:12px;" value="${escapeHtml(ui.sotySearch)}" placeholder="Search songs..." ${noAutofillAttrs('soty_search')}
-              oninput="ui.sotySearch=this.value; renderJudgeScreen(); setTimeout(()=>{ const el=document.getElementById('soty-search-inp'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } },0);" />
-          </div>
-          <div class="flex gap-1"><input id="custom-song-inp" class="input" style="padding:7px 10px;" placeholder="+ Add custom song" ${noAutofillAttrs('soty_custom')} onkeydown="if(event.key==='Enter') addCustomSong('cat_20')" /><button ${isLocked ? 'disabled' : ''} class="btn btn-sm btn-cyan-soft" onclick="addCustomSong('cat_20')">Add</button></div>
-          <div class="grid grid-songs">${filtered.map(t => `<button ${isLocked ? 'disabled' : ''} class="song-card ${slotted[normKey(t)] ? 'slotted' : ''}" onclick="slotItemIntoPodium('cat_20',{label:'${escAttr(t)}'})"><div class="flex justify-between items-center gap-1"><strong class="truncate" style="font-size:13px;">${escapeHtml(t)}</strong>${slotted[normKey(t)] ? `<span class="pill pill-gold" style="padding:1px 6px;">${slotted[normKey(t)]}</span>` : ''}</div></button>`).join('')}</div>
-        </div>
-      </div>`;
-    }
-
-    function renderJudgeConsensus(cat, seatIdx, isLocked) {
-      const slate = room.sharedDrafts?.[cat.id] || [], scores = getCatEntry(seatIdx, cat.id).scores || {};
-      return `<div class="glass subcard flex-col gap-3">
-        <div class="flex flex-wrap gap-2"><input id="consensus-inp" class="input flex-1" placeholder="+ Add Show / Series" ${noAutofillAttrs('series_nom')} onkeydown="if(event.key==='Enter') addConsensusNom('${cat.id}')" /><button ${isLocked ? 'disabled' : ''} class="btn btn-sm btn-violet" onclick="addConsensusNom('${cat.id}')">+ Add</button><button class="btn btn-sm ${ui.scoreHalfStep ? 'btn-cyan' : ''}" onclick="ui.scoreHalfStep=!ui.scoreHalfStep; renderJudgeScreen();">.5 Step ${ui.scoreHalfStep ? 'ON' : 'OFF'}</button></div>
-        <div class="grid grid-resp-2">${slate.map(nom => { const cur = scores[nom]; return `<div class="subcard flex-col gap-2"><div class="flex justify-between items-center"><strong class="truncate" style="font-size:13px;">${escapeHtml(nom)}</strong><strong style="color:var(--cyan);">${cur !== undefined ? Number(cur).toFixed(1) : '—'}</strong></div><div class="flex flex-wrap gap-1">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => { const val = ui.scoreHalfStep && n < 10 ? n + 0.5 : n; return `<button ${isLocked ? 'disabled' : ''} class="btn btn-xs ${cur === val ? 'btn-cyan' : ''}" onclick="setConsensusScore('${cat.id}','${escAttr(nom)}',${val})">${val}</button>`; }).join('')}</div></div>`; }).join('')}</div>
-      </div>`;
-    }
-    function addConsensusNom(catId) {
-      const v = (document.getElementById('consensus-inp')?.value || '').trim(); if (!v) return;
-      if (!room.sharedDrafts[catId]) room.sharedDrafts[catId] = [];
-      if (!room.sharedDrafts[catId].includes(v)) room.sharedDrafts[catId].push(v);
-      room.sharedRev = (room.sharedRev || 0) + 1;
-      queueAndSend(`shared:${catId}`, { type: 'SHARED_UPDATE', seatIndex: ui.seatIndex, sharedDrafts: room.sharedDrafts, sharedRev: room.sharedRev, activityText: `nominated "${v}"` });
-      renderJudgeScreen();
-    }
-    function setConsensusScore(catId, nom, val) { updateMyCat(catId, c => ({ ...c, scores: { ...(c.scores || {}), [nom]: val } }), `rated "${nom}" ${val}/10`); }
 
     /***************************************************************************
      * 10. HEADER & BOOTSTRAP
