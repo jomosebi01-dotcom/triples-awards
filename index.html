@@ -415,6 +415,53 @@
       0% { opacity: 0; transform: translateX(28px) scale(0.92); }
       100% { opacity: 1; transform: translateX(0) scale(1); }
     }
+    .reveal-strip-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: 14px;
+      background: rgba(15, 16, 30, 0.88);
+      border: 1.5px solid var(--border-strong);
+      min-width: 170px; max-width: 260px;
+      animation: popIn 0.35s var(--ease) forwards;
+    }
+    .reveal-strip-item.bronze { border-color: rgba(205,127,50,0.68); background: linear-gradient(135deg, rgba(205,127,50,0.14), rgba(15,16,30,0.92)); }
+    .reveal-strip-item.silver { border-color: rgba(203,213,225,0.75); background: linear-gradient(135deg, rgba(203,213,225,0.16), rgba(15,16,30,0.92)); }
+    .reveal-strip-item.gold   { border-color: var(--gold); background: linear-gradient(135deg, rgba(255,209,102,0.18), rgba(15,16,30,0.94)); }
+
+    .reveal-countdown-track {
+      width: 100%; height: 6px; border-radius: 99px;
+      background: rgba(255,255,255,0.08); overflow: hidden;
+    }
+    .reveal-countdown-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--lavender), var(--gold));
+      border-radius: 99px;
+      transition: width linear;
+    }
+    .drumroll-stage {
+      padding: 46px 20px; border-radius: 20px;
+      border: 1.5px solid rgba(255,209,102,0.45);
+      background: radial-gradient(circle at 50% 45%, rgba(255,209,102,0.16), rgba(12,13,24,0.92) 70%);
+      text-align: center;
+      animation: drumPulse 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes drumPulse {
+      0% { box-shadow: 0 0 24px rgba(255,209,102,0.16); transform: scale(0.995); }
+      100% { box-shadow: 0 0 54px rgba(255,209,102,0.42); transform: scale(1.01); }
+    }
+    .next-cat-pulse {
+      animation: hypePulse 1.8s ease-in-out infinite;
+    }
+    .spotlight-enter {
+      animation: popIn 0.45s var(--ease) forwards;
+    }
+    .step-chip {
+      padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      border: 1px solid var(--border); color: var(--dim);
+      background: rgba(255,255,255,0.03);
+    }
+    .step-chip.done { color: #6ee7b7; border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.1); }
+    .step-chip.active { color: #09090f; border-color: var(--cyan); background: var(--cyan); box-shadow: 0 0 14px rgba(0,229,255,0.35); }
+    .step-chip.active.gold { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 16px rgba(255,209,102,0.45); }
 
     /* 3D Objekt Card */
     .obj-scene { perspective: 1200px; user-select: none; touch-action: none; }
@@ -1077,7 +1124,7 @@
 
       // Reveal state
       revealCatId: 'cat_1',
-      revealStepByCat: {},         // { [catId]: 0|1|2|3 }
+      revealStepByCat: {},         // legacy fallback map
       preshowView: 'podium',       // 'podium' | 'judges'
       showFullStandings: false,
       merges: {},                  // { [catId]: { [fromKey]: { toKey, toLabel } } }
@@ -1151,6 +1198,243 @@
           judgeLocked: state.judgeLocked
         }));
       } catch {}
+    }
+
+    /* =====================================================================
+     * 6B. DETERMINISTIC REVEAL STAGE STATE MACHINE & WEB AUDIO CHIMES
+     * ===================================================================== */
+    const REVEAL_SPEEDS = {
+      fast:     { place: 2200, drumroll: 1200, grand: 2800 },
+      normal:   { place: 3600, drumroll: 1800, grand: 4200 },
+      dramatic: { place: 5200, drumroll: 2600, grand: 5400 }
+    };
+
+    const revealState = {
+      catIndex: 0,
+      queue: [],
+      cursor: -1,
+      autoPlay: false,
+      paused: false,
+      speed: 'normal',
+      muted: false,
+      lastAdvanceTs: 0,
+      stepDurationMs: 0,
+      stepStartedAt: 0,
+      remainingMs: 0,
+      timers: []
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (revealState.muted) return null;
+      try {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch { return null; }
+    }
+    function playRevealChime(kind) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const beep = (freq, start, dur, type = 'sine', gainVal = 0.08) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + start);
+          g.gain.setValueAtTime(0.0001, now + start);
+          g.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + start); osc.stop(now + start + dur + 0.02);
+        };
+        if (kind === 'place') {
+          beep(523.25, 0, 0.22, 'triangle', 0.07);
+          beep(659.25, 0.09, 0.28, 'triangle', 0.06);
+        } else if (kind === 'drumroll') {
+          for (let i = 0; i < 6; i++) beep(140 + i * 18, i * 0.16, 0.11, 'sine', 0.05);
+        } else if (kind === 'grand') {
+          beep(523.25, 0, 0.4, 'triangle', 0.09);
+          beep(659.25, 0.1, 0.45, 'triangle', 0.08);
+          beep(783.99, 0.2, 0.55, 'triangle', 0.08);
+          beep(1046.5, 0.32, 0.75, 'sine', 0.09);
+        }
+      } catch {}
+    }
+
+    function clearAllRevealTimers() {
+      revealState.timers.forEach(id => { try { clearTimeout(id); } catch {} });
+      revealState.timers = [];
+    }
+
+    function buildRevealQueue(cat, ranked) {
+      if (!ranked || !ranked.length) return [];
+      const rankLabelFor = (entry, fallback) => {
+        const tied = ranked.filter(r => r.score === entry.score).length > 1;
+        return tied ? `TIED #${entry.rank}` : fallback;
+      };
+      const tierFor = rank => rank === 1 ? 'gold' : rank === 2 ? 'silver' : 'bronze';
+      const q = [];
+
+      if (cat.type === 'member_top6' && state.preshowView === 'podium') {
+        const top = ranked.slice(0, 6);
+        for (let i = top.length - 1; i >= 1; i--) {
+          const e = top[i];
+          const fb = e.rank === 2 ? '2ND PLACE' : e.rank === 3 ? '3RD PLACE' : `#${e.rank} PLACE`;
+          q.push({ kind: 'place', rankLabel: rankLabelFor(e, fb), tier: tierFor(e.rank), entry: e });
+        }
+        q.push({ kind: 'drumroll', label: 'AND THE WINNER IS...' });
+        q.push({ kind: 'place', rankLabel: rankLabelFor(top[0], '1ST PLACE'), tier: 'gold', isGrand: true, entry: top[0] });
+        q.push({ kind: 'complete' });
+        return q;
+      }
+
+      if (ranked.length >= 3) {
+        q.push({ kind: 'place', rankLabel: rankLabelFor(ranked[2], '3RD PLACE'), tier: 'bronze', entry: ranked[2] });
+        q.push({ kind: 'place', rankLabel: rankLabelFor(ranked[1], '2ND PLACE'), tier: 'silver', entry: ranked[1] });
+        q.push({ kind: 'drumroll', label: 'AND THE WINNER IS...' });
+        q.push({ kind: 'place', rankLabel: rankLabelFor(ranked[0], '1ST PLACE'), tier: 'gold', isGrand: true, entry: ranked[0] });
+        q.push({ kind: 'complete' });
+      } else if (ranked.length === 2) {
+        q.push({ kind: 'place', rankLabel: rankLabelFor(ranked[1], '2ND PLACE'), tier: 'silver', entry: ranked[1] });
+        q.push({ kind: 'drumroll', label: 'AND THE WINNER IS...' });
+        q.push({ kind: 'place', rankLabel: rankLabelFor(ranked[0], '1ST PLACE'), tier: 'gold', isGrand: true, entry: ranked[0] });
+        q.push({ kind: 'complete' });
+      } else {
+        q.push({ kind: 'drumroll', label: 'AND THE WINNER IS...' });
+        q.push({ kind: 'place', rankLabel: '1ST PLACE', tier: 'gold', isGrand: true, entry: ranked[0] });
+        q.push({ kind: 'complete' });
+      }
+      return q;
+    }
+
+    function openRevealCategory(idx) {
+      clearAllRevealTimers();
+      const safeIdx = Math.max(0, Math.min(CATEGORIES.length - 1, idx));
+      const cat = CATEGORIES[safeIdx];
+      state.revealCatId = cat.id;
+      state.showFullStandings = false;
+      const ranked = computeResults(cat);
+      revealState.catIndex = safeIdx;
+      revealState.queue = buildRevealQueue(cat, ranked);
+      revealState.cursor = -1;
+      revealState.autoPlay = false;
+      revealState.paused = false;
+      revealState.stepDurationMs = 0;
+      revealState.stepStartedAt = 0;
+      revealState.remainingMs = 0;
+      revealState.lastAdvanceTs = 0;
+      renderHost();
+    }
+
+    function durationForStep(step) {
+      const sp = REVEAL_SPEEDS[revealState.speed] || REVEAL_SPEEDS.normal;
+      if (!step) return sp.place;
+      if (step.kind === 'drumroll') return sp.drumroll;
+      if (step.isGrand) return sp.grand;
+      return sp.place;
+    }
+
+    function scheduleCurrentStep(ms) {
+      clearAllRevealTimers();
+      if (!revealState.autoPlay || revealState.paused) return;
+      const step = revealState.queue[revealState.cursor];
+      if (!step || step.kind === 'complete') {
+        revealState.autoPlay = false;
+        return;
+      }
+      revealState.stepDurationMs = ms;
+      revealState.stepStartedAt = Date.now();
+      revealState.remainingMs = ms;
+      const tid = setTimeout(() => {
+        if (revealState.autoPlay && !revealState.paused) advanceRevealStep(true);
+      }, ms);
+      revealState.timers.push(tid);
+      // Animate countdown bar after DOM paint
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const bar = document.getElementById('reveal-countdown-bar');
+          if (bar && revealState.autoPlay && !revealState.paused) {
+            bar.style.transition = `width ${ms}ms linear`;
+            bar.style.width = '100%';
+          }
+        });
+      });
+    }
+
+    function advanceRevealStep(isAuto = false) {
+      const now = Date.now();
+      if (!isAuto && now - revealState.lastAdvanceTs < 240) return;
+      revealState.lastAdvanceTs = now;
+      if (revealState.cursor >= revealState.queue.length - 1) return;
+
+      clearAllRevealTimers();
+      revealState.cursor += 1;
+      const step = revealState.queue[revealState.cursor];
+
+      if (step?.kind === 'place') {
+        if (step.isGrand) {
+          fireConfetti();
+          playRevealChime('grand');
+        } else {
+          playRevealChime('place');
+        }
+      } else if (step?.kind === 'drumroll') {
+        playRevealChime('drumroll');
+      } else if (step?.kind === 'complete') {
+        revealState.autoPlay = false;
+        revealState.paused = false;
+        revealState.remainingMs = 0;
+        revealState.stepDurationMs = 0;
+      }
+
+      renderHost();
+
+      if (revealState.autoPlay && !revealState.paused && step && step.kind !== 'complete') {
+        scheduleCurrentStep(durationForStep(step));
+      }
+    }
+
+    function startAutoPlayReveal() {
+      if (!revealState.queue.length) return;
+      revealState.autoPlay = true;
+      revealState.paused = false;
+      if (revealState.cursor < 0) {
+        advanceRevealStep(true);
+      } else if (revealState.queue[revealState.cursor]?.kind !== 'complete') {
+        scheduleCurrentStep(revealState.remainingMs > 100 ? revealState.remainingMs : durationForStep(revealState.queue[revealState.cursor]));
+        renderHost();
+      }
+    }
+
+    function togglePauseReveal() {
+      if (!revealState.autoPlay) return;
+      if (!revealState.paused) {
+        clearAllRevealTimers();
+        const elapsed = Date.now() - revealState.stepStartedAt;
+        revealState.remainingMs = Math.max(150, revealState.stepDurationMs - elapsed);
+        revealState.paused = true;
+        renderHost();
+      } else {
+        revealState.paused = false;
+        renderHost();
+        scheduleCurrentStep(revealState.remainingMs > 100 ? revealState.remainingMs : durationForStep(revealState.queue[revealState.cursor]));
+      }
+    }
+
+    function skipRevealToComplete() {
+      clearAllRevealTimers();
+      revealState.autoPlay = false;
+      revealState.paused = false;
+      revealState.remainingMs = 0;
+      if (revealState.queue.length) {
+        revealState.cursor = revealState.queue.length - 1;
+        fireConfetti();
+      }
+      renderHost();
     }
 
     function setupBroadcast(code) {
@@ -1651,24 +1935,59 @@
       const prev = idx > 0 ? CATEGORIES[idx - 1] : null;
       const next = idx < CATEGORIES.length - 1 ? CATEGORIES[idx + 1] : null;
       const results = computeResults(cat);
+      if (revealState.catIndex !== idx || (results.length > 0 && !revealState.queue.length)) {
+        // Ensure queue is synced without resetting mid-reveal
+        revealState.catIndex = idx;
+        revealState.queue = buildRevealQueue(cat, results);
+        if (revealState.cursor >= revealState.queue.length) revealState.cursor = revealState.queue.length - 1;
+      }
       const fuzzy = findFuzzySuggestions(cat.id);
+      const q = revealState.queue;
+      const cur = revealState.cursor;
+      const activeStep = cur >= 0 ? q[cur] : null;
+      const isComplete = activeStep?.kind === 'complete';
+      const revealedPlaces = cur >= 0 ? q.slice(0, cur + 1).filter(s => s.kind === 'place') : [];
+      const judgesList = Object.values(state.judges);
 
       const firstGroup  = results.filter(r => r.rank === 1);
       const secondGroup = results.filter(r => r.rank === 2);
       const thirdGroup  = results.filter(r => r.rank === 3);
       const restList    = results.filter(r => r.rank > 3);
 
-      const rawStep = state.revealStepByCat[cat.id] || 0;
-      const has3rd = thirdGroup.length > 0;
-      const has2nd = secondGroup.length > 0;
-      const nextStepLabel = () => {
-        if (rawStep === 0) return has3rd ? '🥉 Reveal 3rd Place' : has2nd ? '🥈 Reveal 2nd Place' : '👑 REVEAL 1ST PLACE';
-        if (rawStep === 1) return has2nd ? '🥈 Reveal 2nd Place' : '👑 REVEAL 1ST PLACE';
-        if (rawStep === 2) return '👑 REVEAL 1ST PLACE';
-        return '👑 Revealed';
-      };
+      const pctFrozen = (revealState.paused && revealState.stepDurationMs > 0)
+        ? Math.min(100, Math.max(0, Math.round(((revealState.stepDurationMs - revealState.remainingMs) / revealState.stepDurationMs) * 100)))
+        : 0;
 
-      const judgesList = Object.values(state.judges);
+      // Step indicator chips
+      const stepChipsHtml = q.length ? `
+        <div class="flex flex-wrap items-center justify-center gap-1">
+          ${q.map((st, si) => {
+            const label = st.kind === 'place' ? st.rankLabel.replace(' PLACE','') : st.kind === 'drumroll' ? 'DRUMROLL' : 'RESULTS';
+            const cls = si < cur ? 'done' : si === cur ? (st.isGrand ? 'active gold' : 'active') : '';
+            return `<span class="step-chip ${cls}">${esc(label)}</span>`;
+          }).join('')}
+        </div>
+      ` : '';
+
+      // Persistent "Revealed So Far" mini-strip so 3rd stays visible when 2nd appears!
+      const stripHtml = (!isComplete && revealedPlaces.length > 0 && cur >= 0) ? `
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="eyebrow" style="color:var(--muted); margin-right:4px;">Revealed So Far:</span>
+          ${revealedPlaces.map(rp => {
+            const e = rp.entry;
+            const m = e.members?.length === 1 ? MEMBER_BY_ID[e.members[0]] : null;
+            return `<div class="reveal-strip-item ${rp.tier}">
+              ${m ? renderMiniThumb(m, `${cat.id}|${e.key}|${m.id}`) : `<span class="pill ${rp.tier==='gold'?'pill-gold':rp.tier==='silver'?'pill-silver':'pill-bronze'}">${rp.tier==='gold'?'👑':rp.tier==='silver'?'🥈':'🥉'}</span>`}
+              <div class="min-w-0 flex-1">
+                <div style="font-size:9px; font-weight:900; color:${rp.tier==='gold'?'var(--gold)':rp.tier==='silver'?'#e2e8f0':'#f3c497'};">${esc(rp.rankLabel)}</div>
+                <div class="truncate" style="font-size:12px; font-weight:800;">${esc(e.label)}</div>
+                <div class="muted font-mono" style="font-size:10px;">${e.score} PTS</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      ` : '';
+
       let stageHtml = '';
 
       if (!results.length) {
@@ -1695,51 +2014,69 @@
             }).join('')}
           </div>
         `;
-      } else if (rawStep === 0) {
+      } else if (cur === -1) {
         stageHtml = `
           <div class="glass-sub text-center flex-col items-center gap-4" style="padding:46px 20px; border-color:rgba(0,229,255,0.35);">
             <div style="font-size:48px;">✉️</div>
             <div class="eyebrow">Sealed Envelope · ${judgesList.length} Judge${judgesList.length===1?'':'s'} Voted · ${results.length} Nominee${results.length===1?'':'s'}</div>
-            <div style="font-size:24px; font-weight:900;">Ready for the Podium Reveal!</div>
-            <p class="muted" style="max-width:440px; margin:0;">Reveal 3rd Place, then 2nd Place, before unlocking the 3D holographic 1st Place Grand Objekt Reveal.</p>
-            <div class="flex flex-wrap justify-center gap-2">
-              <button type="button" class="btn btn-lg ${has3rd||has2nd?'btn-cyan':'btn-hype'}" data-action="advance-reveal">${nextStepLabel()}</button>
+            <div style="font-size:24px; font-weight:900;">${esc(cat.title)}</div>
+            <p class="muted" style="max-width:460px; margin:0;">${esc(cat.subtitle || 'Hit Play to run the automated reveal sequence for this category, or step manually.')}</p>
+            <div class="flex flex-wrap justify-center gap-2" style="margin-top:4px;">
+              <button type="button" class="btn btn-lg btn-hype" data-action="play-category">▶ Play Category Reveal</button>
+              <button type="button" class="btn btn-lg btn-cyan-soft" data-action="advance-reveal">Step Manually →</button>
               <button type="button" class="btn btn-sm" data-action="skip-reveal">Skip to Full Results</button>
             </div>
           </div>
         `;
+      } else if (activeStep.kind === 'drumroll') {
+        stageHtml = `
+          <div class="flex-col gap-4">
+            ${stripHtml}
+            <div class="drumroll-stage">
+              <div style="font-size:50px;">🥁</div>
+              <div class="eyebrow" style="color:var(--gold); margin-top:8px;">HOLD EVERYTHING...</div>
+              <div style="font-size:28px; font-weight:900; margin-top:6px;" class="grad-text">${esc(activeStep.label)}</div>
+            </div>
+          </div>
+        `;
+      } else if (activeStep.kind === 'place') {
+        const it = activeStep.entry;
+        const tier = activeStep.tier;
+        const pillCls = tier === 'gold' ? 'pill-gold' : tier === 'silver' ? 'pill-silver' : 'pill-bronze';
+        const icon = tier === 'gold' ? '👑' : tier === 'silver' ? '🥈' : '🥉';
+        stageHtml = `
+          <div class="flex-col gap-4">
+            ${stripHtml}
+            <div class="podium-slot podium-slot-${tier} revealed spotlight-enter" style="max-width:${activeStep.isGrand?'560px':'440px'}; width:100%; margin:0 auto; padding:26px 20px;">
+              <span class="pill ${pillCls}" style="font-size:12px; padding:5px 14px;">${icon} ${esc(activeStep.rankLabel)}</span>
+              ${renderPodiumVisual(it, cat, tier, Boolean(activeStep.isGrand))}
+              ${renderPodiumCardMeta(it, tier)}
+            </div>
+          </div>
+        `;
       } else {
-        const show3 = rawStep >= 1 && has3rd;
-        const show2 = rawStep >= 2 && has2nd;
-        const show1 = rawStep >= 3 && firstGroup.length > 0;
-
+        // complete phase: full podium + full standings table
         stageHtml = `
           <div class="flex-col gap-4">
             <div class="podium-grid">
-              <!-- BRONZE: 3RD PLACE -->
-              <div class="podium-slot podium-slot-bronze ${show3 ? 'revealed' : 'sealed'}">
+              <div class="podium-slot podium-slot-bronze ${thirdGroup.length ? 'revealed' : 'sealed'}">
                 <span class="pill pill-bronze">🥉 3RD PLACE${thirdGroup.length > 1 ? ' · TIE' : ''}</span>
-                ${show3 ? `<div class="flex flex-wrap justify-center gap-3">${thirdGroup.map(it => `<div class="flex-col items-center gap-2">${renderPodiumVisual(it, cat, 'bronze', false)}${renderPodiumCardMeta(it, 'bronze')}</div>`).join('')}</div>`
-                        : `<div class="muted" style="font-size:12px;">${has3rd ? 'Waiting to reveal...' : '—'}</div>`}
+                ${thirdGroup.length ? `<div class="flex flex-wrap justify-center gap-3">${thirdGroup.map(it => `<div class="flex-col items-center gap-2">${renderPodiumVisual(it, cat, 'bronze', false)}${renderPodiumCardMeta(it, 'bronze')}</div>`).join('')}</div>`
+                                    : `<div class="muted" style="font-size:12px;">—</div>`}
               </div>
-
-              <!-- GOLD: 1ST PLACE -->
-              <div class="podium-slot podium-slot-gold ${show1 ? 'revealed' : 'sealed'}">
+              <div class="podium-slot podium-slot-gold ${firstGroup.length ? 'revealed' : 'sealed'}">
                 <span class="pill pill-gold">👑 1ST PLACE WINNER${firstGroup.length > 1 ? ' · TIE' : ''}</span>
-                ${show1 ? `<div class="flex flex-wrap justify-center gap-4">${firstGroup.map(it => `<div class="flex-col items-center gap-2">${renderPodiumVisual(it, cat, 'gold', true)}${renderPodiumCardMeta(it, 'gold')}</div>`).join('')}</div>
-                           <button type="button" class="btn btn-xs btn-gold-soft" data-action="replay-1st">✨ Replay 1st Reveal</button>`
-                        : `<div class="text-center flex-col items-center gap-2" style="padding:20px 0;"><div style="font-size:44px; opacity:0.55;">👑</div><div class="muted">Locked until final reveal...</div></div>`}
+                ${firstGroup.length ? `<div class="flex flex-wrap justify-center gap-4">${firstGroup.map(it => `<div class="flex-col items-center gap-2">${renderPodiumVisual(it, cat, 'gold', true)}${renderPodiumCardMeta(it, 'gold')}</div>`).join('')}</div>`
+                                    : `<div class="muted">—</div>`}
               </div>
-
-              <!-- SILVER: 2ND PLACE -->
-              <div class="podium-slot podium-slot-silver ${show2 ? 'revealed' : 'sealed'}">
+              <div class="podium-slot podium-slot-silver ${secondGroup.length ? 'revealed' : 'sealed'}">
                 <span class="pill pill-silver">🥈 2ND PLACE${secondGroup.length > 1 ? ' · TIE' : ''}</span>
-                ${show2 ? `<div class="flex flex-wrap justify-center gap-3">${secondGroup.map(it => `<div class="flex-col items-center gap-2">${renderPodiumVisual(it, cat, 'silver', false)}${renderPodiumCardMeta(it, 'silver')}</div>`).join('')}</div>`
-                        : `<div class="muted" style="font-size:12px;">${has2nd ? 'Waiting to reveal...' : '—'}</div>`}
+                ${secondGroup.length ? `<div class="flex flex-wrap justify-center gap-3">${secondGroup.map(it => `<div class="flex-col items-center gap-2">${renderPodiumVisual(it, cat, 'silver', false)}${renderPodiumCardMeta(it, 'silver')}</div>`).join('')}</div>`
+                                     : `<div class="muted" style="font-size:12px;">—</div>`}
               </div>
             </div>
 
-            ${rawStep >= 3 && restList.length > 0 ? `
+            ${restList.length > 0 ? `
               <div class="glass-sub flex-col gap-2">
                 <div class="flex justify-between items-center">
                   <strong class="eyebrow">Full Standings (#4–#${results.length})</strong>
@@ -1774,10 +2111,12 @@
                 🧹 Merge Duplicates${fuzzy.length ? ` (${fuzzy.length}!)` : ''}
               </button>
             </div>
-            <div class="flex flex-wrap gap-1">
+            <div class="flex flex-wrap items-center gap-1">
+              ${['fast','normal','dramatic'].map(sp => `<button type="button" class="btn btn-xs ${revealState.speed===sp?'btn-cyan':'btn-cyan-soft'}" data-action="set-reveal-speed" data-speed="${sp}">${sp[0].toUpperCase()+sp.slice(1)}</button>`).join('')}
+              <button type="button" class="btn btn-xs" data-action="toggle-mute">${revealState.muted ? '🔇 Muted' : '🔊 Chimes'}</button>
               ${cat.type === 'member_top6' ? `
-                <button type="button" class="btn btn-xs ${state.preshowView==='podium'?'btn-cyan':''}" data-action="set-preshow-view" data-view="podium">Combined Top 6 Podium</button>
-                <button type="button" class="btn btn-xs ${state.preshowView==='judges'?'btn-lav':''}" data-action="set-preshow-view" data-view="judges">Judge Top 6 Showcases</button>
+                <button type="button" class="btn btn-xs ${state.preshowView==='podium'?'btn-cyan':''}" data-action="set-preshow-view" data-view="podium">Combined Top 6</button>
+                <button type="button" class="btn btn-xs ${state.preshowView==='judges'?'btn-lav':''}" data-action="set-preshow-view" data-view="judges">Judge Showcases</button>
               ` : ''}
               <select class="select" data-change="jump-reveal-cat">
                 ${CATEGORIES.map(c => `<option value="${c.id}" ${c.id===cat.id?'selected':''}>#${c.num} ${esc(c.title)}</option>`).join('')}
@@ -1793,16 +2132,26 @@
               </div>
               <span class="pill pill-lav">${results.length} Nominees</span>
             </div>
+
+            ${cur >= 0 ? stepChipsHtml : ''}
+            ${revealState.autoPlay && cur >= 0 && !isComplete ? `
+              <div class="reveal-countdown-track">
+                <div id="reveal-countdown-bar" class="reveal-countdown-fill" style="width:${pctFrozen}%;"></div>
+              </div>
+            ` : ''}
+
             ${stageHtml}
+
             <div class="flex flex-wrap items-center justify-between gap-2" style="border-top:1px solid var(--border); padding-top:14px;">
               <div>${prev ? `<button type="button" class="btn btn-sm" data-action="select-reveal-cat" data-cat="${prev.id}">← #${prev.num}</button>` : ''}</div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" class="btn btn-sm" data-action="replay-category">↺ Replay</button>
-                <button type="button" class="btn btn-sm btn-cyan-soft" data-action="skip-reveal">Skip to Full</button>
-                ${rawStep < 3 && results.length > 0 ? `<button type="button" class="btn btn-lg ${rawStep===2 || (!has3rd && !has2nd) ? 'btn-hype' : 'btn-grad'}" data-action="advance-reveal">${nextStepLabel()}</button>` : ''}
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                ${cur >= 0 ? `<button type="button" class="btn btn-sm" data-action="replay-category">↺ Replay</button>` : ''}
+                ${revealState.autoPlay && !isComplete ? `<button type="button" class="btn btn-sm btn-gold-soft" data-action="toggle-pause">${revealState.paused ? '▶ Resume' : '⏸ Pause'}</button>` : ''}
+                ${!isComplete && results.length > 0 ? `<button type="button" class="btn btn-sm btn-cyan-soft" data-action="advance-reveal">Next Step →</button>` : ''}
+                ${!isComplete && results.length > 0 ? `<button type="button" class="btn btn-sm" data-action="skip-reveal">Show All</button>` : ''}
               </div>
-              <div>${next ? `<button type="button" class="btn btn-sm btn-cyan-soft" data-action="select-reveal-cat" data-cat="${next.id}">#${next.num} →</button>`
-                         : `<button type="button" class="btn btn-sm btn-gold" data-action="host-screen" data-screen="finale">Finale →</button>`}</div>
+              <div>${next ? `<button type="button" class="btn btn-sm ${isComplete?'btn-gold next-cat-pulse':'btn-cyan-soft'}" data-action="select-reveal-cat" data-cat="${next.id}">Next Category (#${next.num}) →</button>`
+                         : `<button type="button" class="btn btn-sm btn-gold ${isComplete?'next-cat-pulse':''}" data-action="host-screen" data-screen="finale">Finale →</button>`}</div>
             </div>
           </div>
         </div>
@@ -1880,6 +2229,11 @@
       fromKeys.forEach(fk => { if (fk !== toKey) state.merges[catId][fk] = { toKey, toLabel }; });
       state.mergeSelectedKeys = [];
       state.mergeTargetLabel = '';
+      if (state.revealCatId === catId) {
+        const cat = CAT_BY_ID[catId];
+        revealState.queue = buildRevealQueue(cat, computeResults(cat));
+        if (revealState.cursor >= revealState.queue.length) revealState.cursor = revealState.queue.length - 1;
+      }
       persistState();
       showToast(`Merged into "${toLabel}" (highest slot per judge kept).`);
       openMergeModal();
@@ -2445,7 +2799,11 @@
 
       if (act === 'modal-bg-close' && ev.target === btn) { closeModal(); return; }
       if (act === 'close-modal') { closeModal(); return; }
-      if (act === 'go-home') { state.role = null; renderApp(); return; }
+      if (act === 'go-home') {
+        clearAllRevealTimers();
+        revealState.autoPlay = false; revealState.paused = false;
+        state.role = null; renderApp(); return;
+      }
       if (act === 'open-objekts') { openObjektsModal(); return; }
       if (act === 'reload-manifest') { loadManifestObjekts(true).then(renderObjektsModalBody); return; }
       if (act === 'copy-manifest') {
@@ -2482,9 +2840,25 @@
         state.roomCode = s.roomCode; state.expectedJudges = s.expectedJudges || 4;
         state.judges = s.judges || {}; state.groupNomineePool = s.groupNomineePool || {};
         state.merges = s.merges || {}; state.hostScreen = s.hostScreen || 'lobby';
-        state.role = 'host'; startHostSync(state.roomCode); renderApp(); return;
+        state.role = 'host'; startHostSync(state.roomCode);
+        if (state.hostScreen === 'reveal') {
+          updateHeaderPills(); renderHeaderActions();
+          openRevealCategory(CATEGORIES.findIndex(c => c.id === state.revealCatId));
+          return;
+        }
+        renderApp(); return;
       }
-      if (act === 'host-screen') { state.hostScreen = d.screen; persistState(); renderHost(); return; }
+      if (act === 'host-screen') {
+        clearAllRevealTimers();
+        revealState.autoPlay = false; revealState.paused = false;
+        state.hostScreen = d.screen;
+        if (d.screen === 'reveal') {
+          persistState();
+          openRevealCategory(CATEGORIES.findIndex(c => c.id === state.revealCatId));
+          return;
+        }
+        persistState(); renderHost(); return;
+      }
       if (act === 'load-demo') { loadDemoJudges(); return; }
       if (act === 'clear-demo') { Object.keys(state.judges).forEach(k => { if (state.judges[k].isDemo) delete state.judges[k]; }); persistState(); renderHost(); showToast('Cleared demo judges.'); return; }
       if (act === 'confirm-reset') {
@@ -2492,6 +2866,8 @@
         return;
       }
       if (act === 'do-reset') {
+        clearAllRevealTimers();
+        revealState.autoPlay = false; revealState.paused = false;
         safeLSDel(roomStorageKey(state.roomCode)); safeLSDel(LAST_SESSION_KEY);
         if (peer) { try { peer.destroy(); } catch {} peer = null; }
         if (bc) { try { bc.close(); } catch {} bc = null; }
@@ -2513,25 +2889,31 @@
         }, 200);
         return;
       }
+      if (act === 'play-category') { startAutoPlayReveal(); return; }
+      if (act === 'toggle-pause') { togglePauseReveal(); return; }
+      if (act === 'toggle-mute') { revealState.muted = !revealState.muted; renderHost(); return; }
+      if (act === 'set-reveal-speed') { revealState.speed = d.speed; renderHost(); return; }
       if (act === 'advance-reveal') {
-        const cat = CAT_BY_ID[state.revealCatId];
-        const res = computeResults(cat);
-        const cur = state.revealStepByCat[cat.id] || 0;
-        const has3 = res.some(r => r.rank === 3);
-        const has2 = res.some(r => r.rank === 2);
-        let nxt = cur + 1;
-        if (cur === 0 && !has3) nxt = has2 ? 2 : 3;
-        else if (cur === 1 && !has2) nxt = 3;
-        state.revealStepByCat[cat.id] = Math.min(3, nxt);
-        if (state.revealStepByCat[cat.id] === 3) fireConfetti();
-        renderHost(); return;
+        clearAllRevealTimers();
+        revealState.autoPlay = false; revealState.paused = false;
+        advanceRevealStep(false); return;
       }
-      if (act === 'skip-reveal') { state.revealStepByCat[state.revealCatId] = 3; fireConfetti(); renderHost(); return; }
-      if (act === 'replay-category') { state.revealStepByCat[state.revealCatId] = 0; renderHost(); return; }
-      if (act === 'replay-1st') { fireConfetti(); renderHost(); return; }
-      if (act === 'select-reveal-cat') { state.revealCatId = d.cat; state.showFullStandings = false; renderHost(); return; }
-      if (act === 'open-cat-winner') { state.hostScreen = 'reveal'; state.revealCatId = d.cat; state.revealStepByCat[d.cat] = 3; renderHost(); return; }
-      if (act === 'set-preshow-view') { state.preshowView = d.view; renderHost(); return; }
+      if (act === 'skip-reveal') { skipRevealToComplete(); return; }
+      if (act === 'replay-category') { openRevealCategory(CATEGORIES.findIndex(c => c.id === state.revealCatId)); return; }
+      if (act === 'replay-1st') { fireConfetti(); playRevealChime('grand'); return; }
+      if (act === 'select-reveal-cat') { openRevealCategory(CATEGORIES.findIndex(c => c.id === d.cat)); return; }
+      if (act === 'open-cat-winner') {
+        state.hostScreen = 'reveal';
+        openRevealCategory(CATEGORIES.findIndex(c => c.id === d.cat));
+        skipRevealToComplete();
+        return;
+      }
+      if (act === 'set-preshow-view') {
+        clearAllRevealTimers();
+        state.preshowView = d.view;
+        openRevealCategory(CATEGORIES.findIndex(c => c.id === state.revealCatId));
+        return;
+      }
       if (act === 'toggle-full-standings') { state.showFullStandings = !state.showFullStandings; renderHost(); return; }
       if (act === 'open-merge') { state.mergeSelectedKeys = []; state.mergeTargetLabel = ''; openMergeModal(); return; }
       if (act === 'quick-merge') { applyMerge(state.revealCatId, [d.from], d.to, d.label); return; }
@@ -2545,6 +2927,9 @@
         const h = state.mergeHistory[state.revealCatId] || [];
         if (!h.length) return;
         state.merges[state.revealCatId] = h.pop();
+        const cat = CAT_BY_ID[state.revealCatId];
+        revealState.queue = buildRevealQueue(cat, computeResults(cat));
+        if (revealState.cursor >= revealState.queue.length) revealState.cursor = revealState.queue.length - 1;
         persistState(); openMergeModal(); renderHost(); showToast('Undid last merge.'); return;
       }
       if (act === 'select-act') { state.activeAct = d.act; const first = CATEGORIES.find(c => c.act === d.act); if (first) { state.activeCatId = first.id; state.activeSlotIdx = 0; } pushJudgeBallot(); renderJudge(); return; }
@@ -2732,7 +3117,7 @@
       const el = ev.target;
       const chg = el.getAttribute?.('data-change');
       if (!chg) return;
-      if (chg === 'jump-reveal-cat') { state.revealCatId = el.value; state.showFullStandings = false; renderHost(); }
+      if (chg === 'jump-reveal-cat') { openRevealCategory(CATEGORIES.findIndex(c => c.id === el.value)); }
       else if (chg === 'move-ranked') {
         const arr = getCatBallot(el.dataset.cat).ranked;
         const f = parseInt(el.dataset.idx, 10), t = parseInt(el.value, 10);
@@ -2770,6 +3155,12 @@
     document.addEventListener('keydown', ev => {
       const el = ev.target;
       const k = el.getAttribute?.('data-key');
+      if (state.role === 'host' && state.hostScreen === 'reveal' && ev.code === 'Space' && !['INPUT','TEXTAREA','SELECT'].includes(el.tagName)) {
+        ev.preventDefault();
+        if (revealState.autoPlay) togglePauseReveal();
+        else if (revealState.cursor === -1) startAutoPlayReveal();
+        return;
+      }
       if (k === 'join-enter' && ev.key === 'Enter') {
         const btn = document.querySelector('[data-action="join-judge"]');
         if (btn) btn.click();
