@@ -209,6 +209,17 @@
       background: linear-gradient(145deg, var(--mc, #8b5cf6), #111827 52%, var(--mc, #22d3ee));
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62), 0 0 18px rgba(139, 92, 246, 0.24);
       overflow: hidden;
+      backface-visibility: hidden;
+    }
+    .obj-card.fan-flip-out { animation: fanFlipOut 0.22s ease-in forwards; }
+    .obj-card.fan-flip-in { animation: fanFlipIn 0.28s var(--ease) forwards; }
+    @keyframes fanFlipOut {
+      from { transform: rotateY(0deg) scale(1); opacity: 1; }
+      to   { transform: rotateY(90deg) scale(0.92); opacity: 0.4; }
+    }
+    @keyframes fanFlipIn {
+      from { transform: rotateY(-90deg) scale(0.92); opacity: 0.4; }
+      to   { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
     .obj-card-inner { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #080914; }
     .obj-svg-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -401,7 +412,7 @@
 
     /* Dedicated Flat YouTube Spotlight Dock (ZERO overlays on top of iframe!) */
     #yt-spotlight-dock {
-      position: relative; z-index: 20; margin: 4px auto 0; width: 100%; max-width: 640px;
+      position: relative; z-index: 20; margin: 12px auto 0; width: 100%; max-width: 640px;
       border-radius: 18px; background: rgba(7, 8, 22, 0.96); padding: 12px;
       border: 2px solid var(--dock-border, rgba(34, 211, 238, 0.65));
       box-shadow: 0 22px 58px rgba(0, 0, 0, 0.72), 0 0 36px var(--dock-glow, rgba(34, 211, 238, 0.22));
@@ -450,15 +461,18 @@
       display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-card {
-      width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; padding: 20px;
+      width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; padding: 20px;
       animation: modalPop 0.24s var(--ease) both;
     }
     .yt-clip-row {
-      display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start;
+      display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start;
       padding: 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(6, 7, 18, 0.72);
     }
-    @media (max-width: 600px) { .yt-clip-row { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .yt-clip-row { grid-template-columns: 1fr; } }
+    .prep-spoiler-blur { filter: blur(6px); user-select: none; transition: filter 0.2s ease; }
+    .prep-time-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
+    @media (max-width: 560px) { .prep-time-grid { grid-template-columns: 1fr 1fr; } }
     @keyframes modalPop { 0% { opacity: 0; transform: scale(0.95) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
     .pop-in { animation: fadeUp 0.32s var(--ease) both; }
     @keyframes fadeUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
@@ -479,6 +493,7 @@
       .aurora-orb, .marquee-track, .broadcast-pill::after, .cta-sweep::after, .obj-foil, .radar-ring::before, .dot-live, .eq-bars span {
         animation: none !important;
       }
+      .obj-card.fan-flip-out, .obj-card.fan-flip-in { animation: none !important; }
     }
   </style>
 </head>
@@ -511,10 +526,10 @@
         <div class="flex items-center gap-2" style="min-width:0;">
           <span class="eq-bars hidden" id="yt-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span class="pill pill-gold" id="yt-dock-rank">SPOTLIGHT</span>
-          <strong class="truncate" id="yt-dock-title" style="font-size:14px;">Song Clip</strong>
+          <strong class="truncate" id="yt-dock-title" style="font-size:14px;">Clip</strong>
           <span class="pill pill-cyan" id="yt-dock-time">0:45–1:00</span>
         </div>
-        <a id="yt-dock-ext-link" class="btn btn-xs btn-pink-soft" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+        <a id="yt-dock-ext-link" class="btn btn-xs btn-pink-soft" href="https://www.youtube.com" target="_blank" rel="noopener">Open on YouTube ↗</a>
       </div>
       <div class="yt-frame-wrap" id="yt-frame-wrap"></div>
       <div id="yt-status-banner" class="yt-status-banner hidden"></div>
@@ -563,8 +578,67 @@
     }
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(Number(sec) || 0));
-      const m = Math.floor(s / 60), r = s % 60;
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return `${h}:${m < 10 ? '0' : ''}${m}:${r < 10 ? '0' : ''}${r}`;
       return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+    function parseTimeInput(val) {
+      const s = String(val || '').trim();
+      if (!s) return NaN;
+      if (/^\d+(?:\.\d+)?$/.test(s)) return Math.max(0, Math.floor(Number(s)));
+      const parts = s.split(':').map(p => Number(p.trim()));
+      if (parts.some(n => !Number.isFinite(n) || n < 0)) return NaN;
+      if (parts.length === 2) return Math.floor(parts[0] * 60 + parts[1]);
+      if (parts.length === 3) return Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2]);
+      return NaN;
+    }
+    function parseYouTubeTimestamp(str) {
+      if (!str) return null;
+      const raw = String(str).trim();
+      if (/^\d+$/.test(raw)) return Math.max(0, Number(raw));
+      const m = raw.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/i);
+      if (!m || (!m[1] && !m[2] && !m[3])) return null;
+      return (Number(m[1] || 0) * 3600) + (Number(m[2] || 0) * 60) + Number(m[3] || 0);
+    }
+    function parseYouTubeId(input) {
+      const s = String(input || '').trim();
+      if (!s) return '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      try {
+        const u = new URL(s);
+        if (u.hostname.includes('youtu.be')) return u.pathname.replace(/^\//, '').slice(0, 11);
+        const v = u.searchParams.get('v');
+        if (v && v.length >= 11) return v.slice(0, 11);
+        const m = u.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (m) return m[1];
+      } catch {}
+      return '';
+    }
+    function parseMediaLink(rawInput) {
+      const s = String(rawInput || '').trim();
+      if (!s) return { videoId: '', externalUrl: '', start: null, isYouTube: false };
+      const vid = parseYouTubeId(s);
+      let start = null;
+      if (vid) {
+        try {
+          if (s.includes('://')) {
+            const u = new URL(s);
+            const tParam = u.searchParams.get('t') || u.searchParams.get('start');
+            if (tParam) start = parseYouTubeTimestamp(tParam);
+            if (start === null && u.hash) {
+              const hm = u.hash.match(/t=([0-9hms]+)/i);
+              if (hm) start = parseYouTubeTimestamp(hm[1]);
+            }
+          }
+        } catch {}
+        return { videoId: vid, externalUrl: '', start, isYouTube: true };
+      }
+      if (/^https?:\/\//i.test(s)) {
+        return { videoId: '', externalUrl: s, start: null, isYouTube: false };
+      }
+      return { videoId: '', externalUrl: '', start: null, isYouTube: false };
     }
     function genRoomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -605,7 +679,7 @@
         copy: '<rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.9" fill="none"/>',
         link: '<path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>',
         film: '<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.7"/>',
-        camera: '<path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="12" cy="14" r="3.5" stroke="currentColor" stroke-width="1.9" fill="none"/>',
+        clip: '<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
         lock: '<rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>',
         users: '<circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M3 19a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>',
         merge: '<path d="M6 3v6a4 4 0 0 0 4 4h8M18 9l4 4-4 4M6 21v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
@@ -614,8 +688,9 @@
       return `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.sparkle}</svg>`;
     }
 
-    /* ===================== VERIFIED 23 YOUTUBE SONG MEDIA ===================== */
+    /* ===================== VERIFIED 40 YOUTUBE SONG & COVER MEDIA ===================== */
     const DEFAULT_YT_SONG_MEDIA = [
+      // 23 Verified 2026 / msnz Songs
       { title: "Magic Shine New Zone", videoId: "fSQqEMt_nDM", backupId: "",            type: "AUDIO",            start: 15, end: 30, era: "Beyond Beauty",   unit: "OT24",    color: "#a78bfa" },
       { title: "Fly Up",               videoId: "vpXtzSpyV_8", backupId: "W48Zpo2wsXM", type: "OFFICIAL MV",      start: 45, end: 60, era: "Beyond Beauty",   unit: "neptune", color: "#22d3ee" },
       { title: "Cameo Love",           videoId: "With0YDpuWQ", backupId: "fyfCClAHGLU", type: "OFFICIAL MV",      start: 45, end: 60, era: "Beyond Beauty",   unit: "moon",    color: "#8b5cf6" },
@@ -639,23 +714,24 @@
       { title: "Welcome to Heaven",    videoId: "7MMIyGA5pOA", backupId: "SD3HXQyagJU", type: "VISUAL CLIP",      start: 45, end: 60, era: "2026 Units",      unit: "neptune", color: "#22d3ee" },
       { title: "See You",              videoId: "WkptjgfQA40", backupId: "gLf3PiqE3PE", type: "VISUAL CLIP",      start: 45, end: 60, era: "2026 Units",      unit: "zenith",  color: "#ec4899" },
       { title: "Dream Drip",           videoId: "eznv4iznl_w", backupId: "1v4woUDVD1U", type: "OFFICIAL MV",      start: 45, end: 60, era: "2026 Units",      unit: "Aura",    color: "#fb923c" },
-      { title: "When You (当你)",                      videoId: "xkTYvmgas6Q", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "Nien, HaYeon", color: "#f472b6" },
-      { title: "Torisetsu (トリセツ)",                  videoId: "wO8pLBpfCC4", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "Kaede, Kotone, Mayu, Lynn", color: "#fbbf24" },
-      { title: "Hate that i made you love me",          videoId: "z9DtOIrcv_E", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "DaHyun", color: "#a78bfa" },
-      { title: "Jakgan Doey Sombun (จากกันโดยสมบูรณ์)", videoId: "qPjlS-L_BHE", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "Sullin", color: "#79B39E" },
-      { title: "Super (손오공) [SEVENTEEN]",             videoId: "NkIUy76a4t4", backupId: "frLDKMjGsJE", type: "COVER STAGE",     start: 40, end: 55, era: "Best Covers", unit: "OT13 · KCON Japan 2025", color: "#f59e0b" },
-      { title: "Growl (으르렁) [EXO]",                  videoId: "OToASD5wifo", backupId: "",            type: "COVER STAGE",     start: 45, end: 60, era: "Best Covers", unit: "OT24 · KBS Song Festival 2025", color: "#22d3ee" },
-      { title: "Fake Love [BTS]",                       videoId: "jHed5souwYM", backupId: "",            type: "COVER STAGE",     start: 45, end: 60, era: "Best Covers", unit: "11 Members · HMA 2025", color: "#c084fc" },
-      { title: "Psycho [Red Velvet]",                   videoId: "2yhlXHolk7k", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "moon · ANDLESS Seoul", color: "#8b5cf6" },
-      { title: "Replay (누난 너무 예뻐) [SHINee]",       videoId: "J7ajE8V10P8", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "zenith · ANDLESS Seoul", color: "#ec4899" },
-      { title: "CHEER UP [TWICE]",                      videoId: "nj67MkjL0Ew", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "sun · ANDLESS Seoul", color: "#f59e0b" },
-      { title: "Mr.Mr. [Girls' Generation]",            videoId: "JAZc-Orz0AI", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "neptune · ANDLESS Seoul", color: "#22d3ee" },
-      { title: "LION [(G)I-DLE]",                       videoId: "D3azGEaCmHs", backupId: "ltdV3L_GSp8", type: "SEED STAGE",      start: 45, end: 60, era: "Best Covers", unit: "YuBin, HyeRin, ChaeYeon, DaHyun, YeonJi, Nien", color: "#d97706" },
-      { title: "AS IF IT'S YOUR LAST [BLACKPINK]",      videoId: "LSfgvfIYcP4", backupId: "zJR1suvD3t4", type: "SEED STAGE",      start: 45, end: 60, era: "Best Covers", unit: "NaKyoung, SooMin, Kaede, SoHyun", color: "#ec4899" },
-      { title: "You And I [Park Bom / 2NE1]",           videoId: "c9h4jiEBjrQ", backupId: "",            type: "BROADCAST COVER", start: 45, end: 60, era: "Best Covers", unit: "DaHyun · MBC WORLD", color: "#f43f5e" },
-      { title: "I [Taeyeon]",                           videoId: "al5IKOF5GUs", backupId: "",            type: "LIVE COVER",      start: 45, end: 60, era: "Best Covers", unit: "ShiOn, DaHyun · Studio TikiTaka", color: "#38bdf8" },
-      { title: "1st Fan Concert Japan Cover Medley",    videoId: "e9AotXIm88s", backupId: "",            type: "COVER MEDLEY",    start: 45, end: 60, era: "Best Covers", unit: "tripleS ∞!", color: "#10b981" },
-      { title: "First Love (초련) [Clon]",              videoId: "8LXLPP-vXEA", backupId: "",            type: "COLLAB STAGE",    start: 45, end: 60, era: "Best Covers", unit: "tripleS × Kep1er × UNIS · KBS 2024", color: "#fb923c" }
+      // 17 Verified Best Covers
+      { title: "Super (SEVENTEEN)",                        videoId: "NkIUy76a4t4", backupId: "", type: "COVER STAGE",    start: 45, end: 65, era: "Best Covers", unit: "KCON JAPAN 2025", color: "#f59e0b" },
+      { title: "Growl (EXO)",                              videoId: "OToASD5wifo", backupId: "", type: "COVER STAGE",    start: 45, end: 65, era: "Best Covers", unit: "2025 KBS Gayo",   color: "#22d3ee" },
+      { title: "Fake Love (BTS)",                          videoId: "jHed5souwYM", backupId: "", type: "COVER STAGE",    start: 45, end: 65, era: "Best Covers", unit: "HMA 2025",        color: "#c084fc" },
+      { title: "When You / 当你 (Nien & HaYeon)",          videoId: "xkTYvmgas6Q", backupId: "", type: "OFFICIAL COVER", start: 45, end: 65, era: "Best Covers", unit: "Nien & HaYeon",   color: "#f472b6" },
+      { title: "Torisetsu / トリセツ (Kaede, Kotone, Mayu, Lynn)", videoId: "wO8pLBpfCC4", backupId: "", type: "OFFICIAL COVER", start: 45, end: 65, era: "Best Covers", unit: "KaKoMaLy", color: "#fbbf24" },
+      { title: "Hate that I made you love me (DaHyun)",    videoId: "z9DtOIrcv_E", backupId: "", type: "OFFICIAL COVER", start: 45, end: 65, era: "Best Covers", unit: "DaHyun",          color: "#a78bfa" },
+      { title: "จากกันโดยสมบูรณ์ (Sullin)",                 videoId: "qPjlS-L_BHE", backupId: "", type: "OFFICIAL COVER", start: 55, end: 75, era: "Best Covers", unit: "Sullin",          color: "#79B39E" },
+      { title: "Psycho (Red Velvet) — moon",               videoId: "2yhlXHolk7k", backupId: "", type: "TOUR COVER",     start: 45, end: 65, era: "Best Covers", unit: "moon",            color: "#8b5cf6" },
+      { title: "Replay (SHINee) — zenith",                 videoId: "J7ajE8V10P8", backupId: "", type: "TOUR COVER",     start: 45, end: 65, era: "Best Covers", unit: "zenith",          color: "#ec4899" },
+      { title: "CHEER UP (TWICE) — sun",                   videoId: "nj67MkjL0Ew", backupId: "", type: "TOUR COVER",     start: 45, end: 65, era: "Best Covers", unit: "sun",             color: "#f59e0b" },
+      { title: "Mr.Mr. (Girls' Generation) — neptune",     videoId: "JAZc-Orz0AI", backupId: "", type: "TOUR COVER",     start: 45, end: 65, era: "Best Covers", unit: "neptune",         color: "#22d3ee" },
+      { title: "LION ((G)I-DLE) — Seed Stage",             videoId: "D3azGEaCmHs", backupId: "", type: "SEED STAGE",     start: 45, end: 65, era: "Best Covers", unit: "Seed Stage",      color: "#d97706" },
+      { title: "AS IF IT'S YOUR LAST (BLACKPINK) — Seed Stage", videoId: "LSfgvfIYcP4", backupId: "", type: "SEED STAGE", start: 45, end: 65, era: "Best Covers", unit: "Seed Stage",      color: "#ec4899" },
+      { title: "You And I (Park Bom / 2NE1) — DaHyun",     videoId: "c9h4jiEBjrQ", backupId: "", type: "BROADCAST COVER",start: 60, end: 80, era: "Best Covers", unit: "DaHyun",          color: "#f43f5e" },
+      { title: "I (Taeyeon) — ShiOn & DaHyun",             videoId: "al5IKOF5GUs", backupId: "", type: "LIVE COVER",     start: 45, end: 65, era: "Best Covers", unit: "ShiOn & DaHyun",  color: "#38bdf8" },
+      { title: "First Love (Clon) — KBS Song Fest Collab", videoId: "8LXLPP-vXEA", backupId: "", type: "COLLAB STAGE",   start: 45, end: 65, era: "Best Covers", unit: "KBS 2024",        color: "#fb923c" },
+      { title: "1st Fan Concert Japan Cover Medley (∞!)",  videoId: "e9AotXIm88s", backupId: "", type: "COVER MEDLEY",   start: 30, end: 50, era: "Best Covers", unit: "∞!",              color: "#10b981" }
     ];
     const COVER_NOMINEES = DEFAULT_YT_SONG_MEDIA.filter(s => s.era === "Best Covers");
     const DEFAULT_YT_BY_SLUG = Object.fromEntries(DEFAULT_YT_SONG_MEDIA.map(s => [normalizeSongSlug(s.title), s]));
@@ -682,7 +758,7 @@
       { id:'s18', code:'S18', name:'JooBin',   short:'JooBin',   color:'#B7F44C' },
       { id:'s19', code:'S19', name:'HaYeon',   short:'HaYeon',   color:'#5ED9D6' },
       { id:'s20', code:'S20', name:'ShiOn',    short:'ShiOn',    color:'#F2497E' },
-      { id:'s21', code:'S21', name:'ChaeWon',  short:'ChaeWon',  color:'#C9A2E5' },
+      { id:'s21', code:'S21', name:'ChaeWon',  short:'ChaeWon',  color: '#C9A2E5' },
       { id:'s22', code:'S22', name:'Sullin',   short:'Sullin',   color:'#79B39E' },
       { id:'s23', code:'S23', name:'SeoAh',    short:'SeoAh',    color:'#BFE8F6' },
       { id:'s24', code:'S24', name:'JiYeon',   short:'JiYeon',   color:'#FF9B6A' }
@@ -696,7 +772,6 @@
       { id:'neptune', label:'neptune', color:'#22d3ee', accent:'#a5f3fc', members:'SeoYeon (Leader), NaKyoung, DaHyun, Nien, Kotone, SeoAh', tracks:['Fly Up', 'Welcome to Heaven'] },
       { id:'zenith',  label:'zenith',  color:'#ec4899', accent:'#fbcfe8', members:'HaYeon (Leader), YuBin, JiWoo, SooMin, YeonJi, JooBin', tracks:['Q&A', 'See You'] }
     ];
-    const AURA_UNIT_MEMBERS = 'Yoon SeoYeon, Park ShiOn, JooBin, SeoAh';
 
     const MSNZ_SONGS = [
       { title:'Magic Shine New Zone', unit:'OT24',    album:'Beyond Beauty', color:'#a78bfa' },
@@ -761,16 +836,16 @@
       { id:2,  act:'Pre-Show', title:'Most GF Material',            type:'top6',   desc:'Rank your Top 6 GF material picks.' },
       { id:3,  act:'Pre-Show', title:'Bias Board (General Fondness)', type:'top6', desc:'Your personal Top 6 bias board.' },
       { id:4,  act:'Act I — COSMO & Content', title:'Best Objekt',                type:'objekt', desc:'Season · Class · Member · # tag.' },
-      { id:5,  act:'Act I — COSMO & Content', title:'Best Reels / TikTok',        type:'text',   desc:'Iconic short-form viral moments.' },
-      { id:6,  act:'Act I — COSMO & Content', title:'Best SIGNAL (Daily Vlog)',   type:'text',   desc:'Favorite daily SIGNAL vlog episode.' },
-      { id:7,  act:'Act I — COSMO & Content', title:'Best SIGNAL Live (YouTube)', type:'text',   desc:'Best YouTube live broadcast.' },
-      { id:8,  act:'Act I — COSMO & Content', title:'Best COSMO Live',            type:'text',   desc:'Favorite COSMO app live moment.' },
-      { id:9,  act:'Act I — COSMO & Content', title:'Best Variety Series',        type:'text',   presets:VARIETY_PRESETS, desc:'Best variety show or series.' },
+      { id:5,  act:'Act I — COSMO & Content', title:'Best Reels / TikTok',        type:'text',   contentClip:true, desc:'Iconic short-form viral moments.' },
+      { id:6,  act:'Act I — COSMO & Content', title:'Best SIGNAL (Daily Vlog)',   type:'text',   contentClip:true, desc:'Favorite daily SIGNAL vlog episode.' },
+      { id:7,  act:'Act I — COSMO & Content', title:'Best SIGNAL Live (YouTube)', type:'text',   contentClip:true, desc:'Best YouTube live broadcast.' },
+      { id:8,  act:'Act I — COSMO & Content', title:'Best COSMO Live',            type:'text',   contentClip:true, desc:'Favorite COSMO app live moment.' },
+      { id:9,  act:'Act I — COSMO & Content', title:'Best Variety Series',        type:'text',   contentClip:true, presets:VARIETY_PRESETS, desc:'Best variety show or series.' },
       { id:10, act:'Act II — Chemistry & Dynamics', title:'Best Duo',                    type:'combo', minMembers:2, maxMembers:2, desc:'EXACTLY 2 members per slot.' },
       { id:11, act:'Act II — Chemistry & Dynamics', title:'Best Trio',                   type:'combo', minMembers:3, maxMembers:3, desc:'EXACTLY 3 members per slot.' },
       { id:12, act:'Act II — Chemistry & Dynamics', title:'Best Squad',                  type:'combo', minMembers:4, maxMembers:6, desc:'4–6 members per slot.' },
       { id:13, act:'Act II — Chemistry & Dynamics', title:'Most Chaotic / Comedy Combo', type:'combo', minMembers:2, maxMembers:4, desc:'2–4 members per slot.' },
-      { id:14, act:'Act II — Chemistry & Dynamics', title:'Best One-Off Content',        type:'text',  desc:'Best standalone special or collab clip.' },
+      { id:14, act:'Act II — Chemistry & Dynamics', title:'Best One-Off Content',        type:'text',  contentClip:true, desc:'Best standalone special or collab clip.' },
       { id:15, act:'Act III — Music & Discography', title:'msnz Dimension Ranking',       type:'dimension', nomineeScope:'msnz_dimensions', desc:'Strictly the 4 msnz dimensions.' },
       { id:16, act:'Act III — Music & Discography', title:'msnz Song Ranking',            type:'song',      nomineeScope:'msnz_songs',      desc:'10 msnz tracks with unit filter tabs.' },
       { id:17, act:'Act III — Music & Discography', title:'2026 Comeback & Single Ranking', type:'song',    nomineeScope:'songs_2026',      desc:'Strictly the 17 official 2026 songs.' },
@@ -783,10 +858,23 @@
       { id:24, act:'Act V — Daesangs', title:'Best Performing Member',        type:'member', desc:'Grand Prize: top stage performer of 2026.' }
     ];
     const CAT_BY_ID = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+    const PRIMARY_CONTENT_CAT_IDS = [5, 6, 7, 8, 9, 14];
+    const PREP_QUICK_CATS = [
+      { id:5,  short:'#5 Reels/TikTok' },
+      { id:6,  short:'#6 SIGNAL' },
+      { id:7,  short:'#7 SIGNAL Live' },
+      { id:8,  short:'#8 COSMO Live' },
+      { id:9,  short:'#9 Variety' },
+      { id:14, short:'#14 One-Off' },
+      { id:20, short:'#20 Covers' },
+      { id:21, short:'#21 Live Perf' }
+    ];
 
     /* ===================== APP STATE ===================== */
     const STORAGE_KEY = 'triples_cosmo_awards_2026_v2';
     const YT_MEDIA_KEY = 'triples_awards_2026_yt_media_v1';
+    const CONTENT_CLIPS_KEY = 'triples_awards_2026_content_clips_v1';
+
     const state = {
       screen: 'landing', // landing | host-lobby | judge | reveal
       role: null,        // host | judge
@@ -798,11 +886,15 @@
       locked: false,
       judges: {},
       ballot: {},
-      includeBeyondBeautyInSoty: true, // Default ON as requested
+      includeBeyondBeautyInSoty: true,
       showEarlierSeasons: false,
       mergeMap: {},
       mergeHistory: {},
       ytOverrides: safeJsonParse(lsGet(YT_MEDIA_KEY, '{}'), {}),
+      contentClips: safeJsonParse(lsGet(CONTENT_CLIPS_KEY, '{}'), {}),
+      prepCatId: 6,
+      prepHideNames: false,
+      confirmClearPrepCat: false,
       ytAutoPlay: true,
       ytStartUnmuted: true,
       muted: false,
@@ -815,7 +907,8 @@
       msnzUnitFilter: 'All',
       clipsSearch: '',
       clipsEraFilter: 'All',
-      confirmResetClips: false
+      confirmResetClips: false,
+      heroFanMembers: ['s1', 's5', 's14', 's15', 's24']
     };
 
     const revealState = {
@@ -858,21 +951,6 @@
       onClipDone: null
     };
 
-    function parseYouTubeId(input) {
-      const s = String(input || '').trim();
-      if (!s) return '';
-      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-      try {
-        const u = new URL(s);
-        if (u.hostname.includes('youtu.be')) return u.pathname.replace('/', '').slice(0, 11);
-        const v = u.searchParams.get('v');
-        if (v && v.length >= 11) return v.slice(0, 11);
-        const m = u.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
-        if (m) return m[1];
-      } catch {}
-      return '';
-    }
-
     function getSongMedia(title) {
       const slug = normalizeSongSlug(title);
       if (!slug) return null;
@@ -887,13 +965,81 @@
         title: (base && base.title) || (ov && ov.title) || title,
         videoId: (ov && ov.videoId) || (base && base.videoId) || '',
         backupId: (ov && ov.backupId) || (base && base.backupId) || '',
+        externalUrl: '',
         type: (base && base.type) || 'YOUTUBE CLIP',
         era: (base && base.era) || 'Custom',
         unit: (base && base.unit) || 'tripleS',
         color: (base && base.color) || '#22d3ee',
         start,
-        end
+        end,
+        isHostClip: false
       };
+    }
+
+    function getContentClipEntry(catId, item) {
+      if (!item) return null;
+      const exactKey = `${catId}::${item.key}`;
+      if (state.contentClips[exactKey]) return { storageKey: exactKey, data: state.contentClips[exactKey] };
+      const targetNorm = normText(item.label);
+      const prefix = `${catId}::`;
+      for (const k of Object.keys(state.contentClips)) {
+        if (k.startsWith(prefix)) {
+          const entry = state.contentClips[k];
+          if (entry && entry.labelNorm && entry.labelNorm === targetNorm) {
+            return { storageKey: k, data: entry };
+          }
+        }
+      }
+      return null;
+    }
+
+    function getItemClip(catId, item) {
+      if (!item) return null;
+      const found = getContentClipEntry(catId, item);
+      if (found && found.data) {
+        const d = found.data;
+        const start = Math.max(0, Number(d.start) || 0);
+        let end = Number(d.end);
+        if (!Number.isFinite(end) || end < start + 3) end = start + 15;
+        if (d.videoId || d.externalUrl) {
+          return {
+            slug: item.key,
+            title: item.label,
+            videoId: d.videoId || '',
+            backupId: '',
+            externalUrl: d.externalUrl || '',
+            type: d.videoId ? 'HOST CLIP' : 'EXTERNAL LINK',
+            era: CAT_BY_ID[catId]?.title || 'Content Clip',
+            unit: d.videoId ? 'Host Clip' : 'External',
+            color: item.color || '#22d3ee',
+            start,
+            end,
+            isHostClip: true
+          };
+        }
+      }
+      if ([16, 17, 18, 19, 20, 21].includes(Number(catId))) {
+        return getSongMedia(item.label);
+      }
+      return null;
+    }
+
+    function countReadyContentClips() {
+      let ready = 0;
+      let total = 0;
+      PRIMARY_CONTENT_CAT_IDS.forEach(cid => {
+        const top3 = computeCategoryRanking(cid).filter(x => x.rank <= 3);
+        total += top3.length || 3;
+        top3.forEach(it => {
+          const c = getItemClip(cid, it);
+          if (c && (c.videoId || c.externalUrl)) ready += 1;
+        });
+      });
+      return { ready, total };
+    }
+
+    function saveContentClips() {
+      lsSet(CONTENT_CLIPS_KEY, JSON.stringify(state.contentClips));
     }
 
     function clearYtTimers() {
@@ -928,7 +1074,7 @@
         const rkEl = document.getElementById('yt-dock-rank');
         if (rkEl) rkEl.textContent = rankLabel;
         const tiEl = document.getElementById('yt-dock-title');
-        if (tiEl) tiEl.textContent = `${med.title} (${med.unit})`;
+        if (tiEl) tiEl.textContent = med.unit ? `${med.title} (${med.unit})` : med.title;
         const tmEl = document.getElementById('yt-dock-time');
         if (tmEl) tmEl.textContent = `${fmtTime(med.start)}–${fmtTime(med.end)}`;
         const ext = document.getElementById('yt-dock-ext-link');
@@ -1098,7 +1244,7 @@
           ytState.player.mute();
           if (muteBtn) muteBtn.textContent = '🔇 Unmute';
         }
-        // CRITICAL: OBJECT syntax ONLY so endSeconds is honored!
+        // CRITICAL: OBJECT syntax ONLY so endSeconds is strictly honored!
         ytState.player.loadVideoById({ videoId: med.videoId, startSeconds: med.start, endSeconds: med.end });
       } catch {
         setYtStatus('Could not start video clip in this environment.', true);
@@ -1278,7 +1424,7 @@
     }
     function renderSongCoverSvg(title, album, accent) {
       const col = accent || '#8b5cf6';
-      const sid = normalizeSongSlug(title).slice(0, 8) || 'x';
+      const sid = (normalizeSongSlug(title).slice(0, 8) || 'x') + '_' + Math.floor(Math.random() * 999);
       return `<svg class="obj-svg-base" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="sc_${sid}" x1="0" y1="0" x2="1" y2="1">
@@ -1289,7 +1435,7 @@
         <circle cx="242" cy="90" r="64" fill="#090a18" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
         <circle cx="242" cy="90" r="24" fill="${col}" fill-opacity="0.72"/><circle cx="242" cy="90" r="6" fill="#050611"/>
         <text x="18" y="34" fill="rgba(255,255,255,0.78)" font-family="ui-monospace,monospace" font-size="10" font-weight="800">COSMO 2026</text>
-        <text x="18" y="102" fill="#ffffff" font-family="system-ui,sans-serif" font-size="18" font-weight="900">${esc(String(title || '').slice(0, 24))}</text>
+        <text x="18" y="102" fill="#ffffff" font-family="system-ui,sans-serif" font-size="17" font-weight="900">${esc(String(title || '').slice(0, 24))}</text>
         <text x="18" y="124" fill="rgba(255,255,255,0.72)" font-family="ui-monospace,monospace" font-size="10">${esc(String(album || 'tripleS').slice(0, 24))}</text>
       </svg>`;
     }
@@ -1302,7 +1448,7 @@
       </svg>`;
     }
 
-    /* ===================== OBJEKT SHUFFLE DECK ENGINE ===================== */
+    /* ===================== OBJEKT SHUFFLE DECK & AUTO-SHUFFLING HERO FAN ===================== */
     function fisherYates(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -1328,9 +1474,61 @@
           Object.keys(data).forEach(k => {
             state.manifestCards[String(k).toLowerCase()] = (Array.isArray(data[k]) ? data[k] : []).map(f => ({ src: './objekts/' + encodeURIComponent(String(f)), label: String(f) }));
           });
-          if (state.screen === 'landing') render();
+          if (state.screen === 'landing') refreshHeroFanCards(false);
         }).catch(() => {});
       } catch {}
+    }
+
+    let heroFanTimer = null;
+    let heroFanHovered = false;
+    function stopHeroFanAuto() {
+      if (heroFanTimer) { clearInterval(heroFanTimer); heroFanTimer = null; }
+    }
+    function pickNextHeroFanSet() {
+      const prev = state.heroFanMembers.join(',');
+      let next = [];
+      for (let attempt = 0; attempt < 5; attempt++) {
+        next = fisherYates(MEMBERS.map(m => m.id)).slice(0, 5);
+        if (next.join(',') !== prev) break;
+      }
+      state.heroFanMembers = next;
+      return next;
+    }
+    function refreshHeroFanCards(animate) {
+      const fan = document.querySelector('.hero-fan');
+      if (!fan) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ids = animate ? pickNextHeroFanSet() : state.heroFanMembers;
+      if (animate) ids.forEach(mid => drawFromDeck(mid, true));
+      const slots = fan.querySelectorAll('.fan-slot');
+      slots.forEach((slot, i) => {
+        const mid = ids[i] || 's1';
+        const sub = i === 2 ? 'GRAVITY 2026' : 'HOLO DECK';
+        if (!animate || reduced) {
+          slot.innerHTML = renderObjektCardHtml(mid, sub);
+          return;
+        }
+        const curCard = slot.querySelector('.obj-card');
+        setTimeout(() => {
+          if (!document.body.contains(slot)) return;
+          if (curCard) curCard.classList.add('fan-flip-out');
+          setTimeout(() => {
+            if (!document.body.contains(slot)) return;
+            slot.innerHTML = renderObjektCardHtml(mid, sub);
+            const nc = slot.querySelector('.obj-card');
+            if (nc) nc.classList.add('fan-flip-in');
+          }, 220);
+        }, i * 90);
+      });
+    }
+    function startHeroFanAuto() {
+      stopHeroFanAuto();
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || state.screen !== 'landing') return;
+      heroFanTimer = setInterval(() => {
+        if (state.screen !== 'landing' || document.hidden || heroFanHovered) return;
+        refreshHeroFanCards(true);
+      }, 4500);
     }
 
     /* ===================== SCORING & STRICT DENSE CONSECUTIVE RANKING ===================== */
@@ -1377,6 +1575,7 @@
     }
     function computeCategoryRanking(catId) {
       const cat = CAT_BY_ID[catId];
+      if (!cat) return [];
       const totals = new Map();
       const top6Pts = [6, 5, 4, 3, 2, 1], top3Pts = [5, 3, 1];
       Object.values(state.judges).forEach(j => {
@@ -1473,13 +1672,12 @@
     }
 
     function playRankGroupSnippetsSequentially(step, tok) {
-      const songCat = [16, 17, 18, 19, 20, 21].includes(revealState.catId);
-      if (state.role !== 'host' || !state.ytAutoPlay || !songCat) {
+      if (state.role !== 'host' || !state.ytAutoPlay) {
         if (revealState.autoPlay && !revealState.paused) scheduleAutoStep();
         return;
       }
       const playable = step.items
-        .map(it => ({ item: it, med: getSongMedia(it.label) }))
+        .map(it => ({ item: it, med: getItemClip(revealState.catId, it) }))
         .filter(x => x.med && x.med.videoId);
       if (!playable.length) {
         if (revealState.autoPlay && !revealState.paused) scheduleAutoStep();
@@ -1592,7 +1790,7 @@
         17: { slots: [{ value:'Andless' }, { value:'Baby Flower' }, { value:'Lit Pop' }], boost:false },
         18: { slots: [{ value:'Girls Never Die' }, { value:'Generation' }, { value:'Baby Flower' }], boost:false },
         19: { slots: [{ value:'Baby Flower' }, { value:'Andless' }, { value:'Dream Drip' }], boost:false },
-        20: { slots: [{ value:"Growl (으르렁) [EXO]" }, { value:"Super (손오공) [SEVENTEEN]" }, { value:"When You (当你)" }], boost:false },
+        20: { slots: [{ value:'Super (SEVENTEEN)' }, { value:'Growl (EXO)' }, { value:'When You / 当你 (Nien & HaYeon)' }], boost:false },
         21: { slots: [{ value:'Andless', note:'Encore vocals' }, { value:'Baby Flower', note:'Final chorus fanchant' }, { value:'Lit Pop', note:'Year-end stage' }], boost:false },
         22: { slots: [{ value:'s22' }, { value:'s16' }, { value:'s19' }], boost:false },
         23: { slots: [{ value:'s18' }, { value:'s23' }, { value:'s21' }], boost:false },
@@ -1600,57 +1798,35 @@
       });
       const bMinji = base(), bHaneul = base(), bJisoo = base();
 
-      // Intentional exact tie #10 Best Duo: 10 = 10 > 6
-      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s5','s15'] }, { members:['s9','s11'] }], boost:false }; // 5, 3, 1
-      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s1','s14'] }, { members:['s9','s11'] }], boost:false }; // 3, 5, 1
-      bJisoo[10]  = { slots: [{ members:['s9','s11'] }, { members:['s2','s6'] },  { members:['s13','s8'] }], boost:false }; // s1+s14=8? Let's make exact 10=10>6:
-      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s5','s15'] }, { members:['s9','s11'] }], boost:true };  // 10, 6, 2
-      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s1','s14'] }, { members:['s9','s11'] }], boost:false }; // 3, 5, 1 -> wait: 15 vs 9. Use unboosted clean 10=10>6:
-      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s5','s15'] }, { members:['s9','s11'] }], boost:false }; // 5, 3, 1
-      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s1','s14'] }, { members:['s9','s11'] }], boost:false }; // 3, 5, 1
-      bJisoo[10]  = { slots: [{ members:['s9','s11'] }, { members:['s1','s14'] }, { members:['s5','s15'] }], boost:false }; // 11 vs 9 vs 7.
-      // Exact 10 = 10 > 6 using 1 boosted judge + 2 normal? No, clean: s1+s14 (5+5=10), s5+s15 (5+5=10), s9+s11 (3+3=6)!
-      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s9','s11'] }, { members:['s2','s6'] }], boost:false };
-      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s9','s11'] }, { members:['s3','s4'] }], boost:false };
-      bJisoo[10]  = { slots: [{ members:['s1','s14'] }, { members:['s5','s15'] }, { members:['s13','s8'] }], boost:false }; // 10, 8, 6 -> tweak:
-      // Actually exact 10 = 10 > 6:
-      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s9','s11'] }, { members:['s2','s6'] }], boost:false }; // A:5, C:3
-      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s9','s11'] }, { members:['s3','s4'] }], boost:false }; // B:5, C:3
-      bJisoo[10]  = { slots: [{ members:['s1','s14'] }, { members:['s5','s15'] }, { members:['s13','s8'] }], boost:true }; // A:15, B:11.
-      // Simple & guaranteed: Minji gives A=5, B=3, C=1; Haneul gives B=5, A=3, C=1; Jisoo gives C=4? All scores are 5/3/1 (odd) or 10/6/2 (even).
-      // So A = 5+5 = 10, B = 5+5 = 10, C = 3+3 = 6 happens cleanly when 2 judges pick A/B #1 and 2 pick C #2:
-      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s9','s11'] }, { members:['s2','s6'] }], boost:true };  // A=10, C=6, D=2
-      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s2','s6'] },  { members:['s3','s4'] }], boost:true };  // B=10, D=6, E=2
-      bJisoo[10]  = { slots: [{ members:['s13','s8'] }, { members:['s7','s10'] }, { members:['s12','s16'] }], boost:false }; // F=5, G=3, H=1
-      // EXACT #10: s1+s14 = 10 (1st TIE), s5+s15 = 10 (1st TIE), s2+s6 = 8 (2nd), s9+s11 = 6 (3rd) — zero collisions!
+      // Exact #10 Best Duo: s1+s14=10P (#1 TIE), s5+s15=10P (#1 TIE), s2+s6=8P (#2), s9+s11=6P (#3)
+      bMinji[10]  = { slots: [{ members:['s1','s14'] }, { members:['s9','s11'] }, { members:['s2','s6'] }], boost:true };  // 10, 6, 2
+      bHaneul[10] = { slots: [{ members:['s5','s15'] }, { members:['s2','s6'] },  { members:['s3','s4'] }], boost:true };  // 10, 6, 2
+      bJisoo[10]  = { slots: [{ members:['s13','s8'] }, { members:['s7','s10'] }, { members:['s12','s16'] }], boost:false }; // 5, 3, 1
 
-      // Intentional exact tie #24 Best Performing Member: s14 = 11, s1 = 11, s24 = 5
-      bMinji[24]  = { slots: [{ value:'s14' }, { value:'s1' },  { value:'s24' }], boost:false }; // 5, 3, 1
-      bHaneul[24] = { slots: [{ value:'s1' },  { value:'s14' }, { value:'s24' }], boost:false }; // 3, 5, 1
-      bJisoo[24]  = { slots: [{ value:'s1' },  { value:'s14' }, { value:'s24' }], boost:false }; // -> 11 vs 13. Use:
-      bMinji[24]  = { slots: [{ value:'s14' }, { value:'s1' },  { value:'s24' }], boost:false }; // s14:5, s1:3, s24:1
-      bHaneul[24] = { slots: [{ value:'s1' },  { value:'s14' }, { value:'s24' }], boost:false }; // s1:5, s14:3, s24:1
-      bJisoo[24]  = { slots: [{ value:'s14' }, { value:'s24' }, { value:'s1' }],  boost:false }; // s14:13, s1:9, s24:5 ->
-      bJisoo[24]  = { slots: [{ value:'s24' }, { value:'s1' },  { value:'s14' }], boost:false }; // s14:9, s1:11, s24:7
-      // Clean exact 11 = 11 > 5:
+      // Exact #24 Best Performing Member: s1=11P (#1 TIE), s14=11P (#1 TIE), s24=5P (#2)
       bMinji[24]  = { slots: [{ value:'s14' }, { value:'s24' }, { value:'s1' }],  boost:false }; // 5, 3, 1
       bHaneul[24] = { slots: [{ value:'s1' },  { value:'s14' }, { value:'s24' }], boost:false }; // 5, 3, 1
-      bJisoo[24]  = { slots: [{ value:'s1' },  { value:'s14' }, { value:'s24' }], boost:false }; // -> s1=11, s14=11, s24=5! EXACT!
+      bJisoo[24]  = { slots: [{ value:'s1' },  { value:'s14' }, { value:'s24' }], boost:false }; // 5, 3, 1
 
-      // #16 msnz Song Ranking: 1st Cameo Love (15P), 2nd Fly Up (9P), 3rd Dream Dress (3P)
+      // #16 msnz Song Ranking: Cameo Love (15P), Fly Up (9P), Dream Dress (3P)
       bMinji[16]  = { slots: [{ value:'Cameo Love' }, { value:'Fly Up' }, { value:'Dream Dress' }], boost:false };
       bHaneul[16] = { slots: [{ value:'Cameo Love' }, { value:'Fly Up' }, { value:'Dream Dress' }], boost:false };
       bJisoo[16]  = { slots: [{ value:'Cameo Love' }, { value:'Fly Up' }, { value:'Dream Dress' }], boost:false };
 
-      // #17 2026 Comeback & Single Ranking: 1st Andless (15P), 2nd Baby Flower (9P), 3rd Lit Pop (3P)
+      // #17 2026 Comeback & Single Ranking: Andless (15P), Baby Flower (9P), Lit Pop (3P)
       bMinji[17]  = { slots: [{ value:'Andless' }, { value:'Baby Flower' }, { value:'Lit Pop' }], boost:false };
       bHaneul[17] = { slots: [{ value:'Andless' }, { value:'Baby Flower' }, { value:'Lit Pop' }], boost:false };
       bJisoo[17]  = { slots: [{ value:'Andless' }, { value:'Baby Flower' }, { value:'Lit Pop' }], boost:false };
 
-      // #19 SOTY: 1st Baby Flower (15P), 2nd Andless (9P), 3rd Dream Drip (3P)
+      // #19 SOTY: Baby Flower (15P), Andless (9P), Dream Drip (3P)
       bMinji[19]  = { slots: [{ value:'Baby Flower' }, { value:'Andless' }, { value:'Dream Drip' }], boost:false };
       bHaneul[19] = { slots: [{ value:'Baby Flower' }, { value:'Andless' }, { value:'Dream Drip' }], boost:false };
       bJisoo[19]  = { slots: [{ value:'Baby Flower' }, { value:'Andless' }, { value:'Dream Drip' }], boost:false };
+
+      // #20 Best Cover
+      bMinji[20]  = { slots: [{ value:'Super (SEVENTEEN)' }, { value:'Growl (EXO)' }, { value:'When You / 当你 (Nien & HaYeon)' }], boost:false };
+      bHaneul[20] = { slots: [{ value:'Super (SEVENTEEN)' }, { value:'Growl (EXO)' }, { value:'When You / 当你 (Nien & HaYeon)' }], boost:false };
+      bJisoo[20]  = { slots: [{ value:'Super (SEVENTEEN)' }, { value:'Growl (EXO)' }, { value:'When You / 当你 (Nien & HaYeon)' }], boost:false };
 
       state.judges = {
         demo_minji:  { id:'demo_minji',  name:'Minji',  locked:true, isDemo:true, lastActivity:'Locked In (Demo)', ballot:bMinji },
@@ -1676,7 +1852,8 @@
     function render() {
       const bb = document.getElementById('bottom-bar');
       if (state.screen !== 'reveal') stopAndHideYtDock();
-      if (state.screen === 'landing') { bb.classList.add('hidden'); renderLanding(); }
+      if (state.screen !== 'landing') stopHeroFanAuto();
+      if (state.screen === 'landing') { bb.classList.add('hidden'); renderLanding(); startHeroFanAuto(); }
       else if (state.screen === 'host-lobby') { bb.classList.add('hidden'); renderHostLobby(); }
       else if (state.screen === 'judge') { renderJudge(); }
       else if (state.screen === 'reveal') { bb.classList.add('hidden'); renderRevealStage(); }
@@ -1686,8 +1863,7 @@
       let urlRoom = '';
       try { urlRoom = (new URLSearchParams(window.location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); } catch {}
       const saved = getSavedSession();
-      const fanMembers = ['s1', 's5', 's14', 's15', 's24'];
-      const fanHtml = fanMembers.map((mid, i) => `<div class="fan-slot fan-${i}" data-action="shuffle-fan">${renderObjektCardHtml(mid, i === 2 ? 'GRAVITY 2026' : 'HOLO DECK')}</div>`).join('');
+      const fanHtml = state.heroFanMembers.map((mid, i) => `<div class="fan-slot fan-${i}" data-action="shuffle-fan">${renderObjektCardHtml(mid, i === 2 ? 'GRAVITY 2026' : 'HOLO DECK')}</div>`).join('');
       const ticker = 'TRIPLE S • COSMO GRAVITY AWARDS 2026 • 24 CATEGORIES • S1–S24 • MSNZ &amp; AURA • LOVE&amp;POP • YOUTUBE SPOTLIGHT • ';
 
       document.getElementById('app-root').innerHTML = `
@@ -1712,7 +1888,7 @@
                   <div class="eyebrow" style="color:var(--muted); margin-bottom:8px;">Number of Judges</div>
                   <div class="flex gap-2">${[2, 3, 4].map(n => `<button type="button" class="seg-pill ${state.expectedJudges === n ? 'active' : ''}" data-action="set-judge-count" data-count="${n}">${n}</button>`).join('')}</div>
                 </div>
-                <p class="muted" style="margin:0; line-height:1.5;">Creates a 6-character room code and opens the Host Lobby, YouTube Clips manager, Anti-Duplicate Merge tool, and Reveal Stage.</p>
+                <p class="muted" style="margin:0; line-height:1.5;">Creates a 6-character room code and opens the Host Lobby, Prep Content Clips manager, YouTube Clips manager, Anti-Duplicate Merge tool, and Reveal Stage.</p>
               </div>
               <button type="button" class="btn btn-lg btn-purple cta-sweep w-full" data-action="create-host">Create Host Room ${iconSvg('arrow', 'ico')}</button>
             </section>
@@ -1736,10 +1912,17 @@
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2">
             ${saved ? `<button type="button" class="btn btn-sm btn-gold-soft" data-action="resume-session">↺ Resume (${esc(saved.roomCode)})</button>` : ''}
+            <button type="button" class="btn btn-sm btn-cyan-soft" data-action="open-prep-clips">📎 Prep Content Clips</button>
             <button type="button" class="btn btn-sm btn-pink-soft" data-action="open-yt-clips">${iconSvg('film', 'ico ico-sm')} YouTube Clips (${DEFAULT_YT_SONG_MEDIA.length})</button>
             <button type="button" class="btn btn-sm" data-action="toggle-mute">${iconSvg(state.muted ? 'mute' : 'volume', 'ico ico-sm')} ${state.muted ? 'Muted' : 'Sound On'}</button>
           </div>
         </div>`;
+
+      const fanEl = document.querySelector('.hero-fan');
+      if (fanEl) {
+        fanEl.addEventListener('mouseenter', () => { heroFanHovered = true; });
+        fanEl.addEventListener('mouseleave', () => { heroFanHovered = false; });
+      }
     }
 
     function renderHostLobby() {
@@ -1748,6 +1931,7 @@
       const lockedCnt = judges.filter(j => j.locked).length;
       const roomTiles = state.roomCode.padEnd(6, ' ').slice(0, 6).split('').map(ch => `<div class="room-tile">${esc(ch)}</div>`).join('');
       const joinLink = (() => { try { return `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(state.roomCode)}`; } catch { return `?room=${state.roomCode}`; } })();
+      const clipStats = countReadyContentClips();
 
       document.getElementById('app-root').innerHTML = `
         <div class="flex-col gap-4 pop-in">
@@ -1784,6 +1968,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2" style="border-top:1px solid var(--border); padding-top:14px;">
               <div class="flex flex-wrap gap-2">
                 <button type="button" class="btn btn-sm btn-purple-soft" data-action="load-demo">${iconSvg('sparkle', 'ico ico-sm')} Load Demo Judges</button>
+                <button type="button" class="btn btn-sm btn-gold-soft" data-action="open-prep-clips">📎 Prep Content Clips (${clipStats.ready}/${clipStats.total})</button>
                 <button type="button" class="btn btn-sm btn-pink-soft" data-action="open-yt-clips">${iconSvg('film', 'ico ico-sm')} 🎬 YouTube Clips</button>
                 <button type="button" class="btn btn-sm btn-cyan-soft" data-action="open-merge">${iconSvg('merge', 'ico ico-sm')} Anti-Duplicate Merge</button>
                 <button type="button" class="btn btn-sm" data-action="open-import">Import COSMO26:</button>
@@ -1882,14 +2067,25 @@
     function renderRevealCard(item, rank) {
       const tier = rank === 1 ? 'tier-1' : rank === 2 ? 'tier-2' : 'tier-3';
       const rankBadge = rank === 1 ? '🥇 1ST PLACE' : rank === 2 ? '🥈 2ND PLACE' : '🥉 3RD PLACE';
+      const clip = getItemClip(revealState.catId, item);
       let visual = '';
-      if (item.kind === 'song') {
-        const med = getSongMedia(item.label);
-        const ytThumb = med && med.videoId ? `https://i.ytimg.com/vi/${encodeURIComponent(med.videoId)}/maxresdefault.jpg` : '';
+
+      if ((item.kind === 'song' || item.kind === 'text') && clip && clip.videoId) {
+        const ytThumb = `https://i.ytimg.com/vi/${encodeURIComponent(clip.videoId)}/maxresdefault.jpg`;
+        visual = `<div class="media-16x9">
+          ${renderSongCoverSvg(item.label, clip.isHostClip ? 'Host Clip' : (item.sub || clip.era), clip.color || item.color)}
+          <img class="obj-real-img" data-yt-thumb="${esc(clip.videoId)}" data-thumb-step="0" src="${ytThumb}" alt="${esc(item.label)}" />
+          <span class="card-type-badge">${esc(clip.isHostClip ? 'HOST CLIP' : (clip.type || 'YOUTUBE'))}</span>
+          <div class="obj-foil"></div>
+        </div>`;
+      } else if (item.kind === 'song') {
         visual = `<div class="media-16x9">
           ${renderSongCoverSvg(item.label, item.sub, item.color)}
-          ${ytThumb ? `<img class="obj-real-img" data-yt-thumb="${esc(med.videoId)}" data-thumb-step="0" src="${ytThumb}" alt="${esc(item.label)}" />` : ''}
-          ${med ? `<span class="card-type-badge">${esc(med.type)}</span>` : ''}
+          <div class="obj-foil"></div>
+        </div>`;
+      } else if (item.kind === 'text') {
+        visual = `<div class="media-16x9">
+          ${renderSongCoverSvg(item.label, CAT_BY_ID[revealState.catId]?.title || 'Moment', '#22d3ee')}
           <div class="obj-foil"></div>
         </div>`;
       } else if (item.kind === 'combo') {
@@ -1897,14 +2093,20 @@
       } else {
         visual = `<div style="height:210px; max-width:150px; margin:0 auto; width:100%;">${renderObjektCardHtml(item.memberId || 's1', item.kind === 'objekt' ? 'OBJEKT' : 'WINNER')}</div>`;
       }
-      const medBtn = (item.kind === 'song' && getSongMedia(item.label) && state.role === 'host')
-        ? `<button type="button" class="btn btn-xs btn-cyan-soft" data-action="play-single-song" data-song="${esc(item.label)}" data-rank="${rank}" data-key="${esc(item.key)}">${iconSvg('play', 'ico ico-sm')} Play Clip</button>` : '';
+
+      const playBtn = (clip && clip.videoId && state.role === 'host')
+        ? `<button type="button" class="btn btn-xs btn-cyan-soft" data-action="play-item-clip" data-cat-id="${revealState.catId}" data-key="${esc(item.key)}" data-rank="${rank}">${iconSvg('play', 'ico ico-sm')} Play Clip</button>`
+        : '';
+      const extBtn = (clip && clip.externalUrl && !clip.videoId)
+        ? `<a class="btn btn-xs btn-pink-soft" href="${esc(clip.externalUrl)}" target="_blank" rel="noopener">Open Clip ↗</a>`
+        : '';
+
       return `<div class="reveal-card ${tier} ${ytState.activeItemKey === item.key ? 'is-playing' : ''}" data-item-key="${esc(item.key)}">
         <div class="flex justify-between items-center"><span class="pill ${rank === 1 ? 'pill-gold' : rank === 2 ? '' : 'pill-warn'}">${rankBadge}</span><span class="font-mono" style="font-weight:900; font-size:16px;">${item.points}P</span></div>
         ${visual}
         <div class="text-center"><div style="font-size:16px; font-weight:900;">${esc(item.label)}</div>${item.sub ? `<div class="muted" style="font-size:11.5px;">${esc(item.sub)}</div>` : ''}</div>
         <div class="flex flex-wrap justify-center gap-1">${(item.voters || []).map(v => `<span class="pill" style="font-size:10px; padding:3px 7px;">${esc(v.name)} +${v.pts}${v.boosted ? '⚡' : ''}</span>`).join('')}</div>
-        ${medBtn ? `<div class="flex justify-center">${medBtn}</div>` : ''}
+        ${(playBtn || extBtn) ? `<div class="flex flex-wrap justify-center gap-1">${playBtn}${extBtn}</div>` : ''}
       </div>`;
     }
 
@@ -1945,6 +2147,7 @@
           <div class="glass flex flex-wrap items-center justify-between gap-2" style="padding:12px 14px;">
             <div class="flex items-center gap-2"><button type="button" class="btn btn-sm" data-action="back-lobby">← Lobby</button><select class="select" style="width:auto; min-width:190px; padding:7px 10px;" data-select="rv-cat">${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === revealState.catId ? 'selected' : ''}>#${c.id} ${esc(c.title)}</option>`).join('')}</select></div>
             <div class="flex flex-wrap gap-1 items-center">
+              <button type="button" class="btn btn-sm btn-gold-soft" data-action="open-prep-clips" data-cat-id="${revealState.catId}">📎 Prep Clips</button>
               <button type="button" class="btn btn-sm btn-pink-soft" data-action="open-yt-clips">${iconSvg('film', 'ico ico-sm')} 🎬 YouTube Clips</button>
               <button type="button" class="btn btn-sm btn-purple-soft" data-action="open-merge">${iconSvg('merge', 'ico ico-sm')} Merge</button>
               <button type="button" class="btn btn-sm" data-action="toggle-mute">${iconSvg(state.muted ? 'mute' : 'volume', 'ico ico-sm')}</button>
@@ -1965,10 +2168,102 @@
         </div>`;
     }
 
-    /* ===================== MODALS: 🎬 YOUTUBE CLIPS, MERGE, IMPORT ===================== */
-    function closeModal() { document.getElementById('modal-root').innerHTML = ''; state.confirmResetClips = false; }
+    /* ===================== MODALS: 📎 PREP TOP 3 CLIPS, 🎬 YOUTUBE CLIPS, MERGE, IMPORT ===================== */
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+      state.confirmResetClips = false;
+      state.confirmClearPrepCat = false;
+    }
     function openModal(title, bodyHtml) {
-      document.getElementById('modal-root').innerHTML = `<div class="modal-backdrop" data-action="close-modal-bg"><div class="glass holo-outline modal-card flex-col gap-4"><div class="flex justify-between items-center"><h3 style="margin:0; font-size:18px; font-weight:900;">${esc(title)}</h3><button type="button" class="btn btn-sm" data-action="close-modal">✕</button></div>${bodyHtml}</div></div>`;
+      document.getElementById('modal-root').innerHTML = `<div class="modal-backdrop" data-action="close-modal-bg"><div class="glass holo-outline modal-card flex-col gap-4"><div class="flex justify-between items-center gap-2"><h3 style="margin:0; font-size:18px; font-weight:900;">${esc(title)}</h3><button type="button" class="btn btn-sm" data-action="close-modal">✕</button></div>${bodyHtml}</div></div>`;
+    }
+
+    function openPrepClipsModal(catIdOpt) {
+      if (catIdOpt && CAT_BY_ID[catIdOpt]) state.prepCatId = Number(catIdOpt);
+      const cid = state.prepCatId || 6;
+      const cat = CAT_BY_ID[cid] || CATEGORIES[5];
+      const ranked = computeCategoryRanking(cid);
+      const top3 = ranked.filter(x => x.rank <= 3);
+      const rankCounts = {};
+      top3.forEach(it => { rankCounts[it.rank] = (rankCounts[it.rank] || 0) + 1; });
+
+      const tabsHtml = PREP_QUICK_CATS.map(t => `<button type="button" class="btn btn-xs ${cid === t.id ? 'btn-cyan' : ''}" data-action="prep-cat-tab" data-cat-id="${t.id}">${esc(t.short)}</button>`).join('');
+
+      const rowsHtml = top3.length ? top3.map(it => {
+        const stored = getContentClipEntry(cid, it)?.data || null;
+        const resolved = getItemClip(cid, it);
+        const rawUrl = (stored && (stored.rawUrl || stored.videoId || stored.externalUrl)) || '';
+        const startSec = stored && Number.isFinite(Number(stored.start)) ? Number(stored.start) : (resolved ? resolved.start : 0);
+        const endSec = stored && Number.isFinite(Number(stored.end)) ? Number(stored.end) : (resolved ? resolved.end : startSec + 15);
+        const isTie = (rankCounts[it.rank] || 0) > 1;
+        const rankPill = it.rank === 1 ? '🥇 #1' : it.rank === 2 ? '🥈 #2' : '🥉 #3';
+        const statusPill = (stored && stored.videoId)
+          ? `<span class="pill pill-ok">YT Snippet Ready</span>`
+          : (stored && stored.externalUrl)
+            ? `<span class="pill pill-warn">External Link</span>`
+            : (resolved && resolved.videoId)
+              ? `<span class="pill pill-cyan">Default Song Clip</span>`
+              : `<span class="pill">No Clip</span>`;
+        const openHref = (stored && stored.videoId)
+          ? `https://www.youtube.com/watch?v=${encodeURIComponent(stored.videoId)}&t=${Math.floor(startSec)}s`
+          : (stored && stored.externalUrl)
+            ? stored.externalUrl
+            : (resolved && resolved.videoId)
+              ? `https://www.youtube.com/watch?v=${encodeURIComponent(resolved.videoId)}&t=${Math.floor(resolved.start)}s`
+              : '';
+        const thumbVid = (stored && stored.videoId) || (resolved && resolved.videoId) || '';
+
+        return `<div class="yt-clip-row">
+          <div class="media-16x9">
+            ${renderSongCoverSvg(it.label, cat.title, it.color || '#22d3ee')}
+            ${thumbVid ? `<img class="obj-real-img" data-yt-thumb="${esc(thumbVid)}" data-thumb-step="0" src="https://i.ytimg.com/vi/${encodeURIComponent(thumbVid)}/hqdefault.jpg" alt="${esc(it.label)}" />` : ''}
+          </div>
+          <div class="flex-col gap-2">
+            <div class="flex flex-wrap justify-between items-center gap-1">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="pill ${it.rank === 1 ? 'pill-gold' : ''}" style="font-size:10px; padding:2px 7px;">${rankPill} · ${it.points}P</span>
+                ${isTie ? `<span class="pill pill-warn" style="font-size:10px; padding:2px 6px;">⚡ TIE</span>` : ''}
+                <strong class="${state.prepHideNames ? 'prep-spoiler-blur' : ''}" style="font-size:13.5px;">${esc(it.label)}</strong>
+                ${it.sub ? `<span class="muted ${state.prepHideNames ? 'prep-spoiler-blur' : ''}" style="font-size:11px;">(${esc(it.sub)})</span>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-1 items-center">
+                ${statusPill}
+                ${thumbVid ? `<button type="button" class="btn btn-xs btn-cyan-soft" data-action="prep-preview-row" data-cat-id="${cid}" data-key="${esc(it.key)}" data-rank="${it.rank}">▶ Preview</button>` : ''}
+                ${openHref ? `<a class="btn btn-xs btn-pink-soft" href="${esc(openHref)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+                ${stored ? `<button type="button" class="btn btn-xs btn-err-soft" data-action="prep-clear-row" data-cat-id="${cid}" data-key="${esc(it.key)}">✕ Clear</button>` : ''}
+              </div>
+            </div>
+            <input class="input" style="font-size:12px; padding:7px 9px;" placeholder="Paste YouTube / Shorts / Live URL (or TikTok / IG / COSMO link)" value="${esc(rawUrl)}" data-prep-url="${esc(it.key)}" data-cat-id="${cid}" data-label="${esc(it.label)}" />
+            <div class="prep-time-grid">
+              <input class="input font-mono" style="font-size:12px; padding:6px 8px;" placeholder="Start (e.g. 1:30 or 90)" value="${esc(fmtTime(startSec))}" data-prep-time="start" data-key="${esc(it.key)}" data-cat-id="${cid}" data-label="${esc(it.label)}" />
+              <input class="input font-mono" style="font-size:12px; padding:6px 8px;" placeholder="End (e.g. 1:45 or 105)" value="${esc(fmtTime(endSec))}" data-prep-time="end" data-key="${esc(it.key)}" data-cat-id="${cid}" data-label="${esc(it.label)}" />
+              <div class="flex gap-1">
+                <button type="button" class="btn btn-xs" data-action="prep-dur" data-dur="15" data-cat-id="${cid}" data-key="${esc(it.key)}" data-label="${esc(it.label)}">+15s</button>
+                <button type="button" class="btn btn-xs" data-action="prep-dur" data-dur="20" data-cat-id="${cid}" data-key="${esc(it.key)}" data-label="${esc(it.label)}">+20s</button>
+                <button type="button" class="btn btn-xs" data-action="prep-dur" data-dur="30" data-cat-id="${cid}" data-key="${esc(it.key)}" data-label="${esc(it.label)}">+30s</button>
+              </div>
+            </div>
+            ${(stored && stored.externalUrl && !stored.videoId) ? `<div class="muted" style="font-size:11px; color:#fde68a;">External link saved — non-YouTube links display an 'Open Clip ↗' button during the reveal. Paste a YouTube/Shorts reupload for inline snippet playback.</div>` : ''}
+          </div>
+        </div>`;
+      }).join('') : `<div class="glass text-center muted" style="padding:28px 16px;">No votes for <strong>#${cid} ${esc(cat.title)}</strong> yet — load Demo Judges or wait for judges to lock in.</div>`;
+
+      openModal(`📎 Prep Top 3 Clips — #${cid} ${cat.title}`, `
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div class="yt-status-banner" style="flex:1; min-width:240px;">Host Private Prep — keep off screen-share while pasting winner links!</div>
+          <button type="button" class="btn btn-sm ${state.prepHideNames ? 'btn-gold' : ''}" data-action="prep-toggle-blur">${state.prepHideNames ? '👁 Show Names' : '🙈 Hide Names'}</button>
+        </div>
+        <div class="flex flex-wrap gap-1 items-center">${tabsHtml}</div>
+        <div class="flex items-center gap-2">
+          <span class="eyebrow" style="white-space:nowrap;">All 24 Categories:</span>
+          <select class="select" style="padding:7px 10px;" data-select="prep-cat">${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === cid ? 'selected' : ''}>#${c.id} ${esc(c.title)}</option>`).join('')}</select>
+        </div>
+        <div class="flex-col gap-2" style="max-height:390px; overflow-y:auto; padding-right:4px;">${rowsHtml}</div>
+        <div class="flex flex-wrap justify-between items-center gap-2" style="border-top:1px solid var(--border); padding-top:12px;">
+          <button type="button" class="btn btn-sm ${state.confirmClearPrepCat ? 'btn-err-soft' : ''}" data-action="prep-clear-cat" data-cat-id="${cid}">${state.confirmClearPrepCat ? 'Click again to confirm Clear Category' : "Clear This Category's Clips"}</button>
+          <button type="button" class="btn btn-sm btn-cyan" data-action="prep-done">Done</button>
+        </div>
+      `);
     }
 
     function openYtClipsModal() {
@@ -1989,7 +2284,7 @@
               <div><strong>${esc(base.title)}</strong> <span class="pill pill-cyan" style="font-size:10px; padding:2px 6px;">${esc(base.unit)}</span> <span class="pill" style="font-size:10px; padding:2px 6px;">${esc(base.type)}</span></div>
               <div class="flex gap-1">
                 <button type="button" class="btn btn-xs btn-cyan-soft" data-action="yt-modal-preview" data-title="${esc(base.title)}">▶ Preview</button>
-                <a class="btn btn-xs btn-pink-soft" href="https://www.youtube.com/watch?v=${encodeURIComponent(med.videoId)}&t=${Math.floor(med.start)}s" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <a class="btn btn-xs btn-pink-soft" href="https://www.youtube.com/watch?v=${encodeURIComponent(med.videoId)}&t=${Math.floor(med.start)}s" target="_blank" rel="noopener">Open ↗</a>
                 <button type="button" class="btn btn-xs" data-action="yt-reset-row" data-slug="${esc(slug)}">Reset</button>
               </div>
             </div>
@@ -2003,7 +2298,7 @@
       }).join('');
 
       openModal(`🎬 YouTube Clips Manager (${DEFAULT_YT_SONG_MEDIA.length} Verified)`, `
-        <div class="yt-status-banner">Clips play from YouTube IFrame embeds on the live reveal stage (below the card so holograms &amp; sparkles stay unobstructed). Works best on HTTPS (GitHub Pages) or <code>http://localhost</code> — <code>file://</code> or sandboxed previews trigger YouTube Error 153. Default timestamps (<code>0:45–1:00</code>, or <code>0:15–0:30</code> for intros) are editable preview windows — tune them to each song's chorus drop.</div>
+        <div class="yt-status-banner">Clips play from YouTube IFrame embeds on the live reveal stage (below the card so holograms &amp; sparkles stay unobstructed). Works best on HTTPS (GitHub Pages) or <code>http://localhost</code> — <code>file://</code> or sandboxed previews trigger YouTube Error 153. Default timestamps are editable preview windows — tune them to each song's chorus drop.</div>
         <div class="flex flex-wrap gap-2 items-center">
           <input id="yt-clips-search" class="input" style="flex:1; min-width:180px;" placeholder="Search song, unit, or era…" value="${esc(state.clipsSearch)}" data-input="yt-search" />
           <div class="flex flex-wrap gap-1">${eras.map(er => `<button type="button" class="btn btn-xs ${state.clipsEraFilter === er ? 'btn-purple' : ''}" data-action="yt-era-filter" data-era="${esc(er)}">${esc(er)}</button>`).join('')}</div>
@@ -2065,7 +2360,6 @@
       if (!img || img.tagName !== 'IMG') return;
       const vid = img.getAttribute('data-yt-thumb');
       if (vid) {
-        // Detect YouTube's 120x90 grey missing-thumbnail placeholder
         if (img.naturalWidth <= 120 && img.naturalHeight <= 90) {
           const step = Number(img.getAttribute('data-thumb-step') || '0');
           if (step === 0) { img.setAttribute('data-thumb-step', '1'); img.src = `https://i.ytimg.com/vi/${encodeURIComponent(vid)}/sddefault.jpg`; return; }
@@ -2078,6 +2372,10 @@
         else img.style.display = 'none';
       }
     }, true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state.screen === 'landing' && !heroFanTimer) startHeroFanAuto();
+    });
 
     document.addEventListener('click', (ev) => {
       const el = ev.target.closest('[data-action]');
@@ -2112,7 +2410,66 @@
         try { navigator.clipboard.writeText(exportCosmoCode()); toast('COSMO26: code copied!', 'ok'); } catch { toast('Copy failed', 'err'); }
       } else if (act === 'reset-session') { state.judges = {}; state.mergeMap = {}; persistSession(); toast('Session reset.', 'ok'); render(); }
       else if (act === 'toggle-mute') { state.muted = !state.muted; render(); }
-      else if (act === 'shuffle-fan') { MEMBERS.forEach(m => drawFromDeck(m.id, true)); render(); }
+      else if (act === 'shuffle-fan') {
+        refreshHeroFanCards(true);
+        startHeroFanAuto();
+      }
+      else if (act === 'open-prep-clips') {
+        const cid = Number(el.getAttribute('data-cat-id')) || (state.screen === 'reveal' ? revealState.catId : state.prepCatId || 6);
+        state.confirmClearPrepCat = false;
+        openPrepClipsModal(cid);
+      }
+      else if (act === 'prep-cat-tab') { state.confirmClearPrepCat = false; openPrepClipsModal(Number(el.getAttribute('data-cat-id')) || 6); }
+      else if (act === 'prep-toggle-blur') { state.prepHideNames = !state.prepHideNames; openPrepClipsModal(state.prepCatId); }
+      else if (act === 'prep-dur') {
+        const cid = Number(el.getAttribute('data-cat-id')) || state.prepCatId;
+        const key = el.getAttribute('data-key');
+        const label = el.getAttribute('data-label') || '';
+        const dur = Number(el.getAttribute('data-dur')) || 15;
+        const sk = `${cid}::${key}`;
+        const cur = state.contentClips[sk] || { labelNorm: normText(label), videoId: '', externalUrl: '', rawUrl: '', start: 0, end: 15 };
+        cur.start = Math.max(0, Number(cur.start) || 0);
+        cur.end = cur.start + dur;
+        state.contentClips[sk] = cur;
+        saveContentClips();
+        openPrepClipsModal(cid);
+        toast(`Set duration to +${dur}s (${fmtTime(cur.start)}–${fmtTime(cur.end)})`, 'ok');
+      }
+      else if (act === 'prep-clear-row') {
+        const cid = Number(el.getAttribute('data-cat-id')) || state.prepCatId;
+        const key = el.getAttribute('data-key');
+        delete state.contentClips[`${cid}::${key}`];
+        saveContentClips();
+        openPrepClipsModal(cid);
+        toast('Cleared clip for this winner.', 'ok');
+      }
+      else if (act === 'prep-clear-cat') {
+        const cid = Number(el.getAttribute('data-cat-id')) || state.prepCatId;
+        if (!state.confirmClearPrepCat) { state.confirmClearPrepCat = true; openPrepClipsModal(cid); return; }
+        const prefix = `${cid}::`;
+        Object.keys(state.contentClips).forEach(k => { if (k.startsWith(prefix)) delete state.contentClips[k]; });
+        state.confirmClearPrepCat = false;
+        saveContentClips();
+        openPrepClipsModal(cid);
+        toast(`Cleared all clips for #${cid}.`, 'ok');
+      }
+      else if (act === 'prep-preview-row') {
+        const cid = Number(el.getAttribute('data-cat-id')) || state.prepCatId;
+        const key = el.getAttribute('data-key');
+        const rk = Number(el.getAttribute('data-rank')) || 1;
+        const it = computeCategoryRanking(cid).find(x => x.key === key);
+        const clip = it ? getItemClip(cid, it) : null;
+        if (clip && clip.videoId) {
+          state.role = 'host';
+          closeModal();
+          playSpotlightClip(clip, `PREVIEW #${rk}`, it.key, null);
+        }
+      }
+      else if (act === 'prep-done') {
+        closeModal();
+        if (state.screen === 'reveal') renderRevealStage();
+        else if (state.screen === 'host-lobby') renderHostLobby();
+      }
       else if (act === 'open-yt-clips') { openYtClipsModal(); }
       else if (act === 'open-import') { openImportModal(); }
       else if (act === 'open-merge') { openMergeModal(); }
@@ -2169,10 +2526,15 @@
         triggerYtClipDone(ytState.clipToken);
       } else if (act === 'yt-toggle-autoplay') { state.ytAutoPlay = !state.ytAutoPlay; updateYtDockControls('', null); }
       else if (act === 'yt-toggle-unmuted') { state.ytStartUnmuted = !state.ytStartUnmuted; updateYtDockControls('', null); }
-      else if (act === 'play-single-song') {
-        const med = getSongMedia(el.getAttribute('data-song'));
+      else if (act === 'play-item-clip') {
+        const cid = Number(el.getAttribute('data-cat-id')) || revealState.catId;
+        const key = el.getAttribute('data-key');
         const rk = Number(el.getAttribute('data-rank')) || 1;
-        if (med) playSpotlightClip(med, rk === 1 ? '🥇 1ST PLACE' : rk === 2 ? '🥈 2ND PLACE' : '🥉 3RD PLACE', el.getAttribute('data-key'), null);
+        const it = computeCategoryRanking(cid).find(x => x.key === key);
+        const clip = it ? getItemClip(cid, it) : null;
+        if (clip && clip.videoId) {
+          playSpotlightClip(clip, rk === 1 ? '🥇 1ST PLACE' : rk === 2 ? '🥈 2ND PLACE' : '🥉 3RD PLACE', it.key, null);
+        }
       }
       // Judge Ballot Actions
       else if (act === 'cat-prev' && state.catIdx > 0) { state.catIdx--; state.acSlot = null; render(); }
@@ -2251,7 +2613,58 @@
     document.addEventListener('change', (ev) => {
       const el = ev.target;
       if (el.getAttribute?.('data-select') === 'rv-cat') { openRevealCategory(Number(el.value) || 1); }
-      else if (el.hasAttribute?.('data-yt-edit')) {
+      else if (el.getAttribute?.('data-select') === 'prep-cat') { state.confirmClearPrepCat = false; openPrepClipsModal(Number(el.value) || 6); }
+      else if (el.hasAttribute?.('data-prep-url')) {
+        const cid = Number(el.getAttribute('data-cat-id')) || state.prepCatId;
+        const key = el.getAttribute('data-prep-url');
+        const label = el.getAttribute('data-label') || '';
+        const sk = `${cid}::${key}`;
+        const raw = el.value.trim();
+        if (!raw) {
+          delete state.contentClips[sk];
+          saveContentClips();
+          openPrepClipsModal(cid);
+          return;
+        }
+        const parsed = parseMediaLink(raw);
+        if (!parsed.videoId && !parsed.externalUrl) {
+          toast('Paste a valid YouTube URL/ID or https:// link.', 'err');
+          return;
+        }
+        const prev = state.contentClips[sk] || {};
+        const start = parsed.start !== null ? parsed.start : (Number.isFinite(Number(prev.start)) ? Number(prev.start) : 0);
+        const end = parsed.start !== null ? start + 15 : (Number.isFinite(Number(prev.end)) && Number(prev.end) >= start + 3 ? Number(prev.end) : start + 15);
+        state.contentClips[sk] = {
+          labelNorm: normText(label),
+          rawUrl: raw,
+          videoId: parsed.videoId,
+          externalUrl: parsed.externalUrl,
+          start,
+          end
+        };
+        saveContentClips();
+        openPrepClipsModal(cid);
+        toast(parsed.videoId ? `Saved YouTube clip (${fmtTime(start)}–${fmtTime(end)})!` : 'Saved external link!', 'ok');
+      } else if (el.hasAttribute?.('data-prep-time')) {
+        const cid = Number(el.getAttribute('data-cat-id')) || state.prepCatId;
+        const key = el.getAttribute('data-key');
+        const field = el.getAttribute('data-prep-time');
+        const label = el.getAttribute('data-label') || '';
+        const sk = `${cid}::${key}`;
+        const secs = parseTimeInput(el.value);
+        if (!Number.isFinite(secs)) { toast('Enter seconds or mm:ss (e.g. 1:30).', 'err'); return; }
+        const cur = state.contentClips[sk] || { labelNorm: normText(label), rawUrl: '', videoId: '', externalUrl: '', start: 0, end: 15 };
+        if (field === 'start') {
+          cur.start = secs;
+          if (!Number.isFinite(Number(cur.end)) || cur.end < cur.start + 3) cur.end = cur.start + 15;
+        } else {
+          cur.end = Math.max((Number(cur.start) || 0) + 3, secs);
+        }
+        state.contentClips[sk] = cur;
+        saveContentClips();
+        el.value = fmtTime(field === 'start' ? cur.start : cur.end);
+        toast(`Saved ${field}: ${fmtTime(secs)}`, 'ok');
+      } else if (el.hasAttribute?.('data-yt-edit')) {
         const slug = el.getAttribute('data-slug'), field = el.getAttribute('data-yt-edit'), title = el.getAttribute('data-title');
         const base = DEFAULT_YT_BY_SLUG[slug] || { title, videoId: '', start: 45, end: 60 };
         const cur = state.ytOverrides[slug] || { title, videoId: base.videoId, start: base.start, end: base.end };
