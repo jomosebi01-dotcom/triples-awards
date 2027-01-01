@@ -194,20 +194,6 @@
     .hero-fan:hover .fan-3 { transform: translateX(78px) translateY(4px) rotate(12deg) scale(0.98); }
     .hero-fan:hover .fan-4 { transform: translateX(144px) translateY(14px) rotate(24deg) scale(0.9); }
     .fan-slot:hover { z-index: 8; }
-    @keyframes fanFlipOut {
-      from { transform: rotateY(0deg) scale(1); opacity: 1; }
-      to { transform: rotateY(90deg) scale(0.92); opacity: 0.2; }
-    }
-    @keyframes fanFlipIn {
-      from { transform: rotateY(-90deg) scale(0.92); opacity: 0.2; }
-      to { transform: rotateY(0deg) scale(1); opacity: 1; }
-    }
-    .fan-slot.fan-flip-out .obj-card {
-      animation: fanFlipOut 0.22s ease-in forwards;
-    }
-    .fan-slot.fan-flip-in .obj-card {
-      animation: fanFlipIn 0.28s var(--ease) both;
-    }
     @media (max-width: 460px) {
       .hero-fan { height: 150px; }
       .fan-slot { width: 78px; height: 118px; }
@@ -490,7 +476,7 @@
     .toast.ok { border-color: rgba(16, 185, 129, 0.72); color: #a7f3d0; }
 
     @media (prefers-reduced-motion: reduce) {
-      .aurora-orb, .marquee-track, .broadcast-pill::after, .cta-sweep::after, .obj-foil, .radar-ring::before, .dot-live, .eq-bars span, .fan-slot.fan-flip-out .obj-card, .fan-slot.fan-flip-in .obj-card {
+      .aurora-orb, .marquee-track, .broadcast-pill::after, .cta-sweep::after, .obj-foil, .radar-ring::before, .dot-live, .eq-bars span {
         animation: none !important;
       }
     }
@@ -652,8 +638,26 @@
       { title: "DNA",                  videoId: "QhOtp2tWTY0", backupId: "1AzgSkwghBk", type: "VISUAL CLIP",      start: 45, end: 60, era: "2026 Units",      unit: "sun",     color: "#f59e0b" },
       { title: "Welcome to Heaven",    videoId: "7MMIyGA5pOA", backupId: "SD3HXQyagJU", type: "VISUAL CLIP",      start: 45, end: 60, era: "2026 Units",      unit: "neptune", color: "#22d3ee" },
       { title: "See You",              videoId: "WkptjgfQA40", backupId: "gLf3PiqE3PE", type: "VISUAL CLIP",      start: 45, end: 60, era: "2026 Units",      unit: "zenith",  color: "#ec4899" },
-      { title: "Dream Drip",           videoId: "eznv4iznl_w", backupId: "1v4woUDVD1U", type: "OFFICIAL MV",      start: 45, end: 60, era: "2026 Units",      unit: "Aura",    color: "#fb923c" }
+      { title: "Dream Drip",           videoId: "eznv4iznl_w", backupId: "1v4woUDVD1U", type: "OFFICIAL MV",      start: 45, end: 60, era: "2026 Units",      unit: "Aura",    color: "#fb923c" },
+      { title: "When You (当你)",                      videoId: "xkTYvmgas6Q", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "Nien, HaYeon", color: "#f472b6" },
+      { title: "Torisetsu (トリセツ)",                  videoId: "wO8pLBpfCC4", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "Kaede, Kotone, Mayu, Lynn", color: "#fbbf24" },
+      { title: "Hate that i made you love me",          videoId: "z9DtOIrcv_E", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "DaHyun", color: "#a78bfa" },
+      { title: "Jakgan Doey Sombun (จากกันโดยสมบูรณ์)", videoId: "qPjlS-L_BHE", backupId: "",            type: "OFFICIAL COVER",  start: 45, end: 60, era: "Best Covers", unit: "Sullin", color: "#79B39E" },
+      { title: "Super (손오공) [SEVENTEEN]",             videoId: "NkIUy76a4t4", backupId: "frLDKMjGsJE", type: "COVER STAGE",     start: 40, end: 55, era: "Best Covers", unit: "OT13 · KCON Japan 2025", color: "#f59e0b" },
+      { title: "Growl (으르렁) [EXO]",                  videoId: "OToASD5wifo", backupId: "",            type: "COVER STAGE",     start: 45, end: 60, era: "Best Covers", unit: "OT24 · KBS Song Festival 2025", color: "#22d3ee" },
+      { title: "Fake Love [BTS]",                       videoId: "jHed5souwYM", backupId: "",            type: "COVER STAGE",     start: 45, end: 60, era: "Best Covers", unit: "11 Members · HMA 2025", color: "#c084fc" },
+      { title: "Psycho [Red Velvet]",                   videoId: "2yhlXHolk7k", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "moon · ANDLESS Seoul", color: "#8b5cf6" },
+      { title: "Replay (누난 너무 예뻐) [SHINee]",       videoId: "J7ajE8V10P8", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "zenith · ANDLESS Seoul", color: "#ec4899" },
+      { title: "CHEER UP [TWICE]",                      videoId: "nj67MkjL0Ew", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "sun · ANDLESS Seoul", color: "#f59e0b" },
+      { title: "Mr.Mr. [Girls' Generation]",            videoId: "JAZc-Orz0AI", backupId: "",            type: "TOUR COVER",      start: 45, end: 60, era: "Best Covers", unit: "neptune · ANDLESS Seoul", color: "#22d3ee" },
+      { title: "LION [(G)I-DLE]",                       videoId: "D3azGEaCmHs", backupId: "ltdV3L_GSp8", type: "SEED STAGE",      start: 45, end: 60, era: "Best Covers", unit: "YuBin, HyeRin, ChaeYeon, DaHyun, YeonJi, Nien", color: "#d97706" },
+      { title: "AS IF IT'S YOUR LAST [BLACKPINK]",      videoId: "LSfgvfIYcP4", backupId: "zJR1suvD3t4", type: "SEED STAGE",      start: 45, end: 60, era: "Best Covers", unit: "NaKyoung, SooMin, Kaede, SoHyun", color: "#ec4899" },
+      { title: "You And I [Park Bom / 2NE1]",           videoId: "c9h4jiEBjrQ", backupId: "",            type: "BROADCAST COVER", start: 45, end: 60, era: "Best Covers", unit: "DaHyun · MBC WORLD", color: "#f43f5e" },
+      { title: "I [Taeyeon]",                           videoId: "al5IKOF5GUs", backupId: "",            type: "LIVE COVER",      start: 45, end: 60, era: "Best Covers", unit: "ShiOn, DaHyun · Studio TikiTaka", color: "#38bdf8" },
+      { title: "1st Fan Concert Japan Cover Medley",    videoId: "e9AotXIm88s", backupId: "",            type: "COVER MEDLEY",    start: 45, end: 60, era: "Best Covers", unit: "tripleS ∞!", color: "#10b981" },
+      { title: "First Love (초련) [Clon]",              videoId: "8LXLPP-vXEA", backupId: "",            type: "COLLAB STAGE",    start: 45, end: 60, era: "Best Covers", unit: "tripleS × Kep1er × UNIS · KBS 2024", color: "#fb923c" }
     ];
+    const COVER_NOMINEES = DEFAULT_YT_SONG_MEDIA.filter(s => s.era === "Best Covers");
     const DEFAULT_YT_BY_SLUG = Object.fromEntries(DEFAULT_YT_SONG_MEDIA.map(s => [normalizeSongSlug(s.title), s]));
 
     /* ===================== DATA: 24 MEMBERS (S1–S24) ===================== */
@@ -772,7 +776,7 @@
       { id:17, act:'Act III — Music & Discography', title:'2026 Comeback & Single Ranking', type:'song',    nomineeScope:'songs_2026',      desc:'Strictly the 17 official 2026 songs.' },
       { id:18, act:'Act III — Music & Discography', title:'All-Time Discography Ranking', type:'song',      nomineeScope:'all_songs',       desc:'Search any tripleS song or write in.' },
       { id:19, act:'Act IV — Performance Excellence', title:'Song of the Year (SOTY)',    type:'song',   nomineeScope:'soty_2026', desc:'17 official 2026 songs (+ Beyond Beauty toggle).' },
-      { id:20, act:'Act IV — Performance Excellence', title:'Best Cover',                 type:'text',   desc:'Best vocal, dance, or special cover.' },
+      { id:20, act:'Act IV — Performance Excellence', title:'Best Cover',                 type:'cover',  allowNote:true, desc:'17 verified tripleS covers & stages (or write in any other).' },
       { id:21, act:'Act IV — Performance Excellence', title:'Best Live Performance',      type:'song',   nomineeScope:'all_songs', allowNote:true, desc:'Any song + performance highlight note.' },
       { id:22, act:'Act V — Daesangs', title:'Underrated Member of the Year', type:'member', desc:'Grand Prize: most underrated member.' },
       { id:23, act:'Act V — Daesangs', title:'Most Improved Member',          type:'member', desc:'Grand Prize: biggest growth in 2026.' },
@@ -921,9 +925,12 @@
         const tierColor = rankLabel.includes('1ST') ? '#fbbf24' : rankLabel.includes('2ND') ? '#cbd5e1' : '#22d3ee';
         dock.style.setProperty('--dock-border', tierColor);
         dock.style.setProperty('--dock-glow', tierColor + '44');
-        document.getElementById('yt-dock-rank').textContent = rankLabel;
-        document.getElementById('yt-dock-title').textContent = `${med.title} (${med.unit})`;
-        document.getElementById('yt-dock-time').textContent = `${fmtTime(med.start)}–${fmtTime(med.end)}`;
+        const rkEl = document.getElementById('yt-dock-rank');
+        if (rkEl) rkEl.textContent = rankLabel;
+        const tiEl = document.getElementById('yt-dock-title');
+        if (tiEl) tiEl.textContent = `${med.title} (${med.unit})`;
+        const tmEl = document.getElementById('yt-dock-time');
+        if (tmEl) tmEl.textContent = `${fmtTime(med.start)}–${fmtTime(med.end)}`;
         const ext = document.getElementById('yt-dock-ext-link');
         if (ext) ext.href = `https://www.youtube.com/watch?v=${encodeURIComponent(med.videoId)}&t=${Math.floor(med.start)}s`;
       }
@@ -1083,12 +1090,13 @@
       }, durMs);
 
       try {
+        const muteBtn = document.getElementById('yt-btn-mute');
         if (state.ytStartUnmuted && !state.muted) {
           ytState.player.unMute();
-          document.getElementById('yt-btn-mute').textContent = '🔊 Mute';
+          if (muteBtn) muteBtn.textContent = '🔊 Mute';
         } else {
           ytState.player.mute();
-          document.getElementById('yt-btn-mute').textContent = '🔇 Unmute';
+          if (muteBtn) muteBtn.textContent = '🔇 Unmute';
         }
         // CRITICAL: OBJECT syntax ONLY so endSeconds is honored!
         ytState.player.loadVideoById({ videoId: med.videoId, startSeconds: med.start, endSeconds: med.end });
@@ -1351,6 +1359,11 @@
         const sObj = ALL_TRIPLES_SONGS.find(s => normalizeSongSlug(s.title) === slug);
         return { key: 'sng:' + slug, label: String(item.value || ''), sub: item.note || (sObj ? sObj.album : 'tripleS'), color: sObj ? sObj.color : '#22d3ee', kind: 'song' };
       }
+      if (cat.type === 'cover') {
+        const slug = normalizeSongSlug(item.value);
+        const covObj = COVER_NOMINEES.find(s => normalizeSongSlug(s.title) === slug) || DEFAULT_YT_BY_SLUG[slug] || null;
+        return { key: 'cov:' + slug, label: String(item.value || ''), sub: item.note || (covObj ? `${covObj.unit} · ${covObj.type}` : 'Cover'), color: covObj ? covObj.color : '#ec4899', kind: 'song' };
+      }
       if (cat.type === 'member') {
         const m = MEMBER_BY_ID[item.value];
         return { key: 'mem:' + (item.value || ''), label: m ? `${m.code} ${m.name}` : String(item.value || ''), sub: '', memberId: item.value || 's1', kind: 'member' };
@@ -1460,7 +1473,7 @@
     }
 
     function playRankGroupSnippetsSequentially(step, tok) {
-      const songCat = [16, 17, 18, 19, 21].includes(revealState.catId);
+      const songCat = [16, 17, 18, 19, 20, 21].includes(revealState.catId);
       if (state.role !== 'host' || !state.ytAutoPlay || !songCat) {
         if (revealState.autoPlay && !revealState.paused) scheduleAutoStep();
         return;
@@ -1579,7 +1592,7 @@
         17: { slots: [{ value:'Andless' }, { value:'Baby Flower' }, { value:'Lit Pop' }], boost:false },
         18: { slots: [{ value:'Girls Never Die' }, { value:'Generation' }, { value:'Baby Flower' }], boost:false },
         19: { slots: [{ value:'Baby Flower' }, { value:'Andless' }, { value:'Dream Drip' }], boost:false },
-        20: { slots: [{ value:'Acoustic Medley Cover' }, { value:'Band Ver. Showcase' }, { value:'Special Dance Break' }], boost:false },
+        20: { slots: [{ value:"Growl (으르렁) [EXO]" }, { value:"Super (손오공) [SEVENTEEN]" }, { value:"When You (当你)" }], boost:false },
         21: { slots: [{ value:'Andless', note:'Encore vocals' }, { value:'Baby Flower', note:'Final chorus fanchant' }, { value:'Lit Pop', note:'Year-end stage' }], boost:false },
         22: { slots: [{ value:'s22' }, { value:'s16' }, { value:'s19' }], boost:false },
         23: { slots: [{ value:'s18' }, { value:'s23' }, { value:'s21' }], boost:false },
@@ -1659,79 +1672,10 @@
       return c;
     }
 
-    /* ===================== HERO FAN RANDOM SHUFFLER ===================== */
-    const fanState = {
-      members: null,
-      timer: null,
-      paused: false,
-      swapToken: 0
-    };
-    function pickRandomFanMembers(prev) {
-      const prevKey = (prev || []).slice().sort().join(',');
-      let next = fisherYates(MEMBERS.map(m => m.id)).slice(0, 5);
-      let guard = 0;
-      while (next.slice().sort().join(',') === prevKey && guard < 10) {
-        next = fisherYates(MEMBERS.map(m => m.id)).slice(0, 5);
-        guard++;
-      }
-      return next;
-    }
-    function stopHeroFanLoop() {
-      if (fanState.timer) { clearInterval(fanState.timer); fanState.timer = null; }
-      fanState.swapToken += 1;
-    }
-    function startHeroFanLoop() {
-      if (fanState.timer) { clearInterval(fanState.timer); fanState.timer = null; }
-      if (state.screen !== 'landing') return;
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
-      fanState.timer = setInterval(() => {
-        if (state.screen !== 'landing' || fanState.paused || document.hidden) return;
-        shuffleHeroFan(false);
-      }, 4500);
-    }
-    function shuffleHeroFan(manual) {
-      const fanEl = document.querySelector('.hero-fan');
-      if (!fanEl || state.screen !== 'landing') return;
-      const tok = ++fanState.swapToken;
-      const nextMembers = pickRandomFanMembers(fanState.members);
-      fanState.members = nextMembers;
-      MEMBERS.forEach(m => drawFromDeck(m.id, true));
-      const slots = fanEl.querySelectorAll('.fan-slot');
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced) {
-        slots.forEach(s => { s.classList.remove('fan-flip-out', 'fan-flip-in'); });
-      }
-      slots.forEach((slot, i) => {
-        const mid = nextMembers[i];
-        const label = i === 2 ? 'GRAVITY 2026' : 'HOLO DECK';
-        if (reduced) {
-          slot.innerHTML = renderObjektCardHtml(mid, label);
-          return;
-        }
-        const delay = i * 90;
-        setTimeout(() => {
-          if (tok !== fanState.swapToken || state.screen !== 'landing') return;
-          slot.classList.add('fan-flip-out');
-          setTimeout(() => {
-            if (tok !== fanState.swapToken || state.screen !== 'landing') return;
-            slot.classList.remove('fan-flip-out');
-            slot.innerHTML = renderObjektCardHtml(mid, label);
-            slot.classList.add('fan-flip-in');
-            setTimeout(() => {
-              slot.classList.remove('fan-flip-in');
-            }, 300);
-          }, 220);
-        }, delay);
-      });
-      if (manual) startHeroFanLoop();
-    }
-
     /* ===================== RENDERERS ===================== */
     function render() {
       const bb = document.getElementById('bottom-bar');
       if (state.screen !== 'reveal') stopAndHideYtDock();
-      if (state.screen !== 'landing') stopHeroFanLoop();
       if (state.screen === 'landing') { bb.classList.add('hidden'); renderLanding(); }
       else if (state.screen === 'host-lobby') { bb.classList.add('hidden'); renderHostLobby(); }
       else if (state.screen === 'judge') { renderJudge(); }
@@ -1742,8 +1686,8 @@
       let urlRoom = '';
       try { urlRoom = (new URLSearchParams(window.location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); } catch {}
       const saved = getSavedSession();
-      if (!fanState.members) fanState.members = pickRandomFanMembers([]);
-      const fanHtml = fanState.members.map((mid, i) => `<div class="fan-slot fan-${i}" data-action="shuffle-fan">${renderObjektCardHtml(mid, i === 2 ? 'GRAVITY 2026' : 'HOLO DECK')}</div>`).join('');
+      const fanMembers = ['s1', 's5', 's14', 's15', 's24'];
+      const fanHtml = fanMembers.map((mid, i) => `<div class="fan-slot fan-${i}" data-action="shuffle-fan">${renderObjektCardHtml(mid, i === 2 ? 'GRAVITY 2026' : 'HOLO DECK')}</div>`).join('');
       const ticker = 'TRIPLE S • COSMO GRAVITY AWARDS 2026 • 24 CATEGORIES • S1–S24 • MSNZ &amp; AURA • LOVE&amp;POP • YOUTUBE SPOTLIGHT • ';
 
       document.getElementById('app-root').innerHTML = `
@@ -1792,17 +1736,10 @@
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2">
             ${saved ? `<button type="button" class="btn btn-sm btn-gold-soft" data-action="resume-session">↺ Resume (${esc(saved.roomCode)})</button>` : ''}
-            <button type="button" class="btn btn-sm btn-pink-soft" data-action="open-yt-clips">${iconSvg('film', 'ico ico-sm')} YouTube Clips (23)</button>
+            <button type="button" class="btn btn-sm btn-pink-soft" data-action="open-yt-clips">${iconSvg('film', 'ico ico-sm')} YouTube Clips (${DEFAULT_YT_SONG_MEDIA.length})</button>
             <button type="button" class="btn btn-sm" data-action="toggle-mute">${iconSvg(state.muted ? 'mute' : 'volume', 'ico ico-sm')} ${state.muted ? 'Muted' : 'Sound On'}</button>
           </div>
         </div>`;
-      fanState.paused = false;
-      const fanEl = document.querySelector('.hero-fan');
-      if (fanEl) {
-        fanEl.addEventListener('mouseenter', () => { fanState.paused = true; });
-        fanEl.addEventListener('mouseleave', () => { fanState.paused = false; });
-      }
-      startHeroFanLoop();
     }
 
     function renderHostLobby() {
@@ -1894,6 +1831,13 @@
               ${cat.nomineeScope === 'msnz_songs' ? `<div class="flex flex-wrap gap-1">${['All','moon','sun','neptune','zenith','OT24'].map(u => `<button type="button" class="btn btn-xs ${state.msnzUnitFilter === u ? 'btn-purple' : ''}" data-action="msnz-filter" data-unit="${esc(u)}">${esc(u)}</button>`).join('')}</div>` : ''}
               ${cat.nomineeScope === 'all_songs' ? `<div class="ac-wrap"><input class="input" type="text" placeholder="Search any tripleS song…" value="${esc(state.acSlot === si ? state.acQuery : (sl ? sl.value : ''))}" data-input="song-ac" data-slot="${si}" autocomplete="off" />${state.acSlot === si && state.acQuery.trim() ? renderSongDropdown(si) : ''}</div>` : `<div class="flex flex-wrap gap-1">${list.map(s => `<button type="button" class="btn btn-xs ${sl && sl.value === s.title ? 'btn-cyan' : ''}" data-action="pick-song" data-slot="${si}" data-title="${esc(s.title)}">${esc(s.title)}</button>`).join('')}</div>`}
               ${cat.allowNote ? `<input class="input" type="text" placeholder="Performance note (optional)" value="${esc((sl && sl.note) || '')}" data-slot-note="${si}" />` : ''}
+            </div>`;
+          }
+          if (cat.type === 'cover') {
+            return `<div class="glass flex-col gap-2" style="padding:12px;"><div class="flex justify-between"><strong>${labels[si]}</strong><span class="pill pill-purple">${esc(lbl)}</span></div>
+              <div class="flex flex-wrap gap-1">${COVER_NOMINEES.map(c => `<button type="button" class="btn btn-xs ${sl && sl.value === c.title ? 'btn-cyan' : ''}" style="flex-direction:column; align-items:flex-start; text-align:left; gap:1px;" data-action="pick-cover" data-slot="${si}" data-title="${esc(c.title)}"><strong>${esc(c.title)}</strong><span style="font-size:10px; opacity:0.78;">${esc(c.unit)}</span></button>`).join('')}</div>
+              <input class="input" type="text" placeholder="Or write in any unlisted cover…" value="${esc((sl && sl.value) || '')}" data-text-slot="${si}" />
+              ${cat.allowNote ? `<input class="input" type="text" placeholder="Cover note (optional)" value="${esc((sl && sl.note) || '')}" data-slot-note="${si}" />` : ''}
             </div>`;
           }
           if (cat.type === 'objekt') {
@@ -2028,7 +1972,7 @@
     }
 
     function openYtClipsModal() {
-      const eras = ['All', 'Beyond Beauty', 'LOVE&POP pt. 1', 'LOVE&POP pt. 2', '2026 Singles', '2026 Units'];
+      const eras = ['All', 'Beyond Beauty', 'LOVE&POP pt. 1', 'LOVE&POP pt. 2', '2026 Singles', '2026 Units', 'Best Covers'];
       const q = normText(state.clipsSearch);
       const rows = DEFAULT_YT_SONG_MEDIA.filter(s => {
         if (state.clipsEraFilter !== 'All' && s.era !== state.clipsEraFilter) return false;
@@ -2058,7 +2002,7 @@
         </div>`;
       }).join('');
 
-      openModal('🎬 YouTube Clips Manager (23 Verified)', `
+      openModal(`🎬 YouTube Clips Manager (${DEFAULT_YT_SONG_MEDIA.length} Verified)`, `
         <div class="yt-status-banner">Clips play from YouTube IFrame embeds on the live reveal stage (below the card so holograms &amp; sparkles stay unobstructed). Works best on HTTPS (GitHub Pages) or <code>http://localhost</code> — <code>file://</code> or sandboxed previews trigger YouTube Error 153. Default timestamps (<code>0:45–1:00</code>, or <code>0:15–0:30</code> for intros) are editable preview windows — tune them to each song's chorus drop.</div>
         <div class="flex flex-wrap gap-2 items-center">
           <input id="yt-clips-search" class="input" style="flex:1; min-width:180px;" placeholder="Search song, unit, or era…" value="${esc(state.clipsSearch)}" data-input="yt-search" />
@@ -2168,7 +2112,7 @@
         try { navigator.clipboard.writeText(exportCosmoCode()); toast('COSMO26: code copied!', 'ok'); } catch { toast('Copy failed', 'err'); }
       } else if (act === 'reset-session') { state.judges = {}; state.mergeMap = {}; persistSession(); toast('Session reset.', 'ok'); render(); }
       else if (act === 'toggle-mute') { state.muted = !state.muted; render(); }
-      else if (act === 'shuffle-fan') { shuffleHeroFan(true); }
+      else if (act === 'shuffle-fan') { MEMBERS.forEach(m => drawFromDeck(m.id, true)); render(); }
       else if (act === 'open-yt-clips') { openYtClipsModal(); }
       else if (act === 'open-import') { openImportModal(); }
       else if (act === 'open-merge') { openMergeModal(); }
@@ -2249,6 +2193,13 @@
       } else if (act === 'pick-dim') { getBallotEntry(CATEGORIES[state.catIdx].id).slots[Number(el.getAttribute('data-slot'))] = { value: el.getAttribute('data-dim') }; render(); }
       else if (act === 'pick-member') { getBallotEntry(CATEGORIES[state.catIdx].id).slots[Number(el.getAttribute('data-slot'))] = { value: el.getAttribute('data-mid') }; render(); }
       else if (act === 'pick-song') { getBallotEntry(CATEGORIES[state.catIdx].id).slots[Number(el.getAttribute('data-slot'))] = { value: el.getAttribute('data-title') }; state.acSlot = null; state.acQuery = ''; render(); }
+      else if (act === 'pick-cover') {
+        const si = Number(el.getAttribute('data-slot'));
+        const e = getBallotEntry(CATEGORIES[state.catIdx].id);
+        const prevNote = (e.slots[si] && e.slots[si].note) || '';
+        e.slots[si] = { value: el.getAttribute('data-title'), note: prevNote };
+        render();
+      }
       else if (act === 'pick-preset-text') { getBallotEntry(CATEGORIES[state.catIdx].id).slots[Number(el.getAttribute('data-slot'))] = { value: el.getAttribute('data-val') }; render(); }
       else if (act === 'msnz-filter') { state.msnzUnitFilter = el.getAttribute('data-unit'); render(); }
       else if (act === 'toggle-earlier-seasons') { state.showEarlierSeasons = !state.showEarlierSeasons; render(); }
