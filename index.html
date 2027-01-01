@@ -194,6 +194,20 @@
     .hero-fan:hover .fan-3 { transform: translateX(78px) translateY(4px) rotate(12deg) scale(0.98); }
     .hero-fan:hover .fan-4 { transform: translateX(144px) translateY(14px) rotate(24deg) scale(0.9); }
     .fan-slot:hover { z-index: 8; }
+    @keyframes fanFlipOut {
+      from { transform: rotateY(0deg) scale(1); opacity: 1; }
+      to { transform: rotateY(90deg) scale(0.92); opacity: 0.2; }
+    }
+    @keyframes fanFlipIn {
+      from { transform: rotateY(-90deg) scale(0.92); opacity: 0.2; }
+      to { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    .fan-slot.fan-flip-out .obj-card {
+      animation: fanFlipOut 0.22s ease-in forwards;
+    }
+    .fan-slot.fan-flip-in .obj-card {
+      animation: fanFlipIn 0.28s var(--ease) both;
+    }
     @media (max-width: 460px) {
       .hero-fan { height: 150px; }
       .fan-slot { width: 78px; height: 118px; }
@@ -476,7 +490,7 @@
     .toast.ok { border-color: rgba(16, 185, 129, 0.72); color: #a7f3d0; }
 
     @media (prefers-reduced-motion: reduce) {
-      .aurora-orb, .marquee-track, .broadcast-pill::after, .cta-sweep::after, .obj-foil, .radar-ring::before, .dot-live, .eq-bars span {
+      .aurora-orb, .marquee-track, .broadcast-pill::after, .cta-sweep::after, .obj-foil, .radar-ring::before, .dot-live, .eq-bars span, .fan-slot.fan-flip-out .obj-card, .fan-slot.fan-flip-in .obj-card {
         animation: none !important;
       }
     }
@@ -1645,10 +1659,79 @@
       return c;
     }
 
+    /* ===================== HERO FAN RANDOM SHUFFLER ===================== */
+    const fanState = {
+      members: null,
+      timer: null,
+      paused: false,
+      swapToken: 0
+    };
+    function pickRandomFanMembers(prev) {
+      const prevKey = (prev || []).slice().sort().join(',');
+      let next = fisherYates(MEMBERS.map(m => m.id)).slice(0, 5);
+      let guard = 0;
+      while (next.slice().sort().join(',') === prevKey && guard < 10) {
+        next = fisherYates(MEMBERS.map(m => m.id)).slice(0, 5);
+        guard++;
+      }
+      return next;
+    }
+    function stopHeroFanLoop() {
+      if (fanState.timer) { clearInterval(fanState.timer); fanState.timer = null; }
+      fanState.swapToken += 1;
+    }
+    function startHeroFanLoop() {
+      if (fanState.timer) { clearInterval(fanState.timer); fanState.timer = null; }
+      if (state.screen !== 'landing') return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+      fanState.timer = setInterval(() => {
+        if (state.screen !== 'landing' || fanState.paused || document.hidden) return;
+        shuffleHeroFan(false);
+      }, 4500);
+    }
+    function shuffleHeroFan(manual) {
+      const fanEl = document.querySelector('.hero-fan');
+      if (!fanEl || state.screen !== 'landing') return;
+      const tok = ++fanState.swapToken;
+      const nextMembers = pickRandomFanMembers(fanState.members);
+      fanState.members = nextMembers;
+      MEMBERS.forEach(m => drawFromDeck(m.id, true));
+      const slots = fanEl.querySelectorAll('.fan-slot');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        slots.forEach(s => { s.classList.remove('fan-flip-out', 'fan-flip-in'); });
+      }
+      slots.forEach((slot, i) => {
+        const mid = nextMembers[i];
+        const label = i === 2 ? 'GRAVITY 2026' : 'HOLO DECK';
+        if (reduced) {
+          slot.innerHTML = renderObjektCardHtml(mid, label);
+          return;
+        }
+        const delay = i * 90;
+        setTimeout(() => {
+          if (tok !== fanState.swapToken || state.screen !== 'landing') return;
+          slot.classList.add('fan-flip-out');
+          setTimeout(() => {
+            if (tok !== fanState.swapToken || state.screen !== 'landing') return;
+            slot.classList.remove('fan-flip-out');
+            slot.innerHTML = renderObjektCardHtml(mid, label);
+            slot.classList.add('fan-flip-in');
+            setTimeout(() => {
+              slot.classList.remove('fan-flip-in');
+            }, 300);
+          }, 220);
+        }, delay);
+      });
+      if (manual) startHeroFanLoop();
+    }
+
     /* ===================== RENDERERS ===================== */
     function render() {
       const bb = document.getElementById('bottom-bar');
       if (state.screen !== 'reveal') stopAndHideYtDock();
+      if (state.screen !== 'landing') stopHeroFanLoop();
       if (state.screen === 'landing') { bb.classList.add('hidden'); renderLanding(); }
       else if (state.screen === 'host-lobby') { bb.classList.add('hidden'); renderHostLobby(); }
       else if (state.screen === 'judge') { renderJudge(); }
@@ -1659,8 +1742,8 @@
       let urlRoom = '';
       try { urlRoom = (new URLSearchParams(window.location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); } catch {}
       const saved = getSavedSession();
-      const fanMembers = ['s1', 's5', 's14', 's15', 's24'];
-      const fanHtml = fanMembers.map((mid, i) => `<div class="fan-slot fan-${i}" data-action="shuffle-fan">${renderObjektCardHtml(mid, i === 2 ? 'GRAVITY 2026' : 'HOLO DECK')}</div>`).join('');
+      if (!fanState.members) fanState.members = pickRandomFanMembers([]);
+      const fanHtml = fanState.members.map((mid, i) => `<div class="fan-slot fan-${i}" data-action="shuffle-fan">${renderObjektCardHtml(mid, i === 2 ? 'GRAVITY 2026' : 'HOLO DECK')}</div>`).join('');
       const ticker = 'TRIPLE S • COSMO GRAVITY AWARDS 2026 • 24 CATEGORIES • S1–S24 • MSNZ &amp; AURA • LOVE&amp;POP • YOUTUBE SPOTLIGHT • ';
 
       document.getElementById('app-root').innerHTML = `
@@ -1713,6 +1796,13 @@
             <button type="button" class="btn btn-sm" data-action="toggle-mute">${iconSvg(state.muted ? 'mute' : 'volume', 'ico ico-sm')} ${state.muted ? 'Muted' : 'Sound On'}</button>
           </div>
         </div>`;
+      fanState.paused = false;
+      const fanEl = document.querySelector('.hero-fan');
+      if (fanEl) {
+        fanEl.addEventListener('mouseenter', () => { fanState.paused = true; });
+        fanEl.addEventListener('mouseleave', () => { fanState.paused = false; });
+      }
+      startHeroFanLoop();
     }
 
     function renderHostLobby() {
@@ -2078,7 +2168,7 @@
         try { navigator.clipboard.writeText(exportCosmoCode()); toast('COSMO26: code copied!', 'ok'); } catch { toast('Copy failed', 'err'); }
       } else if (act === 'reset-session') { state.judges = {}; state.mergeMap = {}; persistSession(); toast('Session reset.', 'ok'); render(); }
       else if (act === 'toggle-mute') { state.muted = !state.muted; render(); }
-      else if (act === 'shuffle-fan') { MEMBERS.forEach(m => drawFromDeck(m.id, true)); render(); }
+      else if (act === 'shuffle-fan') { shuffleHeroFan(true); }
       else if (act === 'open-yt-clips') { openYtClipsModal(); }
       else if (act === 'open-import') { openImportModal(); }
       else if (act === 'open-merge') { openMergeModal(); }
